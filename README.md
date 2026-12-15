@@ -34,6 +34,7 @@ flowchart LR
     F --> G
     G --> I["Genome check:<br/>AG-[exon]-GT in the intron,<br/>in frame, peptide matches"]
     I --> J["missing.tsv<br/>verdict per model"]
+    I --> K["repaired models<br/>FASTA + GFF3"]
 ```
 
 ## Modes
@@ -100,6 +101,9 @@ DIAMOND without conda and runs discover on inputs from Google Drive.
 | `exons.tsv` | All short internal coding exons of family members |
 | `clusters.tsv` | Exons conserved in ≥ `--min-species` species (`MX001`, `MX002`, ...) with consensus peptide |
 | `missing.tsv` | Family members lacking a conserved exon, with partner, junction and genome-check verdict |
+| `repaired.tsv` | One row per model with a `missing_exon_in_genome` call: inserted exon(s), old and new protein length, status (`ok`, `frame_shift`, `internal_stop`, `not_inserted`) |
+| `repaired.faa`, `repaired.cds.fa` | Repaired protein and CDS sequences (all confirmed exons of a model inserted together) |
+| `repaired.gff3` | Repaired models (mRNA + CDS with phase; `ID=<transcript>.mexv`, `repaired_from=<transcript>`) |
 | `runtime.tsv` | Wall time and peak memory per step and per species |
 | `species/<sp>/` | Proteins (`proteins.faa`) and HMM hits (`family.domtbl`) per species |
 

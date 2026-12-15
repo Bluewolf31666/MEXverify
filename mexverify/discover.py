@@ -355,6 +355,7 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
     write_tsv(os.path.join(outdir, "missing.tsv"), cands, mcols)
     n = collections.Counter(c["verdict"] for c in cands)
     log("genome check:", dict(n))
+    write_repaired(cands, structs, regions, outdir)
     timer.step("genome_check_write")
     timer.write(os.path.join(outdir, "runtime.tsv"))
     return clusters, cands
@@ -492,3 +493,71 @@ def find_missing_orth(clusters, proteins_by_sp, best, min_local_id=0.55, jobs=1,
     finally:
         _ORTH.clear()
     return [c for part in parts for c in part]
+
+
+# ---------------------------------------------------------------- repaired models
+def repair_model(r, region, exons):
+    """Insert genome-confirmed exons [(g_start, g_end), ...] into model r. Returns (segs, cds_nt, protein)."""
+    segs = list(r["segs"])
+    for gs, ge in exons:
+        lo_hi = [(min(a, b), max(a, b)) for a, b in zip(segs, segs[1:])]
+        for i, (x, y) in enumerate(lo_hi):  # x, y: the two exons around an intron (genomic order inside each)
+            left, right = sorted([x, y])
+            if left[1] < gs and ge < right[0]:
+                segs.insert(i + 1, (gs, ge))
+                break
+        else:
+            return None
+    nt = "".join(region[s - 1:e] for s, e in sorted(segs))
+    if r["strand"] == "-":
+        nt = revcomp(nt)
+    return segs, nt, translate(nt)
+
+
+def write_repaired(cands, structs, regions, outdir):
+    """Repaired models for every missing_exon_in_genome call: repaired.cds.fa, repaired.faa, repaired.gff3 and
+    repaired.tsv (one row per transcript; several exons of one transcript are inserted together)."""
+    todo = collections.OrderedDict()
+    for c in cands:
+        if c.get("verdict") == "missing_exon_in_genome":
+            todo.setdefault((c["species"], c["transcript"]), []).append(c)
+    rows, cds_recs, prot_recs, gff = [], [], [], ["##gff-version 3"]
+    for (sp, t), cs in todo.items():
+        r = structs[sp][t]
+        exons = sorted({(c["g_start"], c["g_end"]) for c in cs})
+        res = repair_model(r, regions[sp][t], exons)
+        row = dict(species=sp, transcript=t, clusters=",".join(c["cluster"] for c in cs),
+                   inserted_exons=",".join(f"{a}-{b}" for a, b in exons),
+                   inserted_aa=",".join(c["found_aa"] for c in cs), old_aa=len(r["prot"]))
+        if res is None:
+            row["status"] = "not_inserted"
+            rows.append(row)
+            continue
+        segs, nt, prot = res
+        core = prot.rstrip("*")
+        status = "ok"
+        if len(nt) % 3:
+            status = "frame_shift"
+        elif "*" in core:
+            status = "internal_stop"
+        row.update(new_aa=len(core), status=status)
+        rows.append(row)
+        name = f"{sp}|{t}|repaired"
+        cds_recs.append((name, nt))
+        prot_recs.append((name, core))
+        lo, hi = min(a for a, _ in segs), max(b for _, b in segs)
+        rid = f"{t}.mexv"
+        gff.append(f"{r['chrom']}\tMEXverify\tmRNA\t{lo}\t{hi}\t.\t{r['strand']}\t.\t"
+                   f"ID={rid};Parent={r['gene']};repaired_from={t};status={status}")
+        done = 0
+        for a, b in segs:  # 5'->3' order, phase from the CDS length already used
+            phase = (3 - done % 3) % 3
+            gff.append(f"{r['chrom']}\tMEXverify\tCDS\t{a}\t{b}\t.\t{r['strand']}\t{phase}\tParent={rid}")
+            done += b - a + 1
+    write_fasta(os.path.join(outdir, "repaired.cds.fa"), cds_recs)
+    write_fasta(os.path.join(outdir, "repaired.faa"), prot_recs)
+    with open(os.path.join(outdir, "repaired.gff3"), "w") as w:
+        w.write("\n".join(gff) + "\n")
+    write_tsv(os.path.join(outdir, "repaired.tsv"), rows,
+              ["species", "transcript", "clusters", "inserted_exons", "inserted_aa", "old_aa", "new_aa", "status"])
+    log(f"repaired models: {sum(r['status'] == 'ok' for r in rows)} ok of {len(rows)}")

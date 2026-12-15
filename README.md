@@ -6,7 +6,7 @@
 
 <p align="center">
   <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg">
-  <img alt="Python >= 3.9" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&logoColor=white">
+<img alt="Python 3.9+" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&amp;logoColor=white">
   <img alt="Pure Python" src="https://img.shields.io/badge/python%20deps-none-success.svg">
   <img alt="Status: development" src="https://img.shields.io/badge/status-development-orange.svg">
   <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_discover_colab.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>

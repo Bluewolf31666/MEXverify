@@ -1,0 +1,3 @@
+Pfam HMMs from the PlantTFDB family-assignment set as shipped in Bioconductor planttfhunter (extdata/PFAM.hmm),
+minus 6 profiles that are not TF DNA-binding domains: PF00076 (RRM_1), PF00271 (Helicase_C), PF00628 (PHD),
+PF00656 (Peptidase_C14), PF00929 (RNase_T), PF04433 (SWIRM). 47 profiles.

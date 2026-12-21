@@ -22,20 +22,9 @@ one for an in-frame, splice-site-flanked copy of the exon.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Genomes + GFF3<br/>(several species)"] --> B["Proteins of<br/>primary isoforms"]
-    H["Family profile HMMs"] --> C
-    B --> C["hmmsearch:<br/>family members"]
-    C --> D["Short internal<br/>coding exons ≤ 51 nt"]
-    D --> E["Clusters conserved<br/>in ≥ 3 species"]
-    C --> F["DIAMOND all-vs-all:<br/>best partner per species"]
-    E --> G["Local alignment:<br/>member lacks the exon?"]
-    F --> G
-    G --> I["Genome check:<br/>AG-[exon]-GT in the intron,<br/>in frame, peptide matches"]
-    I --> J["missing.tsv<br/>verdict per model"]
-    I --> K["repaired models<br/>FASTA + GFF3"]
-```
+<p align="center">
+  <img src="docs/mexverify_workflow.png" alt="MEXverify workflow: discover (family members, conserved short exons, members lacking the exon, genome check), verify, and the optional rna layer" width="720">
+</p>
 
 ## Modes
 

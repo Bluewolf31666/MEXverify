@@ -108,10 +108,10 @@ bundled example (`USE_EXAMPLE = True`).
 | `repaired.tsv` | One row per model with a `missing_exon_in_genome` call: repaired ID, inserted exon(s), old and new protein length, status (`ok`, `frame_shift`, `internal_stop`, `not_inserted`) |
 | `repaired.faa`, `repaired.cds.fa` | Repaired protein and CDS sequences (all confirmed exons of a model inserted together). Header: `>ID species=<sp> repaired_from=<transcript> status=<status>` |
 | `repaired.gff3` | Repaired models: gene (original gene ID), mRNA (`ID=<transcript>.mexv`, `Parent=<gene>`, `repaired_from=<transcript>`) and CDS lines with phase |
-
-The repaired ID `<transcript>.mexv` is the same in `repaired.tsv`, both FASTA files and `repaired.gff3`.
 | `runtime.tsv` | Wall time and peak memory per step and per species (peak resident memory of the MEXverify process or of its largest child process such as `hmmsearch`, whichever is larger; not a sum over parallel workers) |
 | `species/<sp>/` | Proteins (`proteins.faa`) and HMM hits (`family.domtbl`) per species |
+
+The repaired ID `<transcript>.mexv` is the same in `repaired.tsv`, both FASTA files and `repaired.gff3`.
 
 Genome-check verdicts in `missing.tsv`:
 

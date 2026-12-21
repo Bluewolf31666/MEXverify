@@ -22,7 +22,7 @@ mexverify discover --samples example/samples.tsv --hmm presets/TF_PlantTFDB_noau
 bash example/check.sh example_out
 ```
 
-Takes about 10 s on 2 cores.
+Takes under 1 s on 2 cores (about 0.6 s).
 
 ## Expected calls (`expected_missing.tsv`)
 

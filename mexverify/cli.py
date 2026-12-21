@@ -12,21 +12,22 @@ def read_samples(path):
         sys.exit(f"samples file not found: {path}")
     out = []
     base = os.path.dirname(os.path.abspath(path))
-    for n, line in enumerate(open(path), 1):
-        if not line.strip() or line.startswith("#"):
-            continue
-        f = line.rstrip("\n").split("\t")
-        if f[0] == "species":
-            continue
-        if len(f) < 3:
-            sys.exit(f"{path} line {n}: expected 3 tab-separated columns (species, genome, annotation), "
-                     f"got {len(f)}" + (" - columns look space-separated" if " " in line.strip() else ""))
-        sp, genome, gff = f[:3]
-        genome, gff = os.path.join(base, genome), os.path.join(base, gff)
-        for x in (genome, gff):
-            if not os.path.exists(x):
-                sys.exit(f"{path} line {n}: file not found: {x}")
-        out.append((sp, genome, gff))
+    with open(path) as fh:
+        for n, line in enumerate(fh, 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            f = line.rstrip("\n").split("\t")
+            if f[0] == "species":
+                continue
+            if len(f) < 3:
+                sys.exit(f"{path} line {n}: expected 3 tab-separated columns (species, genome, annotation), "
+                         f"got {len(f)}" + (" - columns look space-separated" if " " in line.strip() else ""))
+            sp, genome, gff = f[:3]
+            genome, gff = os.path.join(base, genome), os.path.join(base, gff)
+            for x in (genome, gff):
+                if not os.path.exists(x):
+                    sys.exit(f"{path} line {n}: file not found: {x}")
+            out.append((sp, genome, gff))
     codes = [s[0] for s in out]
     dup = sorted({c for c in codes if codes.count(c) > 1})
     if dup:

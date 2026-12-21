@@ -23,7 +23,7 @@ one for an in-frame, splice-site-flanked copy of the exon.
 ## How it works
 
 <p align="center">
-  <img src="docs/mexverify_workflow.png" alt="MEXverify workflow: discover (family members, conserved short exons, members lacking the exon, genome check), verify, and the optional rna layer" width="720">
+  <img src="docs/mexverify_workflow.png" alt="MEXverify workflow: discover (family members, conserved short exons, members lacking the exon, genome check), locus, and the optional rna layer" width="720">
 </p>
 
 ## Modes
@@ -31,7 +31,7 @@ one for an in-frame, splice-site-flanked copy of the exon.
 | Mode | What it does |
 |---|---|
 | `mexverify discover` | Finds short coding exons conserved across species in a gene family, lists members whose models lack them, and looks in the genome for the missing exon. |
-| `mexverify verify` | Gene-by-gene verification of family models (annotation error / real degeneration / undetermined) with a family preset (`presets/*.env`). Needs the AP2 pipeline v2 engine (see [verify](#verify-mode)). |
+| `mexverify locus` | Per-locus check, independent of discover: calls each locus (annotation error / real degeneration / undetermined / consistent) with the AP2 ruleset (Choi 2026), written to `all_calls.tsv`. Needs the pipeline v2 engine (see [locus](#locus-mode)). |
 
 ## Installation
 
@@ -54,6 +54,9 @@ mamba install -c conda-forge -c bioconda hmmer=3.4 diamond=2.2.9
 ```
 
 MEXverify itself has **no Python package dependencies**.
+
+Tested on Linux (Ubuntu 24.04 cloud VM, Python 3.13) and Google Colab (Ubuntu 24.04, Python 3.13). GitHub Actions runs the unit tests on Ubuntu 22.04
+(Python 3.9 and 3.12) and the bundled example on `ubuntu-latest` (Python 3.12).
 
 ## Quick start
 
@@ -78,7 +81,7 @@ MEXverify itself has **no Python package dependencies**.
 
 ### Example data
 
-A small bundled example (5 species, gene-region slices, about 170 KB) runs in about 10 s:
+A small bundled example (5 species, gene-region slices, about 150 KB; discover takes under 1 s on 2 vCPUs):
 
 ```bash
 mexverify discover --samples example/samples.tsv --hmm presets/TF_PlantTFDB_noaux.hmm --out example_out --cpu 2
@@ -160,17 +163,17 @@ python -m unittest discover -s tests -v
 Unit tests use the standard library only; the bundled-example test runs when `hmmsearch` and `diamond` are on
 `PATH`. GitHub Actions (`.github/workflows/tests.yml`) runs the unit tests on Python 3.9 and 3.12 and the example
 with HMMER 3.4 and DIAMOND 2.2.9. `tests/regression_ap2.sh` checks the 383 AP2/ERF locus calls (needs the engine and
-data, see verify mode).
+data, see locus mode).
 
-## verify mode
+## locus mode
 
-`mexverify verify` runs the AP2/ERF pipeline v2 engine (Choi 2026, ap2-annotation-check v1.0.0,
-DOI 10.5281/zenodo.25186565) with a family preset. The engine is not bundled:
+`mexverify locus` runs the AP2/ERF pipeline v2 engine (Choi 2026, ap2-annotation-check v1.0.0,
+DOI 10.5281/zenodo.25186565) with the AP2 ruleset (Choi 2026), given as `--preset AP2-VYL`. The engine is not bundled:
 
 ```bash
 git clone --branch v1.0.0 https://github.com/Bluewolf31666/ap2-annotation-check.git engine
 bash engine/setup_env.sh        # miniprot, samtools, minimap2, HMMER and Python packages (see the engine README)
-mexverify verify --engine engine --genomes <prepared genomes> --work work --out out \
+mexverify locus --engine engine --genomes <prepared genomes> --work work --out out \
        --preset AP2-VYL --config presets/paper.env
 ```
 
@@ -240,12 +243,17 @@ bash example/check.sh example_out
 ## Performance
 
 9-species plant panel (tomato, potato, pepper, Arabidopsis, rice, maize, soybean, grape, *P. patens*;
-47 TF Pfam profiles):
+47 TF Pfam profiles), all nine species including pepper (3.1 Gb) and maize (2.1 Gb). Linux VM, Intel Xeon 2.30 GHz,
+15 GB RAM, no GPU. Warm file cache (first run after a restart: up to 206 s on 4 cores and 276 s on 2 cores).
+Peak memory is per process, not summed over workers.
 
 | CPU cores | Wall time | Peak memory per process |
 |---|---|---|
 | 4 | 125 s | 1.1 GB |
-| 2 | 232 s | 1.1 GB |
+| 2 | 235 s | 1.1 GB |
+
+On a Google Colab runtime (2 vCPUs, Intel Xeon 2.20 GHz, 12.7 GB RAM) the same run took 1213 s (about 20 min;
+most of it in DIAMOND) with 1.1 GB peak memory per process, and all outputs were identical to the run above.
 
 Each genome is read once, one chromosome at a time.
 

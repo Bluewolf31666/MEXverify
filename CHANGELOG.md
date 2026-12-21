@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The `verify` command is renamed `locus` (per-locus calls with the AP2 ruleset, Choi 2026). `mexverify verify` is still
+  accepted and runs `locus`. Arguments, engine and outputs are unchanged.
 - panel/: fetch_panel.sh downloads the nine-species panel (18 files, MD5 of decompressed content in
   panel_files.tsv) and writes samples.tsv; check_panel.sh compares missing.tsv with the paper's calls. Checked: all
   files match the inputs of the reference run; discover on the generated samples.tsv reproduces exons.tsv,

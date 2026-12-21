@@ -177,6 +177,23 @@ class CliTests(unittest.TestCase):
         shutil.rmtree(d)
 
 
+class LocusCommandTest(unittest.TestCase):
+    def _run(self, *a):
+        env = dict(os.environ, PYTHONPATH=ROOT, MEXVERIFY_ENGINE="")
+        return subprocess.run([sys.executable, "-m", "mexverify.cli", *a], cwd=ROOT, env=env,
+                              capture_output=True, text=True)
+
+    def test_locus_needs_engine(self):
+        r = self._run("locus", "--genomes", "g", "--work", "w", "--out", "o")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("locus: set --engine", r.stderr)
+
+    def test_verify_alias(self):
+        r = self._run("verify", "--genomes", "g", "--work", "w", "--out", "o")
+        self.assertIn("'verify' is now 'locus'", r.stderr)
+        self.assertIn("locus: set --engine", r.stderr)
+
+
 @unittest.skipUnless(shutil.which("hmmsearch") and shutil.which("diamond"), "needs hmmsearch and diamond on PATH")
 class ExampleTest(unittest.TestCase):
     def test_bundled_example(self):

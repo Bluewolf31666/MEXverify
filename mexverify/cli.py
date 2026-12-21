@@ -63,7 +63,7 @@ def main(argv=None):
                    help="how members lacking an exon are found: DIAMOND best hits + alignment (default) or flank motifs")
     d.add_argument("--reuse", action="store_true", help="reuse per-species hmmsearch results in --out")
 
-    v = sub.add_parser("verify", help="gene-level verification of family models (pipeline v2 engine)")
+    v = sub.add_parser("locus", help="locus-by-locus calls for family models with a preset (pipeline v2 engine)")
     v.add_argument("--genomes", required=True, help="directory with prepared genomes")
     v.add_argument("--work", required=True)
     v.add_argument("--out", required=True)
@@ -83,6 +83,10 @@ def main(argv=None):
     r.add_argument("--psi-low", type=float, default=0.1, help="PSI at or below = low inclusion (default 0.1)")
     r.add_argument("--multi", action="store_true", help="STAR SJ.out.tab: add multi-mapping reads (column 8)")
 
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["verify"]:  # former name of the locus command, still accepted
+        print("[mexverify] note: 'verify' is now 'locus'", file=sys.stderr)
+        argv[0] = "locus"
     a = p.parse_args(argv)
     if a.cmd == "discover":
         from .discover import run
@@ -100,21 +104,21 @@ def main(argv=None):
     elif a.cmd == "rna":
         from .rna import run as rna_run
         rna_run(a.missing, a.samples, a.out, a.min_reads, a.psi_high, a.psi_low, a.multi)
-    elif a.cmd == "verify":
+    elif a.cmd == "locus":
         if not a.engine or not os.path.exists(os.path.join(a.engine, "run_pipeline.sh")):
-            sys.exit("verify: set --engine to the pipeline v2 folder (contains run_pipeline.sh)")
+            sys.exit("locus: set --engine to the pipeline v2 folder (contains run_pipeline.sh)")
         env = dict(os.environ)
         # --preset: a path to an .env file, or a name looked up in <engine>/presets/ (MEXverify's presets/
         # AP2-VYL.env and paper.env are identical copies of the engine v1.0.0 files)
         preset = a.preset if a.preset.endswith(".env") else os.path.join(a.engine, "presets", a.preset + ".env")
         if not os.path.exists(preset):
-            sys.exit(f"verify: preset not found: {preset}")
+            sys.exit(f"locus: preset not found: {preset}")
         env["PRESET"] = os.path.abspath(preset)
         if a.config:
             # relative paths: current directory first, then the engine folder
             cfg = a.config if os.path.isabs(a.config) or os.path.exists(a.config) else os.path.join(a.engine, a.config)
             if not os.path.exists(cfg):
-                sys.exit(f"verify: config not found: {a.config}")
+                sys.exit(f"locus: config not found: {a.config}")
             env["CONFIG"] = os.path.abspath(cfg)
         cmd = f"bash '{a.engine}/run_pipeline.sh' '{a.genomes}' '{a.work}' '{a.out}'"
         sys.exit(subprocess.call(["bash", "-c", cmd], env=env))

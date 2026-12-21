@@ -1,0 +1,4 @@
+cluster	species	transcript	exon_nt	chrom	g_start	g_end	rna_class	psi_best_sample	psi_95ci_low	psi_95ci_high	qualifying_samples	flag	cultivar_note
+MX003	Sl	transcript:mRNA-Solyc07g018290.4.1	9	CM001070.4_10108636	4819	4827	annotation_error	1.00	0.91	1.00	2		
+MX005	St	transcript:PGSC0003DMT400033569	15	9_47420301	4914	4928	annotation_error	0.99	0.96	1.00	1		cultivar differs from reference genome; same-species evidence only
+MX007	Ca	transcript:PHT84884	45	4_235583973	4219	4263	annotation_error	1.00	0.98	1.00	1		

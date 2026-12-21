@@ -1,0 +1,47 @@
+cluster	species	transcript	exon_nt	verdict	score	chrom	g_start	g_end
+MX011	Sl	transcript:mRNA-Solyc07g018290.4.1	9	missing_exon_in_genome	1.0	CM001070.4	10113454	10113462
+MX011	Sl	transcript:mRNA-Solyc12g010490.3.1	9	missing_exon_in_genome	1.0	CM001075.4	3542267	3542275
+MX011	Sl	transcript:mRNA-Solyc11g061750.2.1	9	missing_exon_in_genome	1.0	CM001074.4	46333652	46333660
+MX011	Sl	transcript:mRNA-Solyc05g051380.4.1	9	missing_exon_in_genome	1.0	CM001068.4	61065725	61065733
+MX011	Sl	transcript:mRNA-Solyc03g123430.4.1	9	missing_exon_in_genome	1.0	CM001066.4	64741564	64741572
+MX011	St	transcript:PGSC0003DMT400070735	9	missing_exon_in_genome	1.0	1	74611673	74611681
+MX011	St	transcript:PGSC0003DMT400041881	9	missing_exon_in_genome	1.0	11	3326122	3326130
+MX011	St	transcript:PGSC0003DMT400035354	9	missing_exon_in_genome	1.0	11	34013270	34013278
+MX011	Ca	transcript:PHT74855	9	missing_exon_in_genome	0.75	8	138174297	138174305
+MX011	Ca	transcript:PHT65053	9	missing_exon_in_genome	1.0	12	13041001	13041009
+MX011	Ca	transcript:PHT88512	9	missing_exon_in_genome	1.0	3	275412118	275412126
+MX011	Ca	transcript:PHT91454	9	missing_exon_in_genome	1.0	2	159586570	159586578
+MX011	Ca	transcript:PHT64879	9	missing_exon_in_genome	1.0	12	6547829	6547837
+MX011	Ca	transcript:PHT81902	9	missing_exon_in_genome	1.0	5	197505743	197505751
+MX011	Ca	transcript:PHT79501	9	missing_exon_in_genome	1.0	6	220832496	220832504
+MX011	Os	Os12t0126300-01	9	missing_exon_in_genome	1.0	chr12	1273480	1273488
+MX011	Os	Os02t0614300-02	9	missing_exon_in_genome	1.0	chr02	24263820	24263828
+MX011	Os	Os07t0124700-02	9	missing_exon_in_genome	1.0	chr07	1299781	1299789
+MX011	Zm	Zm00001eb144510_T001	9	missing_exon_in_genome	1.0	chr3	171482721	171482729
+MX011	Gm	glyma.Wm82.gnm6.ann1.Glyma.06G225200.1	9	missing_exon_in_genome	1.0	glyma.Wm82.gnm6.Gm06	30847074	30847082
+MX011	Vv	Vitvi006539.t01	9	missing_exon_in_genome	1.0	PN4	18846042	18846050
+MX011	Vv	Vitvi009568.t01	9	missing_exon_in_genome	1.0	PN6	2274803	2274811
+MX011	Vv	Vitvi015609.t01	9	missing_exon_in_genome	0.75	PN8	22554640	22554648
+MX014	Sl	transcript:mRNA-Solyc09g007260.4.1	45	missing_exon_in_genome	1.0	CM001072.4	877240	877284
+MX014	Sl	transcript:mRNA-Solyc11g072600.3.1	45	missing_exon_in_genome	1.0	CM001074.4	53838997	53839041
+MX014	Sl	transcript:mRNA-Solyc04g049800.3.1	45	not_found	0.25	CM001067.4	42791555	42791599
+MX014	St	transcript:PGSC0003DMT400031401	45	not_found				
+MX014	Vv	Vitvi023549.t01	45	missing_exon_in_genome	0.94	PN13	4804694	4804738
+MX018	Os	Os06t0670300-01	37	not_found				
+MX018	Vv	Vitvi017564.t01	37	not_found				
+MX019	At	rna-NM_201881.2	51	in_other_isoform	0.67	NC_003071.7	15121530	15121580
+MX028	St	transcript:PGSC0003DMT400044552	42	missing_exon_in_genome	1.0	7	51034819	51034860
+MX029	Sl	transcript:mRNA-Solyc09g065100.3.1	15	missing_exon_in_genome	0.8	CM001072.4	59052257	59052271
+MX029	St	transcript:PGSC0003DMT400033569	15	missing_exon_in_genome	0.8	9	47425214	47425228
+MX029	Ca	transcript:PHT92393	15	not_found	0.0	1	4001425	4001439
+MX031	Ca	transcript:PHT80063	51	missing_exon_in_genome	0.94	6	234474657	234474707
+MX045	St	transcript:PGSC0003DMT400036215	42	missing_exon_in_genome	0.64	12	29458389	29458430
+MX047	Zm	Zm00001eb129290_T001	45	no_intron_at_junction				
+MX064	Os	Os01t0859300-02	30	not_found	0.2	chr01	37175845	37175874
+MX065	St	transcript:PGSC0003DMT400018306	45	missing_exon_in_genome	1.0	6	54905473	54905517
+MX069	Ca	transcript:PHT71400	42	not_found				
+MX075	Zm	Zm00001eb058610_T002	37	not_found				
+MX078	Zm	Zm00001eb265700_T001	51	not_found				
+MX083	Zm	Zm00001eb240050_T001	15	missing_exon_in_genome	0.8	chr5	158332867	158332881
+MX084	Zm	Zm00001eb208830_T005	37	not_found				
+MX097	Ca	transcript:PHT84884	45	missing_exon_in_genome	0.93	4	235588191	235588235

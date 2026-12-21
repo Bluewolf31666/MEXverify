@@ -1,0 +1,1144 @@
+species	locus_id	gene_name	annotated_genes	call_after_RNA	error_type
+Sp	Sp_L043	SpeTOE2Lb	LOC107029486	annotation_error	extra_sequence(intron_retention?);missing_exon
+Sp	Sp_L044	SpeTOE2L-x	LOC107029492	annotation_error	extra_sequence(intron_retention?);missing_exon
+Sp	Sp_L054	Sp_L054		annotation_error	missing_gene
+Sp	Sp_L056	SpeWRI3Lb		annotation_error	missing_gene
+Sp	Sp_L058	Sp_L058		annotation_error	missing_gene
+Sp	Sp_L059	Sp_L059		annotation_error	missing_gene
+Sp		LOC107001466	LOC107001466	not a candidate	
+Sp		LOC107001512	LOC107001512	not a candidate	
+Sp		LOC107001592	LOC107001592	not a candidate	
+Sp		LOC107001618	LOC107001618	not a candidate	
+Sp	Sp_L001	LOC107001635	LOC107001635	consistent	
+Sp		LOC107001874	LOC107001874	not a candidate	
+Sp	Sp_L002	LOC107001895	LOC107001895	consistent	
+Sp	Sp_L003	LOC107002167	LOC107002167	consistent	
+Sp		LOC107002628	LOC107002628	not a candidate	
+Sp		LOC107003828	LOC107003828	not a candidate	
+Sp		LOC107003829	LOC107003829	not a candidate	
+Sp	Sp_L004	SpeBBM	LOC107004194	consistent	
+Sp		LOC107004198	LOC107004198	not a candidate	
+Sp		LOC107004295	LOC107004295	not a candidate	
+Sp		LOC107004312	LOC107004312	not a candidate	
+Sp		LOC107004320	LOC107004320	not a candidate	
+Sp		LOC107004344	LOC107004344	not a candidate	
+Sp		LOC107004511	LOC107004511	not a candidate	
+Sp	Sp_L005	SpePLT3	LOC107004979	consistent	
+Sp	Sp_L047	SpePLT1/2	LOC107004991	consistent	
+Sp	Sp_L006	SpeAP2d	LOC107005061	consistent	
+Sp	Sp_L007	LOC107005404	LOC107005404	consistent	
+Sp		LOC107005869	LOC107005869	not a candidate	
+Sp		LOC107005968	LOC107005968	not a candidate	
+Sp		LOC107006553	LOC107006553	not a candidate	
+Sp		LOC107006643	LOC107006643	not a candidate	
+Sp		LOC107006644	LOC107006644	not a candidate	
+Sp	Sp_L008	LOC107006686	LOC107006686	consistent	
+Sp		LOC107006744	LOC107006744	not a candidate	
+Sp		LOC107006816	LOC107006816	not a candidate	
+Sp	Sp_L048	SpeWRI3Le	LOC107006954	consistent	
+Sp		LOC107007348	LOC107007348	not a candidate	
+Sp	Sp_L049	LOC107008020	LOC107008020	consistent	
+Sp	Sp_L009	SpeAP2c	LOC107008779	consistent	
+Sp	Sp_L010	SpeAP2S	LOC107008880	consistent	
+Sp	Sp_L011	SpeAP2b	LOC107008903	consistent	
+Sp		LOC107008905	LOC107008905	not a candidate	
+Sp	Sp_L012	SpeANTL	LOC107009129	consistent	
+Sp	Sp_L013	LOC107009453	LOC107009453	consistent	
+Sp	Sp_L014	LOC107010017	LOC107010017	consistent	
+Sp		LOC107010076	LOC107010076	not a candidate	
+Sp		LOC107010195	LOC107010195	not a candidate	
+Sp	Sp_L015	LOC107010420	LOC107010420	consistent	
+Sp		LOC107010464	LOC107010464	not a candidate	
+Sp		LOC107010541	LOC107010541	not a candidate	
+Sp		LOC107010704	LOC107010704	not a candidate	
+Sp		LOC107010711	LOC107010711	not a candidate	
+Sp	Sp_L016	LOC107011187	LOC107011187	consistent	
+Sp		LOC107012057	LOC107012057	not a candidate	
+Sp	Sp_L017	SpeWRI3La	LOC107012420	consistent	
+Sp	Sp_L018	LOC107012718	LOC107012718	consistent	
+Sp	Sp_L019	SpeAP2a	LOC107012745	consistent	
+Sp		LOC107012922	LOC107012922	not a candidate	
+Sp	Sp_L020	SpeAIL1	LOC107012946	consistent	
+Sp		LOC107013007	LOC107013007	not a candidate	
+Sp		LOC107013052	LOC107013052	not a candidate	
+Sp		LOC107013079	LOC107013079	not a candidate	
+Sp		LOC107013464	LOC107013464	not a candidate	
+Sp		LOC107013527	LOC107013527	not a candidate	
+Sp	Sp_L021	LOC107013528	LOC107013528	consistent	
+Sp	Sp_L022	LOC107013619	LOC107013619	consistent	
+Sp	Sp_L023	LOC107013689	LOC107013689	consistent	
+Sp		LOC107013692	LOC107013692	not a candidate	
+Sp	Sp_L024	LOC107013784	LOC107013784	consistent	
+Sp		LOC107013814	LOC107013814	not a candidate	
+Sp		LOC107013828	LOC107013828	not a candidate	
+Sp		LOC107013877	LOC107013877	not a candidate	
+Sp	Sp_L025	LOC107013911	LOC107013911	consistent	
+Sp		LOC107014155	LOC107014155	not a candidate	
+Sp		LOC107014158	LOC107014158	not a candidate	
+Sp		LOC107014734	LOC107014734	not a candidate	
+Sp		LOC107014929	LOC107014929	not a candidate	
+Sp		LOC107015179	LOC107015179	not a candidate	
+Sp		LOC107015180	LOC107015180	not a candidate	
+Sp		LOC107015181	LOC107015181	not a candidate	
+Sp	Sp_L026	SpeWRI1	LOC107015415	consistent	
+Sp		LOC107015437	LOC107015437	not a candidate	
+Sp		LOC107015638	LOC107015638	not a candidate	
+Sp		LOC107015979	LOC107015979	not a candidate	
+Sp		LOC107016143	LOC107016143	not a candidate	
+Sp		LOC107016176	LOC107016176	not a candidate	
+Sp	Sp_L050	LOC107016376	LOC107016376	consistent	
+Sp		LOC107017200	LOC107017200	not a candidate	
+Sp		LOC107017322	LOC107017322	not a candidate	
+Sp	Sp_L027	LOC107017422	LOC107017422	consistent	
+Sp	Sp_L028	LOC107017425	LOC107017425	consistent	
+Sp	Sp_L029	LOC107017432	LOC107017432	consistent	
+Sp		LOC107017492	LOC107017492	not a candidate	
+Sp		LOC107017933	LOC107017933	not a candidate	
+Sp	Sp_L030	SpeTOE2La	LOC107018233	consistent	
+Sp		LOC107018292	LOC107018292	not a candidate	
+Sp	Sp_L031	SpeANT	LOC107018402	consistent	
+Sp		LOC107018505	LOC107018505	not a candidate	
+Sp		LOC107018871	LOC107018871	not a candidate	
+Sp	Sp_L032	LOC107018880	LOC107018880	consistent	
+Sp		LOC107018892	LOC107018892	not a candidate	
+Sp		LOC107019058	LOC107019058	not a candidate	
+Sp	Sp_L033	LOC107019106	LOC107019106	consistent	
+Sp	Sp_L034	SpePLT3L	LOC107019150	consistent	
+Sp	Sp_L035	LOC107019207	LOC107019207	undetermined	split_model? (merge supported by 1 guide species)
+Sp		LOC107019862	LOC107019862	not a candidate	
+Sp		LOC107019922	LOC107019922	not a candidate	
+Sp		LOC107020861	LOC107020861	not a candidate	
+Sp	Sp_L036	SpeWRI3Lc	LOC107021744	consistent	
+Sp		LOC107021854	LOC107021854	not a candidate	
+Sp		LOC107021879	LOC107021879	not a candidate	
+Sp		LOC107022560	LOC107022560	not a candidate	
+Sp		LOC107022647	LOC107022647	not a candidate	
+Sp		LOC107022650	LOC107022650	not a candidate	
+Sp		LOC107022679	LOC107022679	not a candidate	
+Sp		LOC107022927	LOC107022927	not a candidate	
+Sp		LOC107022949	LOC107022949	not a candidate	
+Sp		LOC107023303	LOC107023303	not a candidate	
+Sp		LOC107023434	LOC107023434	not a candidate	
+Sp	Sp_L037	SpeAP2e	LOC107023629	consistent	
+Sp		LOC107024115	LOC107024115	not a candidate	
+Sp		LOC107024295	LOC107024295	not a candidate	
+Sp	Sp_L038	SpePLT5	LOC107024392	consistent	
+Sp		LOC107025075	LOC107025075	not a candidate	
+Sp	Sp_L039	LOC107025083	LOC107025083	consistent	
+Sp		LOC107025168	LOC107025168	not a candidate	
+Sp		LOC107025594	LOC107025594	not a candidate	
+Sp	Sp_L040	LOC107026010	LOC107026010	consistent	
+Sp		LOC107026255	LOC107026255	not a candidate	
+Sp		LOC107026860	LOC107026860	not a candidate	
+Sp		LOC107027003	LOC107027003	not a candidate	
+Sp	Sp_L041	LOC107027103	LOC107027103	consistent	
+Sp		LOC107027210	LOC107027210	not a candidate	
+Sp		LOC107027281	LOC107027281	not a candidate	
+Sp	Sp_L042	LOC107027406	LOC107027406	consistent	
+Sp	Sp_L051	SpeWRI3Ld	LOC107027842	consistent	
+Sp		LOC107027981	LOC107027981	not a candidate	
+Sp		LOC107028003	LOC107028003	not a candidate	
+Sp		LOC107028036	LOC107028036	not a candidate	
+Sp		LOC107028038	LOC107028038	not a candidate	
+Sp		LOC107028091	LOC107028091	not a candidate	
+Sp		LOC107028180	LOC107028180	not a candidate	
+Sp		LOC107028201	LOC107028201	not a candidate	
+Sp		LOC107028231	LOC107028231	not a candidate	
+Sp		LOC107028236	LOC107028236	not a candidate	
+Sp		LOC107029000	LOC107029000	not a candidate	
+Sp		LOC107029127	LOC107029127	not a candidate	
+Sp		LOC107029913	LOC107029913	not a candidate	
+Sp		LOC107029981	LOC107029981	not a candidate	
+Sp		LOC107030687	LOC107030687	not a candidate	
+Sp		LOC107030764	LOC107030764	not a candidate	
+Sp		LOC107030765	LOC107030765	not a candidate	
+Sp		LOC107030814	LOC107030814	not a candidate	
+Sp		LOC107030878	LOC107030878	not a candidate	
+Sp		LOC107030893	LOC107030893	not a candidate	
+Sp		LOC107030919	LOC107030919	not a candidate	
+Sp		LOC107031060	LOC107031060	not a candidate	
+Sp		LOC107031221	LOC107031221	not a candidate	
+Sp		LOC107031237	LOC107031237	not a candidate	
+Sp	Sp_L045	SpeSoloist	LOC107031631	consistent	
+Sp		LOC107031748	LOC107031748	not a candidate	
+Sp		LOC107031899	LOC107031899	not a candidate	
+Sp		LOC107031949	LOC107031949	not a candidate	
+Sp		LOC107031966	LOC107031966	not a candidate	
+Sp	Sp_L046	SpeTOE2Lc	LOC107032366	consistent	
+Sp		LOC107032445	LOC107032445	not a candidate	
+Sp		LOC107032458	LOC107032458	not a candidate	
+Sp		LOC107032713	LOC107032713	not a candidate	
+Sp		LOC114074936	LOC114074936	not a candidate	
+Sp		LOC114075626	LOC114075626	not a candidate	
+Sp		LOC114077325	LOC114077325	not a candidate	
+Sp		LOC114077366	LOC114077366	not a candidate	
+Sp	Sp_L052	LOC114078472	LOC114078472	consistent	
+Sl	Sl_L001	SlWRI3Ld	Solyc08g076380.3	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Sl	Sl_L005	SlAP2S	Solyc02g030210.4	annotation_error	split_model
+Sl	Sl_L010	SlPLT3L	Solyc05g051380.4	annotation_error	missing_VYL_microexon
+Sl	Sl_L023	SlWRI3Lc	Solyc06g068570.4	annotation_error	3'_truncation;5'_truncation
+Sl	Sl_L051	SlPLT5	Solyc07g018290.4	annotation_error	missing_VYL_microexon
+Sl	Sl_L052	SlAIL1	Solyc03g123430.4	annotation_error	missing_VYL_microexon;missing_exon
+Sl	Sl_L053	SlWRI3Le	Solyc12g010490.3	annotation_error	missing_VYL_microexon
+Sl	Sl_L061	SlPLT1/2	Solyc11g061750.2	annotation_error	missing_VYL_microexon
+Sl	Sl_L062	SlTOE2Lb	Solyc09g007260.4	annotation_error	extra_sequence(intron_retention?);missing_exon
+Sl	Sl_L070	SlAP2d	Solyc11g072600.3	annotation_error	missing_exon
+Sl	Sl_L073	Sl_L073		annotation_error	missing_gene
+Sl	Sl_L074	Sl_L074		annotation_error	missing_exon
+Sl	Sl_L025	Solyc01g005630.3	Solyc01g005630.3	consistent	
+Sl		Solyc01g008880.3	Solyc01g008880.3	not a candidate	
+Sl	Sl_L007	Solyc01g008890.4	Solyc01g008890.4	consistent	
+Sl		Solyc01g009440.3	Solyc01g009440.3	not a candidate	
+Sl		Solyc01g014720.3	Solyc01g014720.3	not a candidate	
+Sl		Solyc01g057080.1	Solyc01g057080.1	not a candidate	
+Sl	Sl_L003	Solyc01g065980.4	Solyc01g065980.4	consistent	
+Sl		Solyc01g067540.2	Solyc01g067540.2	not a candidate	
+Sl		Solyc01g090300.2	Solyc01g090300.2	not a candidate	
+Sl	Sl_L013	Solyc01g090310.3	Solyc01g090310.3	undetermined	split_model? (merge supported by 1 guide species)
+Sl	Sl_L069	Solyc01g090340.3	Solyc01g090340.3	consistent	
+Sl		Solyc01g090345.1	Solyc01g090345.1	not a candidate	
+Sl	Sl_L067	Solyc01g090370.3	Solyc01g090370.3	consistent	
+Sl	Sl_L004	Solyc01g090560.4	Solyc01g090560.4	consistent	
+Sl		Solyc01g091760.3	Solyc01g091760.3	not a candidate	
+Sl		Solyc01g095500.3	Solyc01g095500.3	not a candidate	
+Sl	Sl_L015	SlWRI1	Solyc01g096860.3	consistent	
+Sl	Sl_L002	Solyc01g108240.3	Solyc01g108240.3	consistent	
+Sl	Sl_L019	SlAP2b	Solyc02g064960.3	consistent	
+Sl	Sl_L018	Solyc02g067020.1	Solyc02g067020.1	consistent	
+Sl	Sl_L043	Solyc02g077360.1	Solyc02g077360.1	consistent	
+Sl		Solyc02g077370.1	Solyc02g077370.1	not a candidate	
+Sl		Solyc02g077790.1	Solyc02g077790.1	not a candidate	
+Sl		Solyc02g077810.1	Solyc02g077810.1	not a candidate	
+Sl	Sl_L066	Solyc02g077840.2	Solyc02g077840.2	consistent	
+Sl		Solyc02g090770.1	Solyc02g090770.1	not a candidate	
+Sl	Sl_L012	Solyc02g090790.1	Solyc02g090790.1	consistent	
+Sl	Sl_L021	Solyc02g090800.1	Solyc02g090800.1	consistent	
+Sl	Sl_L031	SlANTL	Solyc02g092050.3	consistent	
+Sl	Sl_L060	Solyc02g093130.3	Solyc02g093130.3	consistent	
+Sl	Sl_L064	SlAP2c	Solyc02g093150.3	consistent	
+Sl		Solyc03g005500.1	Solyc03g005500.1	not a candidate	
+Sl		Solyc03g005510.2	Solyc03g005510.2	not a candidate	
+Sl		Solyc03g005520.1	Solyc03g005520.1	not a candidate	
+Sl		Solyc03g006320.1	Solyc03g006320.1	not a candidate	
+Sl		Solyc03g007460.3	Solyc03g007460.3	not a candidate	
+Sl		Solyc03g026270.3	Solyc03g026270.3	not a candidate	
+Sl		Solyc03g026280.3	Solyc03g026280.3	not a candidate	
+Sl	Sl_L036	SlAP2a	Solyc03g044300.3	consistent	
+Sl		Solyc03g083110.1	Solyc03g083110.1	not a candidate	
+Sl		Solyc03g093540.1	Solyc03g093540.1	not a candidate	
+Sl		Solyc03g093550.1	Solyc03g093550.1	not a candidate	
+Sl		Solyc03g093560.1	Solyc03g093560.1	not a candidate	
+Sl	Sl_L024	Solyc03g093610.1	Solyc03g093610.1	consistent	
+Sl		Solyc03g095973.1	Solyc03g095973.1	not a candidate	
+Sl		Solyc03g095977.1	Solyc03g095977.1	not a candidate	
+Sl	Sl_L030	Solyc03g114440.1	Solyc03g114440.1	consistent	
+Sl		Solyc03g116610.3	Solyc03g116610.3	not a candidate	
+Sl		Solyc03g117130.3	Solyc03g117130.3	not a candidate	
+Sl	Sl_L044	Solyc03g117230.1	Solyc03g117230.1	consistent	
+Sl	Sl_L058	SlWRI3La	Solyc03g117720.3	consistent	
+Sl		Solyc03g118190.4	Solyc03g118190.4	not a candidate	
+Sl		Solyc03g119580.1	Solyc03g119580.1	not a candidate	
+Sl	Sl_L033	Solyc03g119800.3	Solyc03g119800.3	consistent	
+Sl		Solyc03g120840.3	Solyc03g120840.3	not a candidate	
+Sl		Solyc03g123500.4	Solyc03g123500.4	not a candidate	
+Sl	Sl_L063	Solyc03g124110.2	Solyc03g124110.2	undetermined	split_model? (merge supported by 1 guide species)
+Sl	Sl_L034	Solyc04g007000.2	Solyc04g007000.2	consistent	
+Sl		Solyc04g007170.3	Solyc04g007170.3	not a candidate	
+Sl	Sl_L047	Solyc04g009450.1	Solyc04g009450.1	consistent	
+Sl		Solyc04g012050.3	Solyc04g012050.3	not a candidate	
+Sl	Sl_L042	Solyc04g014530.1	Solyc04g014530.1	consistent	
+Sl	Sl_L027	SlTOE2La	Solyc04g049800.3	consistent	
+Sl		Solyc04g050750.2	Solyc04g050750.2	not a candidate	
+Sl	Sl_L057	Solyc04g051360.3	Solyc04g051360.3	consistent	
+Sl	Sl_L068	Solyc04g054910.4	Solyc04g054910.4	consistent	
+Sl		Solyc04g071770.3	Solyc04g071770.3	not a candidate	
+Sl	Sl_L071	Solyc04g072300.1	Solyc04g072300.1	consistent	
+Sl	Sl_L056	Solyc04g072900.1	Solyc04g072900.1	consistent	
+Sl	Sl_L040	SlANT	Solyc04g077490.3	consistent	
+Sl		Solyc04g078640.3	Solyc04g078640.3	not a candidate	
+Sl	Sl_L046	Solyc04g080910.1	Solyc04g080910.1	consistent	
+Sl		Solyc05g009250.1	Solyc05g009250.1	not a candidate	
+Sl		Solyc05g009790.1	Solyc05g009790.1	not a candidate	
+Sl		Solyc05g013540.1	Solyc05g013540.1	not a candidate	
+Sl		Solyc05g050790.3	Solyc05g050790.3	not a candidate	
+Sl		Solyc05g050830.3	Solyc05g050830.3	not a candidate	
+Sl		Solyc05g051180.3	Solyc05g051180.3	not a candidate	
+Sl		Solyc05g051200.1	Solyc05g051200.1	not a candidate	
+Sl		Solyc05g052030.1	Solyc05g052030.1	not a candidate	
+Sl		Solyc05g052040.1	Solyc05g052040.1	not a candidate	
+Sl		Solyc05g052050.1	Solyc05g052050.1	not a candidate	
+Sl		Solyc05g052410.3	Solyc05g052410.3	not a candidate	
+Sl	Sl_L055	Solyc06g035700.1	Solyc06g035700.1	consistent	
+Sl		Solyc06g050520.3	Solyc06g050520.3	not a candidate	
+Sl		Solyc06g051840.1	Solyc06g051840.1	not a candidate	
+Sl		Solyc06g054630.3	Solyc06g054630.3	not a candidate	
+Sl		Solyc06g063070.3	Solyc06g063070.3	not a candidate	
+Sl		Solyc06g065820.3	Solyc06g065820.3	not a candidate	
+Sl	Sl_L017	SlWRI3Lb	Solyc06g066390.3	consistent	
+Sl		Solyc06g066540.1	Solyc06g066540.1	not a candidate	
+Sl		Solyc06g068360.3	Solyc06g068360.3	not a candidate	
+Sl		Solyc06g068830.2	Solyc06g068830.2	not a candidate	
+Sl	Sl_L050	SlAP2e	Solyc06g075510.4	consistent	
+Sl		Solyc06g082590.1	Solyc06g082590.1	not a candidate	
+Sl		Solyc07g042230.1	Solyc07g042230.1	not a candidate	
+Sl	Sl_L032	Solyc07g049490.3	Solyc07g049490.3	consistent	
+Sl		Solyc07g053740.1	Solyc07g053740.1	not a candidate	
+Sl		Solyc07g054220.1	Solyc07g054220.1	not a candidate	
+Sl		Solyc07g064890.1	Solyc07g064890.1	not a candidate	
+Sl		Solyc08g007230.3	Solyc08g007230.3	not a candidate	
+Sl	Sl_L011	Solyc08g007820.1	Solyc08g007820.1	consistent	
+Sl		Solyc08g007830.1	Solyc08g007830.1	not a candidate	
+Sl	Sl_L028	Solyc08g007835.1	Solyc08g007835.1	consistent	
+Sl		Solyc08g008305.1	Solyc08g008305.1	not a candidate	
+Sl		Solyc08g066660.1	Solyc08g066660.1	not a candidate	
+Sl		Solyc08g078170.1	Solyc08g078170.1	not a candidate	
+Sl		Solyc08g078180.1	Solyc08g078180.1	not a candidate	
+Sl	Sl_L041	Solyc08g078190.2	Solyc08g078190.2	consistent	
+Sl	Sl_L009	Solyc08g078410.2	Solyc08g078410.2	consistent	
+Sl	Sl_L035	Solyc08g078420.2	Solyc08g078420.2	consistent	
+Sl	Sl_L006	Solyc08g080290.4	Solyc08g080290.4	consistent	
+Sl	Sl_L026	Solyc08g081650.3	Solyc08g081650.3	consistent	
+Sl	Sl_L072	Solyc08g081670.3	Solyc08g081670.3	consistent	
+Sl		Solyc08g081960.3	Solyc08g081960.3	not a candidate	
+Sl		Solyc08g082210.4	Solyc08g082210.4	not a candidate	
+Sl		Solyc09g009240.1	Solyc09g009240.1	not a candidate	
+Sl		Solyc09g015190.2	Solyc09g015190.2	not a candidate	
+Sl	Sl_L065	SlSoloist	Solyc09g059510.3	consistent	
+Sl		Solyc09g066340.1	Solyc09g066340.1	not a candidate	
+Sl		Solyc09g066350.1	Solyc09g066350.1	not a candidate	
+Sl		Solyc09g066360.1	Solyc09g066360.1	not a candidate	
+Sl		Solyc09g075420.3	Solyc09g075420.3	not a candidate	
+Sl		Solyc09g089910.1	Solyc09g089910.1	not a candidate	
+Sl		Solyc09g089920.1	Solyc09g089920.1	not a candidate	
+Sl		Solyc09g089930.3	Solyc09g089930.3	not a candidate	
+Sl		Solyc09g091950.1	Solyc09g091950.1	not a candidate	
+Sl		Solyc10g006130.1	Solyc10g006130.1	not a candidate	
+Sl		Solyc10g009110.1	Solyc10g009110.1	not a candidate	
+Sl		Solyc10g050970.1	Solyc10g050970.1	not a candidate	
+Sl	Sl_L054	Solyc10g076370.3	Solyc10g076370.3	consistent	
+Sl	Sl_L016	Solyc10g076380.2	Solyc10g076380.2	consistent	
+Sl	Sl_L048	Solyc10g078610.1	Solyc10g078610.1	consistent	
+Sl	Sl_L022	Solyc10g080310.3	Solyc10g080310.3	consistent	
+Sl	Sl_L049	Solyc10g080650.3	Solyc10g080650.3	consistent	
+Sl		Solyc10g083560.1	Solyc10g083560.1	not a candidate	
+Sl	Sl_L020	SlTOE2Lc	Solyc10g084340.2	consistent	
+Sl		Solyc11g006050.1	Solyc11g006050.1	not a candidate	
+Sl	Sl_L029	SlBBM	Solyc11g008560.2	consistent	
+Sl	Sl_L059	SlPLT3	Solyc11g010710.2	consistent	
+Sl		Solyc11g011740.1	Solyc11g011740.1	not a candidate	
+Sl		Solyc11g011750.1	Solyc11g011750.1	not a candidate	
+Sl		Solyc11g012980.1	Solyc11g012980.1	not a candidate	
+Sl		Solyc11g042560.1	Solyc11g042560.1	not a candidate	
+Sl		Solyc11g042580.1	Solyc11g042580.1	not a candidate	
+Sl		Solyc11g045680.3	Solyc11g045680.3	not a candidate	
+Sl		Solyc11g045690.3	Solyc11g045690.3	not a candidate	
+Sl	Sl_L045	Solyc12g005960.3	Solyc12g005960.3	consistent	
+Sl		Solyc12g008350.3	Solyc12g008350.3	not a candidate	
+Sl		Solyc12g009240.1	Solyc12g009240.1	not a candidate	
+Sl		Solyc12g009490.3	Solyc12g009490.3	not a candidate	
+Sl		Solyc12g013660.3	Solyc12g013660.3	not a candidate	
+Sl		Solyc12g038440.1	Solyc12g038440.1	not a candidate	
+Sl	Sl_L014	Solyc12g038450.1	Solyc12g038450.1	consistent	
+Sl	Sl_L038	Solyc12g042210.2	Solyc12g042210.2	consistent	
+Sl	Sl_L008	Solyc12g044390.3	Solyc12g044390.3	consistent	
+Sl	Sl_L039	Solyc12g049560.2	Solyc12g049560.2	consistent	
+Sl		Solyc12g056430.1	Solyc12g056430.1	not a candidate	
+Sl	Sl_L037	Solyc12g056590.2	Solyc12g056590.2	consistent	
+Sl		Solyc12g056980.1	Solyc12g056980.1	not a candidate	
+St	St_L004	StWRI3Le	PGSC0003DMG400037316	annotation_error	missing_exon
+St	St_L010	StWRI3Lc	PGSC0003DMG400028913	annotation_error	5'_truncation
+St	St_L014	StAP2e	PGSC0003DMG400006604	annotation_error	5'_truncation
+St	St_L022	StAIL1	PGSC0003DMG401009171	annotation_error	split_model
+St	St_L025	StANTL	PGSC0003DMG401021429;PGSC0003DMG402021429	annotation_error	split_model
+St	St_L044	StPLT1/2	PGSC0003DMG400013587	annotation_error	missing_VYL_microexon
+St	St_L047	StPLT5	PGSC0003DMG401013782	annotation_error	split_model
+St	St_L052	StWRI3La	PGSC0003DMG400014157	annotation_error	5'_truncation
+St	St_L056	StPLT3L	PGSC0003DMG400014598	annotation_error	5'_truncation;extra_sequence(intron_retention?);missing_exon;repeated-domain ORF (2 AP2/ERF domains in model, 3 in annotation)
+St	St_L058	StWRI1	PGSC0003DMG400027502	annotation_error	missing_VYL_microexon
+St	St_L064	StPLT3	PGSC0003DMG400016196;PGSC0003DMG400016197	annotation_error	split_model
+St	St_L066	StBBM	PGSC0003DMG400016252	annotation_error	missing_VYL_microexon
+St	St_L067	St_L067		annotation_error	missing_gene
+St	St_L068	St_L068		annotation_error	missing_gene
+St	St_L069	St_L069		annotation_error	missing_gene
+St	St_L070	St_L070		annotation_error	missing_gene
+St	St_L072	StAP2S		annotation_error	missing_gene
+St	St_L073	St_L073		annotation_error	missing_gene
+St	St_L074	St_L074		annotation_error	missing_gene
+St		PGSC0003DMG400000091	PGSC0003DMG400000091	not a candidate	
+St		PGSC0003DMG400000365	PGSC0003DMG400000365	not a candidate	
+St		PGSC0003DMG400000445	PGSC0003DMG400000445	not a candidate	
+St		PGSC0003DMG400000446	PGSC0003DMG400000446	not a candidate	
+St		PGSC0003DMG400000636	PGSC0003DMG400000636	not a candidate	
+St	St_L029	PGSC0003DMG400000681	PGSC0003DMG400000681	consistent	
+St		PGSC0003DMG400000811	PGSC0003DMG400000811	not a candidate	
+St		PGSC0003DMG400000910	PGSC0003DMG400000910	not a candidate	
+St		PGSC0003DMG400001343	PGSC0003DMG400001343	not a candidate	
+St		PGSC0003DMG400002185	PGSC0003DMG400002185	not a candidate	
+St	St_L039	PGSC0003DMG400002191	PGSC0003DMG400002191	consistent	
+St		PGSC0003DMG400002235	PGSC0003DMG400002235	not a candidate	
+St		PGSC0003DMG400002272	PGSC0003DMG400002272	not a candidate	
+St		PGSC0003DMG400002350	PGSC0003DMG400002350	not a candidate	
+St	St_L041	StWRI3Ld	PGSC0003DMG400002399	consistent	
+St		PGSC0003DMG400002620	PGSC0003DMG400002620	not a candidate	
+St		PGSC0003DMG400002889	PGSC0003DMG400002889	not a candidate	
+St		PGSC0003DMG400002899	PGSC0003DMG400002899	not a candidate	
+St		PGSC0003DMG400003431	PGSC0003DMG400003431	not a candidate	
+St	St_L046	PGSC0003DMG400003706	PGSC0003DMG400003706	consistent	
+St	St_L048	PGSC0003DMG400004005	PGSC0003DMG400004005	consistent	
+St	St_L049	StAP2c	PGSC0003DMG400004006	consistent	
+St	St_L050	PGSC0003DMG400004024	PGSC0003DMG400004024	consistent	
+St	St_L051	PGSC0003DMG400004025	PGSC0003DMG400004025	consistent	
+St		PGSC0003DMG400004255	PGSC0003DMG400004255	not a candidate	
+St		PGSC0003DMG400004515	PGSC0003DMG400004515	not a candidate	
+St		PGSC0003DMG400004538	PGSC0003DMG400004538	not a candidate	
+St		PGSC0003DMG400004825	PGSC0003DMG400004825	not a candidate	
+St		PGSC0003DMG400004826	PGSC0003DMG400004826	not a candidate	
+St		PGSC0003DMG400004898	PGSC0003DMG400004898	not a candidate	
+St	St_L057	StANT	PGSC0003DMG400004921	consistent	
+St	St_L011	PGSC0003DMG400005621	PGSC0003DMG400005621	consistent	
+St		PGSC0003DMG400005631	PGSC0003DMG400005631	not a candidate	
+St		PGSC0003DMG400005837	PGSC0003DMG400005837	not a candidate	
+St		PGSC0003DMG400006369	PGSC0003DMG400006369	not a candidate	
+St	St_L013	StAP2a	PGSC0003DMG400006482	consistent	
+St		PGSC0003DMG400007025	PGSC0003DMG400007025	not a candidate	
+St		PGSC0003DMG400007027	PGSC0003DMG400007027	not a candidate	
+St		PGSC0003DMG400007036	PGSC0003DMG400007036	not a candidate	
+St	St_L016	PGSC0003DMG400007458	PGSC0003DMG400007458	consistent	
+St		PGSC0003DMG400007951	PGSC0003DMG400007951	not a candidate	
+St	St_L018	PGSC0003DMG400008248	PGSC0003DMG400008248	consistent	
+St		PGSC0003DMG400008263	PGSC0003DMG400008263	not a candidate	
+St	St_L020	PGSC0003DMG400008264	PGSC0003DMG400008264	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L021	PGSC0003DMG400008352	PGSC0003DMG400008352	consistent	
+St		PGSC0003DMG400008538	PGSC0003DMG400008538	not a candidate	
+St		PGSC0003DMG400008734	PGSC0003DMG400008734	not a candidate	
+St		PGSC0003DMG400009142	PGSC0003DMG400009142	not a candidate	
+St		PGSC0003DMG400009475	PGSC0003DMG400009475	not a candidate	
+St	St_L023	PGSC0003DMG400010135	PGSC0003DMG400010135	consistent	
+St		PGSC0003DMG400010285	PGSC0003DMG400010285	not a candidate	
+St		PGSC0003DMG400010309	PGSC0003DMG400010309	not a candidate	
+St		PGSC0003DMG400010719	PGSC0003DMG400010719	not a candidate	
+St		PGSC0003DMG400010724	PGSC0003DMG400010724	not a candidate	
+St		PGSC0003DMG400010750	PGSC0003DMG400010750	not a candidate	
+St		PGSC0003DMG400010753	PGSC0003DMG400010753	not a candidate	
+St	St_L024	StTOE2Lc	PGSC0003DMG400011046	consistent	
+St	St_L033	StTOE2La	PGSC0003DMG400012038	consistent	
+St		PGSC0003DMG400012087	PGSC0003DMG400012087	not a candidate	
+St		PGSC0003DMG400012154	PGSC0003DMG400012154	not a candidate	
+St	St_L034	PGSC0003DMG400012178	PGSC0003DMG400012178	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L034	PGSC0003DMG400012179	PGSC0003DMG400012179	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L036	PGSC0003DMG400012180	PGSC0003DMG400012180	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L036	PGSC0003DMG400012181	PGSC0003DMG400012181	undetermined	split_model? (merge supported by 1 guide species)
+St		PGSC0003DMG400012305	PGSC0003DMG400012305	not a candidate	
+St		PGSC0003DMG400012497	PGSC0003DMG400012497	not a candidate	
+St	St_L040	PGSC0003DMG400012524	PGSC0003DMG400012524	consistent	
+St		PGSC0003DMG400012525	PGSC0003DMG400012525	not a candidate	
+St		PGSC0003DMG400012526	PGSC0003DMG400012526	not a candidate	
+St		PGSC0003DMG400012527	PGSC0003DMG400012527	not a candidate	
+St		PGSC0003DMG400012828	PGSC0003DMG400012828	not a candidate	
+St		PGSC0003DMG400013224	PGSC0003DMG400013224	not a candidate	
+St		PGSC0003DMG400013255	PGSC0003DMG400013255	not a candidate	
+St		PGSC0003DMG400013256	PGSC0003DMG400013256	not a candidate	
+St		PGSC0003DMG400013257	PGSC0003DMG400013257	not a candidate	
+St		PGSC0003DMG400013401	PGSC0003DMG400013401	not a candidate	
+St		PGSC0003DMG400013402	PGSC0003DMG400013402	not a candidate	
+St		PGSC0003DMG400013450	PGSC0003DMG400013450	not a candidate	
+St		PGSC0003DMG400013608	PGSC0003DMG400013608	not a candidate	
+St		PGSC0003DMG400013744	PGSC0003DMG400013744	not a candidate	
+St		PGSC0003DMG400014127	PGSC0003DMG400014127	not a candidate	
+St		PGSC0003DMG400014196	PGSC0003DMG400014196	not a candidate	
+St		PGSC0003DMG400014204	PGSC0003DMG400014204	not a candidate	
+St		PGSC0003DMG400014240	PGSC0003DMG400014240	not a candidate	
+St	St_L055	PGSC0003DMG400014309	PGSC0003DMG400014309	consistent	
+St		PGSC0003DMG400014310	PGSC0003DMG400014310	not a candidate	
+St		PGSC0003DMG400014311	PGSC0003DMG400014311	not a candidate	
+St		PGSC0003DMG400014417	PGSC0003DMG400014417	not a candidate	
+St		PGSC0003DMG400014541	PGSC0003DMG400014541	not a candidate	
+St		PGSC0003DMG400014570	PGSC0003DMG400014570	not a candidate	
+St		PGSC0003DMG400014594	PGSC0003DMG400014594	not a candidate	
+St		PGSC0003DMG400014610	PGSC0003DMG400014610	not a candidate	
+St		PGSC0003DMG400015312	PGSC0003DMG400015312	not a candidate	
+St		PGSC0003DMG400015828	PGSC0003DMG400015828	not a candidate	
+St		PGSC0003DMG400015880	PGSC0003DMG400015880	not a candidate	
+St		PGSC0003DMG400015889	PGSC0003DMG400015889	not a candidate	
+St	St_L062	PGSC0003DMG400016003	PGSC0003DMG400016003	consistent	
+St		PGSC0003DMG400016004	PGSC0003DMG400016004	not a candidate	
+St	St_L063	PGSC0003DMG400016006	PGSC0003DMG400016006	consistent	
+St		PGSC0003DMG400016812	PGSC0003DMG400016812	not a candidate	
+St		PGSC0003DMG400017051	PGSC0003DMG400017051	not a candidate	
+St		PGSC0003DMG400017107	PGSC0003DMG400017107	not a candidate	
+St	St_L015	PGSC0003DMG400017134	PGSC0003DMG400017134	real_degeneration	3 in-frame stop; 1 frameshift; CDS not multiple of 3
+St		PGSC0003DMG400017231	PGSC0003DMG400017231	not a candidate	
+St		PGSC0003DMG400017233	PGSC0003DMG400017233	not a candidate	
+St	St_L017	StSoloist	PGSC0003DMG400017485	consistent	
+St		PGSC0003DMG400017813	PGSC0003DMG400017813	not a candidate	
+St		PGSC0003DMG400018054	PGSC0003DMG400018054	not a candidate	
+St		PGSC0003DMG400018352	PGSC0003DMG400018352	not a candidate	
+St		PGSC0003DMG400018581	PGSC0003DMG400018581	not a candidate	
+St		PGSC0003DMG400018613	PGSC0003DMG400018613	not a candidate	
+St		PGSC0003DMG400018803	PGSC0003DMG400018803	not a candidate	
+St		PGSC0003DMG400019693	PGSC0003DMG400019693	not a candidate	
+St		PGSC0003DMG400020625	PGSC0003DMG400020625	not a candidate	
+St		PGSC0003DMG400021969	PGSC0003DMG400021969	not a candidate	
+St		PGSC0003DMG400022305	PGSC0003DMG400022305	not a candidate	
+St		PGSC0003DMG400022667	PGSC0003DMG400022667	not a candidate	
+St	St_L027	PGSC0003DMG400022695	PGSC0003DMG400022695	consistent	
+St		PGSC0003DMG400022759	PGSC0003DMG400022759	not a candidate	
+St		PGSC0003DMG400022823	PGSC0003DMG400022823	not a candidate	
+St	St_L028	PGSC0003DMG400023295	PGSC0003DMG400023295	consistent	
+St	St_L030	PGSC0003DMG400023593	PGSC0003DMG400023593	consistent	
+St	St_L031	PGSC0003DMG400023619	PGSC0003DMG400023619	consistent	
+St	St_L032	PGSC0003DMG400023701	PGSC0003DMG400023701	consistent	
+St		PGSC0003DMG400023717	PGSC0003DMG400023717	not a candidate	
+St		PGSC0003DMG400024145	PGSC0003DMG400024145	not a candidate	
+St		PGSC0003DMG400024408	PGSC0003DMG400024408	not a candidate	
+St	St_L038	PGSC0003DMG400024606	PGSC0003DMG400024606	consistent	
+St		PGSC0003DMG400025151	PGSC0003DMG400025151	not a candidate	
+St		PGSC0003DMG400025282	PGSC0003DMG400025282	not a candidate	
+St	St_L042	StAP2d	PGSC0003DMG400025390	consistent	
+St	St_L043	StAP2b	PGSC0003DMG400025479	consistent	
+St	St_L045	PGSC0003DMG400025582	PGSC0003DMG400025582	consistent	
+St		PGSC0003DMG400025797	PGSC0003DMG400025797	not a candidate	
+St		PGSC0003DMG400025989	PGSC0003DMG400025989	not a candidate	
+St		PGSC0003DMG400025991	PGSC0003DMG400025991	not a candidate	
+St		PGSC0003DMG400026035	PGSC0003DMG400026035	not a candidate	
+St	St_L053	PGSC0003DMG400026046	PGSC0003DMG400026046	consistent	
+St		PGSC0003DMG400026048	PGSC0003DMG400026048	not a candidate	
+St		PGSC0003DMG400026049	PGSC0003DMG400026049	not a candidate	
+St		PGSC0003DMG400026136	PGSC0003DMG400026136	not a candidate	
+St	St_L054	PGSC0003DMG400026232	PGSC0003DMG400026232	consistent	
+St		PGSC0003DMG400026260	PGSC0003DMG400026260	not a candidate	
+St		PGSC0003DMG400026261	PGSC0003DMG400026261	not a candidate	
+St		PGSC0003DMG400026461	PGSC0003DMG400026461	not a candidate	
+St		PGSC0003DMG400026821	PGSC0003DMG400026821	not a candidate	
+St		PGSC0003DMG400027117	PGSC0003DMG400027117	not a candidate	
+St	St_L060	StTOE2Lb	PGSC0003DMG400027904	consistent	
+St		PGSC0003DMG400028500	PGSC0003DMG400028500	not a candidate	
+St	St_L008	PGSC0003DMG400028700	PGSC0003DMG400028700	consistent	
+St	St_L009	PGSC0003DMG400028853	PGSC0003DMG400028853	consistent	
+St		PGSC0003DMG400029713	PGSC0003DMG400029713	not a candidate	
+St		PGSC0003DMG400030228	PGSC0003DMG400030228	not a candidate	
+St		PGSC0003DMG400030472	PGSC0003DMG400030472	not a candidate	
+St		PGSC0003DMG400030781	PGSC0003DMG400030781	not a candidate	
+St	St_L012	PGSC0003DMG400031294	PGSC0003DMG400031294	consistent	
+St		PGSC0003DMG400031795	PGSC0003DMG400031795	not a candidate	
+St		PGSC0003DMG400034101	PGSC0003DMG400034101	not a candidate	
+St		PGSC0003DMG400034457	PGSC0003DMG400034457	not a candidate	
+St		PGSC0003DMG400034583	PGSC0003DMG400034583	not a candidate	
+St		PGSC0003DMG400034739	PGSC0003DMG400034739	not a candidate	
+St		PGSC0003DMG400036107	PGSC0003DMG400036107	not a candidate	
+St	St_L003	PGSC0003DMG400036385	PGSC0003DMG400036385	consistent	
+St		PGSC0003DMG400036493	PGSC0003DMG400036493	not a candidate	
+St		PGSC0003DMG400036566	PGSC0003DMG400036566	not a candidate	
+St		PGSC0003DMG400036700	PGSC0003DMG400036700	not a candidate	
+St		PGSC0003DMG400036752	PGSC0003DMG400036752	not a candidate	
+St		PGSC0003DMG400037443	PGSC0003DMG400037443	not a candidate	
+St		PGSC0003DMG400038015	PGSC0003DMG400038015	not a candidate	
+St		PGSC0003DMG400038366	PGSC0003DMG400038366	not a candidate	
+St		PGSC0003DMG400038378	PGSC0003DMG400038378	not a candidate	
+St		PGSC0003DMG400038949	PGSC0003DMG400038949	not a candidate	
+St		PGSC0003DMG400039628	PGSC0003DMG400039628	not a candidate	
+St		PGSC0003DMG400040046	PGSC0003DMG400040046	not a candidate	
+St	St_L005	PGSC0003DMG400040222	PGSC0003DMG400040222	consistent	
+St		PGSC0003DMG400040254	PGSC0003DMG400040254	not a candidate	
+St		PGSC0003DMG400040573	PGSC0003DMG400040573	not a candidate	
+St	St_L006	PGSC0003DMG400040856	PGSC0003DMG400040856	consistent	
+St		PGSC0003DMG400040918	PGSC0003DMG400040918	not a candidate	
+St		PGSC0003DMG400041045	PGSC0003DMG400041045	not a candidate	
+St		PGSC0003DMG400041451	PGSC0003DMG400041451	not a candidate	
+St	St_L007	PGSC0003DMG400041562	PGSC0003DMG400041562	consistent	
+St		PGSC0003DMG400041863	PGSC0003DMG400041863	not a candidate	
+St		PGSC0003DMG400041883	PGSC0003DMG400041883	not a candidate	
+St		PGSC0003DMG400042256	PGSC0003DMG400042256	not a candidate	
+St	St_L001	PGSC0003DMG400043801	PGSC0003DMG400043801	consistent	
+St		PGSC0003DMG400044919	PGSC0003DMG400044919	not a candidate	
+St		PGSC0003DMG400045042	PGSC0003DMG400045042	not a candidate	
+St		PGSC0003DMG400045092	PGSC0003DMG400045092	not a candidate	
+St		PGSC0003DMG400046154	PGSC0003DMG400046154	not a candidate	
+St		PGSC0003DMG400046646	PGSC0003DMG400046646	not a candidate	
+St		PGSC0003DMG400046672	PGSC0003DMG400046672	not a candidate	
+St		PGSC0003DMG400047149	PGSC0003DMG400047149	not a candidate	
+St		PGSC0003DMG401013892	PGSC0003DMG401013892	not a candidate	
+St		PGSC0003DMG401015315	PGSC0003DMG401015315	not a candidate	
+St	St_L061	PGSC0003DMG401015891	PGSC0003DMG401015891	consistent	
+St		PGSC0003DMG401023951	PGSC0003DMG401023951	not a candidate	
+St		PGSC0003DMG402013892	PGSC0003DMG402013892	not a candidate	
+Sm	Sm_L019	SmBBM	Smechr1100315	annotation_error	missing_VYL_microexon
+Sm	Sm_L022	SmAP2b	Smechr0200934	annotation_error	extra_sequence(intron_retention?)
+Sm	Sm_L028	SmWRI1	Smechr0101241	annotation_error	missing_VYL_microexon
+Sm	Sm_L029	SmPLT3	Smechr1100195	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Sm	Sm_L034	Sm_L034	Smechr1000113	annotation_error	extra_sequence(intron_retention?)
+Sm	Sm_L047	SmPLT1/2	Smechr1201137	annotation_error	missing_VYL_microexon
+Sm	Sm_L048	SmAP2S	Smechr0200356	annotation_error	missing_VYL_microexon
+Sm		Smechr0100362	Smechr0100362	not a candidate	
+Sm		Smechr0101386	Smechr0101386	not a candidate	
+Sm		Smechr0101576	Smechr0101576	not a candidate	
+Sm		Smechr0101690	Smechr0101690	not a candidate	
+Sm		Smechr0101706	Smechr0101706	not a candidate	
+Sm	Sm_L036	Smechr0101707	Smechr0101707	consistent	
+Sm		Smechr0101710	Smechr0101710	not a candidate	
+Sm		Smechr0101712	Smechr0101712	not a candidate	
+Sm		Smechr0101713	Smechr0101713	not a candidate	
+Sm		Smechr0101714	Smechr0101714	not a candidate	
+Sm	Sm_L058	Smechr0101715	Smechr0101715	consistent	
+Sm		Smechr0102493	Smechr0102493	not a candidate	
+Sm		Smechr0102661	Smechr0102661	not a candidate	
+Sm		Smechr0102678	Smechr0102678	not a candidate	
+Sm		Smechr0103045	Smechr0103045	not a candidate	
+Sm		Smechr0103048	Smechr0103048	not a candidate	
+Sm		Smechr0103053	Smechr0103053	not a candidate	
+Sm		Smechr0103333	Smechr0103333	not a candidate	
+Sm		Smechr0103838	Smechr0103838	not a candidate	
+Sm	Sm_L054	Smechr0103902	Smechr0103902	consistent	
+Sm		Smechr0103903	Smechr0103903	not a candidate	
+Sm		Smechr0103904	Smechr0103904	not a candidate	
+Sm	Sm_L027	Smechr0103905	Smechr0103905	consistent	
+Sm	Sm_L021	Smechr0104232	Smechr0104232	consistent	
+Sm		Smechr0201642	Smechr0201642	not a candidate	
+Sm		Smechr0201643	Smechr0201643	not a candidate	
+Sm		Smechr0201679	Smechr0201679	not a candidate	
+Sm		Smechr0201680	Smechr0201680	not a candidate	
+Sm	Sm_L006	Smechr0201681	Smechr0201681	consistent	
+Sm		Smechr0201682	Smechr0201682	not a candidate	
+Sm		Smechr0201683	Smechr0201683	not a candidate	
+Sm	Sm_L025	Smechr0201684	Smechr0201684	consistent	
+Sm	Sm_L049	SmANTL	Smechr0202564	consistent	
+Sm		Smechr0202661	Smechr0202661	not a candidate	
+Sm	Sm_L051	SmAP2c	Smechr0202663	consistent	
+Sm	Sm_L023	Smechr0202696	Smechr0202696	consistent	
+Sm		Smechr0202697	Smechr0202697	not a candidate	
+Sm		Smechr0202698	Smechr0202698	not a candidate	
+Sm		Smechr0202911	Smechr0202911	not a candidate	
+Sm		Smechr0300030	Smechr0300030	not a candidate	
+Sm	Sm_L020	Smechr0300031	Smechr0300031	consistent	
+Sm		Smechr0300032	Smechr0300032	not a candidate	
+Sm		Smechr0300120	Smechr0300120	not a candidate	
+Sm		Smechr0300478	Smechr0300478	not a candidate	
+Sm	Sm_L017	SmAP2a	Smechr0300481	consistent	
+Sm		Smechr0300964	Smechr0300964	not a candidate	
+Sm		Smechr0301720	Smechr0301720	not a candidate	
+Sm		Smechr0301937	Smechr0301937	not a candidate	
+Sm		Smechr0301938	Smechr0301938	not a candidate	
+Sm		Smechr0301939	Smechr0301939	not a candidate	
+Sm		Smechr0301940	Smechr0301940	not a candidate	
+Sm		Smechr0302155	Smechr0302155	not a candidate	
+Sm		Smechr0302216	Smechr0302216	not a candidate	
+Sm	Sm_L057	Smechr0302920	Smechr0302920	consistent	
+Sm		Smechr0303111	Smechr0303111	not a candidate	
+Sm		Smechr0303156	Smechr0303156	not a candidate	
+Sm	Sm_L035	Smechr0303164	Smechr0303164	consistent	
+Sm	Sm_L039	Smechr0303167	Smechr0303167	consistent	
+Sm	Sm_L052	SmWRI3La	Smechr0303214	consistent	
+Sm		Smechr0303260	Smechr0303260	not a candidate	
+Sm		Smechr0303384	Smechr0303384	not a candidate	
+Sm	Sm_L007	Smechr0303408	Smechr0303408	consistent	
+Sm		Smechr0303510	Smechr0303510	not a candidate	
+Sm	Sm_L015	SmAIL1	Smechr0303665	consistent	
+Sm		Smechr0303670	Smechr0303670	not a candidate	
+Sm		Smechr0400139	Smechr0400139	not a candidate	
+Sm		Smechr0400471	Smechr0400471	not a candidate	
+Sm		Smechr0401071	Smechr0401071	not a candidate	
+Sm		Smechr0401694	Smechr0401694	not a candidate	
+Sm		Smechr0401788	Smechr0401788	not a candidate	
+Sm		Smechr0401853	Smechr0401853	not a candidate	
+Sm	Sm_L024	SmANT	Smechr0402092	consistent	
+Sm		Smechr0402179	Smechr0402179	not a candidate	
+Sm	Sm_L053	Smechr0402428	Smechr0402428	consistent	
+Sm		Smechr0500120	Smechr0500120	not a candidate	
+Sm		Smechr0500123	Smechr0500123	not a candidate	
+Sm		Smechr0500152	Smechr0500152	not a candidate	
+Sm	Sm_L056	SmPLT3L	Smechr0500171	consistent	
+Sm	Sm_L014	Smechr0500238	Smechr0500238	consistent	
+Sm	Sm_L008	Smechr0500239	Smechr0500239	consistent	
+Sm	Sm_L043	Smechr0500241	Smechr0500241	consistent	
+Sm		Smechr0500279	Smechr0500279	not a candidate	
+Sm		Smechr0500888	Smechr0500888	not a candidate	
+Sm		Smechr0501643	Smechr0501643	not a candidate	
+Sm		Smechr0501676	Smechr0501676	not a candidate	
+Sm	Sm_L010	Smechr0502034	Smechr0502034	consistent	
+Sm		Smechr0502127	Smechr0502127	not a candidate	
+Sm		Smechr0502153	Smechr0502153	not a candidate	
+Sm		Smechr0502203	Smechr0502203	not a candidate	
+Sm		Smechr0600961	Smechr0600961	not a candidate	
+Sm	Sm_L002	Smechr0601249	Smechr0601249	consistent	
+Sm		Smechr0601350	Smechr0601350	not a candidate	
+Sm		Smechr0601417	Smechr0601417	not a candidate	
+Sm		Smechr0601621	Smechr0601621	not a candidate	
+Sm	Sm_L016	SmWRI3Lb	Smechr0601869	consistent	
+Sm		Smechr0601926	Smechr0601926	not a candidate	
+Sm		Smechr0602117	Smechr0602117	not a candidate	
+Sm		Smechr0602192	Smechr0602192	not a candidate	
+Sm		Smechr0602270	Smechr0602270	not a candidate	
+Sm	Sm_L033	SmWRI3Lc	Smechr0602290	consistent	
+Sm		Smechr0602318	Smechr0602318	not a candidate	
+Sm	Sm_L032	SmAP2e	Smechr0602852	consistent	
+Sm		Smechr0603020	Smechr0603020	not a candidate	
+Sm		Smechr0700281	Smechr0700281	not a candidate	
+Sm	Sm_L038	SmPLT5	Smechr0700624	consistent	
+Sm		Smechr0701390	Smechr0701390	not a candidate	
+Sm		Smechr0701821	Smechr0701821	not a candidate	
+Sm		Smechr0702048	Smechr0702048	not a candidate	
+Sm		Smechr0702090	Smechr0702090	not a candidate	
+Sm		Smechr0702600	Smechr0702600	not a candidate	
+Sm		Smechr0702752	Smechr0702752	not a candidate	
+Sm	Sm_L003	Smechr0800039	Smechr0800039	consistent	
+Sm		Smechr0800086	Smechr0800086	not a candidate	
+Sm		Smechr0800087	Smechr0800087	not a candidate	
+Sm		Smechr0800088	Smechr0800088	not a candidate	
+Sm		Smechr0800090	Smechr0800090	not a candidate	
+Sm		Smechr0800131	Smechr0800131	not a candidate	
+Sm		Smechr0801420	Smechr0801420	not a candidate	
+Sm	Sm_L026	SmWRI3Ld	Smechr0801923	consistent	
+Sm		Smechr0802117	Smechr0802117	not a candidate	
+Sm		Smechr0802118	Smechr0802118	not a candidate	
+Sm		Smechr0802119	Smechr0802119	not a candidate	
+Sm		Smechr0802143	Smechr0802143	not a candidate	
+Sm		Smechr0802144	Smechr0802144	not a candidate	
+Sm		Smechr0802306	Smechr0802306	not a candidate	
+Sm	Sm_L037	Smechr0802424	Smechr0802424	consistent	split_model? (merge supported by 1 guide species)
+Sm	Sm_L042	Smechr0802425	Smechr0802425	consistent	
+Sm		Smechr0802451	Smechr0802451	not a candidate	
+Sm		Smechr0802477	Smechr0802477	not a candidate	
+Sm		Smechr0900108	Smechr0900108	not a candidate	
+Sm	Sm_L046	SmTOE2Lb	Smechr0900299	consistent	
+Sm	Sm_L050	Smechr0900892	Smechr0900892	consistent	
+Sm	Sm_L012	SmSoloist	Smechr0901425	consistent	
+Sm		Smechr0901892	Smechr0901892	not a candidate	
+Sm		Smechr0901894	Smechr0901894	not a candidate	
+Sm		Smechr0901895	Smechr0901895	not a candidate	
+Sm		Smechr0902114	Smechr0902114	not a candidate	
+Sm		Smechr0902335	Smechr0902335	not a candidate	
+Sm		Smechr0902336	Smechr0902336	not a candidate	
+Sm		Smechr0902337	Smechr0902337	not a candidate	
+Sm	Sm_L009	Smechr0902540	Smechr0902540	consistent	
+Sm		Smechr1000134	Smechr1000134	not a candidate	
+Sm		Smechr1000166	Smechr1000166	not a candidate	
+Sm	Sm_L005	SmWRI3Le	Smechr1000211	consistent	
+Sm		Smechr1000236	Smechr1000236	not a candidate	
+Sm		Smechr1000285	Smechr1000285	not a candidate	
+Sm		Smechr1000394	Smechr1000394	not a candidate	
+Sm		Smechr1001403	Smechr1001403	not a candidate	
+Sm		Smechr1001742	Smechr1001742	not a candidate	
+Sm	Sm_L041	SmTOE2Lc	Smechr1002423	consistent	
+Sm		Smechr1002527	Smechr1002527	not a candidate	
+Sm	Sm_L044	Smechr1002712	Smechr1002712	consistent	
+Sm		Smechr1002738	Smechr1002738	not a candidate	
+Sm	Sm_L013	Smechr1002899	Smechr1002899	consistent	
+Sm	Sm_L030	Smechr1100132	Smechr1100132	consistent	
+Sm		Smechr1100133	Smechr1100133	not a candidate	
+Sm		Smechr1100134	Smechr1100134	not a candidate	
+Sm		Smechr1100555	Smechr1100555	not a candidate	
+Sm	Sm_L004	Smechr1100683	Smechr1100683	consistent	
+Sm		Smechr1100854	Smechr1100854	not a candidate	
+Sm	Sm_L055	Smechr1101129	Smechr1101129	consistent	
+Sm	Sm_L001	Smechr1102045	Smechr1102045	consistent	
+Sm		Smechr1102075	Smechr1102075	not a candidate	
+Sm	Sm_L059	Smechr1102611	Smechr1102611	consistent	
+Sm	Sm_L040	Smechr1102623	Smechr1102623	consistent	
+Sm		Smechr1102720	Smechr1102720	not a candidate	
+Sm		Smechr1102721	Smechr1102721	not a candidate	
+Sm	Sm_L045	Smechr1102735	Smechr1102735	consistent	
+Sm		Smechr1200119	Smechr1200119	not a candidate	
+Sm		Smechr1200206	Smechr1200206	not a candidate	
+Sm		Smechr1200226	Smechr1200226	not a candidate	
+Sm	Sm_L018	Smechr1200475	Smechr1200475	consistent	
+Sm	Sm_L031	SmAP2d	Smechr1201535	consistent	
+Ca	Ca_L022	CaAP2c	T459_05475	annotation_error	extra_sequence(intron_retention?);missing_exon;needs assumed assembly-gap length (gap138678800-138678806:+1); alt-assembly: gap filled from independent assembly gives an intact model
+Ca	Ca_L023	CaAP2S	T459_04443	annotation_error	split_model
+Ca	Ca_L024	CaANTL	T459_06567	annotation_error	missing_VYL_microexon
+Ca	Ca_L027	CaAIL1	T459_08101	annotation_error	missing_exon;needs assumed assembly-gap length (gap27148787-27148801:+2); alt-assembly: gap filled from independent assembly gives an intact model
+Ca	Ca_L028	CaWRI3La	T459_10618	annotation_error	missing_VYL_microexon
+Ca	Ca_L036	CaPLT3L	T459_14917	annotation_error	missing_VYL_microexon
+Ca	Ca_L046	CaANT	T459_16229	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Ca	Ca_L050	CaWRI1	T459_22132	annotation_error	missing_VYL_microexon
+Ca	Ca_L054	CaWRI3Le	T459_24492	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Ca	Ca_L055	Ca_L055	T459_24396	annotation_error	split_model
+Ca	Ca_L062	CaPLT1/2	T459_28058	annotation_error	missing_VYL_microexon
+Ca	Ca_L067	CaBBM	T459_29478	annotation_error	missing_VYL_microexon
+Ca	Ca_L069	CaPLT3	T459_29304	annotation_error	missing_VYL_microexon
+Ca		T459_00149	T459_00149	not a candidate	
+Ca		T459_00173	T459_00173	not a candidate	
+Ca	Ca_L010	T459_00185	T459_00185	consistent	
+Ca	Ca_L009	T459_00211	T459_00211	consistent	
+Ca	Ca_L008	T459_00212	T459_00212	consistent	
+Ca	Ca_L008	T459_00213	T459_00213	consistent	
+Ca	Ca_L008	T459_00214	T459_00214	consistent	
+Ca	Ca_L008	T459_00215	T459_00215	consistent	
+Ca		T459_00382	T459_00382	not a candidate	
+Ca		T459_00655	T459_00655	not a candidate	
+Ca		T459_00657	T459_00657	not a candidate	
+Ca		T459_00699	T459_00699	not a candidate	
+Ca	Ca_L005	CaWRI3Ld	T459_00937	consistent	
+Ca		T459_01361	T459_01361	not a candidate	
+Ca		T459_01417	T459_01417	not a candidate	
+Ca		T459_01552	T459_01552	not a candidate	
+Ca		T459_01554	T459_01554	not a candidate	
+Ca	Ca_L012	T459_01716	T459_01716	consistent	
+Ca		T459_01717	T459_01717	not a candidate	
+Ca		T459_01718	T459_01718	not a candidate	
+Ca		T459_01721	T459_01721	not a candidate	
+Ca		T459_01722	T459_01722	not a candidate	
+Ca		T459_01723	T459_01723	not a candidate	
+Ca		T459_01725	T459_01725	not a candidate	
+Ca		T459_01726	T459_01726	not a candidate	
+Ca		T459_01727	T459_01727	not a candidate	
+Ca		T459_01728	T459_01728	not a candidate	
+Ca		T459_01729	T459_01729	not a candidate	
+Ca		T459_01731	T459_01731	not a candidate	
+Ca		T459_01732	T459_01732	not a candidate	
+Ca		T459_01767	T459_01767	not a candidate	
+Ca		T459_01769	T459_01769	not a candidate	
+Ca		T459_01770	T459_01770	not a candidate	
+Ca		T459_02038	T459_02038	not a candidate	
+Ca		T459_02299	T459_02299	not a candidate	
+Ca		T459_02944	T459_02944	not a candidate	
+Ca	Ca_L015	T459_03260	T459_03260	consistent	
+Ca	Ca_L014	T459_03261	T459_03261	consistent	
+Ca		T459_03262	T459_03262	not a candidate	
+Ca		T459_03263	T459_03263	not a candidate	
+Ca		T459_03264	T459_03264	not a candidate	
+Ca	Ca_L017	T459_03273	T459_03273	consistent	
+Ca	Ca_L006	T459_03456	T459_03456	consistent	
+Ca		T459_03935	T459_03935	not a candidate	
+Ca		T459_04008	T459_04008	not a candidate	
+Ca		T459_04010	T459_04010	not a candidate	
+Ca		T459_04011	T459_04011	not a candidate	
+Ca		T459_04163	T459_04163	not a candidate	
+Ca		T459_04175	T459_04175	not a candidate	
+Ca	Ca_L018	CaAP2b	T459_04590	consistent	
+Ca		T459_04721	T459_04721	not a candidate	
+Ca		T459_05078	T459_05078	not a candidate	
+Ca		T459_05079	T459_05079	not a candidate	
+Ca		T459_05105	T459_05105	not a candidate	
+Ca	Ca_L020	T459_05107	T459_05107	consistent	
+Ca	Ca_L021	T459_05473	T459_05473	consistent	
+Ca		T459_05573	T459_05573	not a candidate	
+Ca		T459_05574	T459_05574	not a candidate	
+Ca		T459_05575	T459_05575	not a candidate	
+Ca		T459_05576	T459_05576	not a candidate	
+Ca		T459_05577	T459_05577	not a candidate	
+Ca		T459_05578	T459_05578	not a candidate	
+Ca		T459_05579	T459_05579	not a candidate	
+Ca		T459_05580	T459_05580	not a candidate	
+Ca		T459_06232	T459_06232	not a candidate	
+Ca		T459_06337	T459_06337	not a candidate	
+Ca		T459_07017	T459_07017	not a candidate	
+Ca	Ca_L030	T459_07441	T459_07441	consistent	
+Ca		T459_07822	T459_07822	not a candidate	
+Ca		T459_07823	T459_07823	not a candidate	
+Ca		T459_07824	T459_07824	not a candidate	
+Ca		T459_08152	T459_08152	not a candidate	
+Ca		T459_08513	T459_08513	not a candidate	
+Ca		T459_08701	T459_08701	not a candidate	
+Ca		T459_08797	T459_08797	not a candidate	
+Ca		T459_08849	T459_08849	not a candidate	
+Ca	Ca_L026	T459_08927	T459_08927	consistent	
+Ca	Ca_L025	T459_09274	T459_09274	consistent	
+Ca		T459_09276	T459_09276	not a candidate	
+Ca		T459_09541	T459_09541	not a candidate	
+Ca		T459_10336	T459_10336	not a candidate	
+Ca		T459_10516	T459_10516	not a candidate	
+Ca		T459_10563	T459_10563	not a candidate	
+Ca	Ca_L029	T459_10571	T459_10571	consistent	
+Ca		T459_10672	T459_10672	not a candidate	
+Ca		T459_10807	T459_10807	not a candidate	
+Ca		T459_10831	T459_10831	not a candidate	
+Ca		T459_10934	T459_10934	not a candidate	
+Ca		T459_11012	T459_11012	not a candidate	
+Ca		T459_11089	T459_11089	not a candidate	
+Ca	Ca_L032	T459_11090	T459_11090	consistent	
+Ca		T459_11172	T459_11172	not a candidate	
+Ca		T459_11245	T459_11245	not a candidate	
+Ca		T459_11246	T459_11246	not a candidate	
+Ca		T459_11247	T459_11247	not a candidate	
+Ca		T459_11248	T459_11248	not a candidate	
+Ca		T459_11249	T459_11249	not a candidate	
+Ca		T459_11252	T459_11252	not a candidate	
+Ca		T459_11254	T459_11254	not a candidate	
+Ca	Ca_L033	T459_11255	T459_11255	undetermined	split_model;model QC: intron > 25 kb
+Ca		T459_11256	T459_11256	not a candidate	
+Ca		T459_11257	T459_11257	not a candidate	
+Ca		T459_11258	T459_11258	not a candidate	
+Ca		T459_11664	T459_11664	not a candidate	
+Ca	Ca_L035	CaAP2a	T459_11694	consistent	
+Ca		T459_11756	T459_11756	not a candidate	
+Ca		T459_11925	T459_11925	not a candidate	
+Ca		T459_12450	T459_12450	not a candidate	
+Ca		T459_12564	T459_12564	not a candidate	
+Ca	Ca_L031	T459_12633	T459_12633	consistent	
+Ca	Ca_L034	T459_13317	T459_13317	consistent	
+Ca	Ca_L041	T459_13783	T459_13783	consistent	
+Ca		T459_13838	T459_13838	not a candidate	
+Ca	Ca_L037	T459_14049	T459_14049	consistent	
+Ca		T459_14077	T459_14077	not a candidate	
+Ca		T459_14078	T459_14078	not a candidate	
+Ca	Ca_L039	T459_14623	T459_14623	real_degeneration	35 in-frame stop; 3 frameshift; CDS not multiple of 3; alt-assembly: 31/35 disabling defects identical in independent assembly
+Ca	Ca_L040	T459_14806	T459_14806	consistent	
+Ca		T459_14836	T459_14836	not a candidate	
+Ca		T459_14837	T459_14837	not a candidate	
+Ca		T459_14861	T459_14861	not a candidate	
+Ca	Ca_L042	T459_14985	T459_14985	consistent	
+Ca		T459_14986	T459_14986	not a candidate	
+Ca	Ca_L038	T459_15001	T459_15001	consistent	
+Ca		T459_15138	T459_15138	not a candidate	
+Ca		T459_16412	T459_16412	not a candidate	
+Ca		T459_16499	T459_16499	not a candidate	
+Ca		T459_17001	T459_17001	not a candidate	
+Ca	Ca_L043	CaWRI3Lb	T459_17064	consistent	
+Ca		T459_17130	T459_17130	not a candidate	
+Ca		T459_17294	T459_17294	not a candidate	
+Ca		T459_17449	T459_17449	not a candidate	
+Ca		T459_17519	T459_17519	not a candidate	
+Ca	Ca_L045	CaWRI3Lc	T459_17553	consistent	
+Ca	Ca_L044	CaAP2e	T459_18202	consistent	
+Ca		T459_18410	T459_18410	not a candidate	
+Ca		T459_19001	T459_19001	not a candidate	
+Ca	Ca_L048	T459_19920	T459_19920	consistent	
+Ca		T459_20141	T459_20141	not a candidate	
+Ca	Ca_L047	T459_20202	T459_20202	consistent	
+Ca		T459_20838	T459_20838	not a candidate	
+Ca		T459_21250	T459_21250	not a candidate	
+Ca		T459_21559	T459_21559	not a candidate	
+Ca	Ca_L049	T459_21905	T459_21905	consistent	
+Ca		T459_21949	T459_21949	not a candidate	
+Ca	Ca_L051	CaTOE2Lb	T459_22814	consistent	
+Ca		T459_22959	T459_22959	not a candidate	
+Ca	Ca_L052	T459_23188	T459_23188	consistent	
+Ca	Ca_L053	CaSoloist	T459_23413	consistent	
+Ca		T459_23925	T459_23925	not a candidate	
+Ca	Ca_L058	T459_24672	T459_24672	consistent	
+Ca		T459_25277	T459_25277	not a candidate	
+Ca	Ca_L057	T459_25527	T459_25527	consistent	
+Ca	Ca_L056	CaTOE2Lc	T459_26038	real_degeneration	1 in-frame stop; non-canonical splice GT..CT; alt-assembly: 2/2 disabling defects identical in independent assembly
+Ca		T459_26442	T459_26442	not a candidate	
+Ca		T459_26484	T459_26484	not a candidate	
+Ca		T459_26882	T459_26882	not a candidate	
+Ca		T459_26885	T459_26885	not a candidate	
+Ca	Ca_L064	T459_26888	T459_26888	undetermined	split_model;model QC: intron > 25 kb
+Ca	Ca_L063	T459_26902	T459_26902	undetermined	17 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-assembly: same exon structure is an intact ORF in the independent assembly (defect absent there: assembly error or cultivar difference)
+Ca		T459_27238	T459_27238	not a candidate	
+Ca		T459_27844	T459_27844	not a candidate	
+Ca	Ca_L059	CaAP2d	T459_28314	consistent	
+Ca		T459_28387	T459_28387	not a candidate	
+Ca		T459_29247	T459_29247	not a candidate	
+Ca	Ca_L066	T459_29248	T459_29248	consistent	
+Ca		T459_29249	T459_29249	not a candidate	
+Ca		T459_29252	T459_29252	not a candidate	
+Ca		T459_29255	T459_29255	not a candidate	
+Ca		T459_29842	T459_29842	not a candidate	
+Ca	Ca_L070	T459_29988	T459_29988	consistent	
+Ca	Ca_L065	T459_30165	T459_30165	consistent	
+Ca	Ca_L068	T459_30512	T459_30512	consistent	
+Ca		T459_30612	T459_30612	not a candidate	
+Ca		T459_30697	T459_30697	not a candidate	
+Ca		T459_32538	T459_32538	not a candidate	
+Ca		T459_32759	T459_32759	not a candidate	
+Ca	Ca_L001	T459_32944	T459_32944	consistent	
+Ca		T459_33021	T459_33021	not a candidate	
+Ca		T459_33188	T459_33188	not a candidate	
+Ca	Ca_L002	T459_33483	T459_33483	consistent	
+Ca	Ca_L003	CaTOE2L-x	T459_34069	real_degeneration	10 in-frame stop; 3 frameshift; non-canonical splice AT..AG; alt-assembly: no same-locus region in alternative assembly (best identity 0.982 < 0.99)
+Ca	Ca_L004	T459_34989	T459_34989	consistent	split_model? (merge supported by 1 guide species)
+Ca		T459_35629	T459_35629	not a candidate	
+Na	Na_L007	NaPLT1/2-2	A4A49_61014	annotation_error	missing_VYL_microexon
+Na	Na_L042	NaWRI3Le	A4A49_05297	annotation_error	missing_VYL_microexon
+Na	Na_L051	NaPLT3	A4A49_19840	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Na	Na_L055	Na_L055	A4A49_28555;A4A49_58558	annotation_error	split_model
+Na	Na_L058	Na_L058		annotation_error	missing_gene
+Na	Na_L060	NaWRI1		annotation_error	missing_gene
+Na	Na_L004	NaAP2c	A4A49_00099	consistent	
+Na	Na_L031	A4A49_00275	A4A49_00275	undetermined	split_model? (merge supported by 1 guide species)
+Na		A4A49_00276	A4A49_00276	not a candidate	
+Na		A4A49_01593	A4A49_01593	not a candidate	
+Na		A4A49_01614	A4A49_01614	not a candidate	
+Na		A4A49_02884	A4A49_02884	not a candidate	
+Na		A4A49_03054	A4A49_03054	not a candidate	
+Na		A4A49_03112	A4A49_03112	not a candidate	
+Na		A4A49_03202	A4A49_03202	not a candidate	
+Na	Na_L011	NaBBM	A4A49_03231	consistent	
+Na		A4A49_03559	A4A49_03559	not a candidate	
+Na		A4A49_03629	A4A49_03629	not a candidate	
+Na		A4A49_04007	A4A49_04007	not a candidate	
+Na		A4A49_04217	A4A49_04217	not a candidate	
+Na		A4A49_04232	A4A49_04232	not a candidate	
+Na		A4A49_04235	A4A49_04235	not a candidate	
+Na	Na_L008	NaAP2b	A4A49_04523	consistent	
+Na	Na_L046	A4A49_05036	A4A49_05036	consistent	
+Na	Na_L047	NaTOE2Lb	A4A49_05123	consistent	
+Na		A4A49_06211	A4A49_06211	not a candidate	
+Na		A4A49_06467	A4A49_06467	not a candidate	
+Na		A4A49_06847	A4A49_06847	not a candidate	
+Na	Na_L045	A4A49_07014	A4A49_07014	consistent	
+Na		A4A49_07300	A4A49_07300	not a candidate	
+Na		A4A49_07545	A4A49_07545	not a candidate	
+Na		A4A49_07601	A4A49_07601	not a candidate	
+Na		A4A49_07688	A4A49_07688	not a candidate	
+Na		A4A49_08106	A4A49_08106	not a candidate	
+Na		A4A49_08160	A4A49_08160	not a candidate	
+Na	Na_L009	A4A49_08400	A4A49_08400	consistent	
+Na		A4A49_08495	A4A49_08495	not a candidate	
+Na	Na_L052	A4A49_08576	A4A49_08576	consistent	
+Na		A4A49_08618	A4A49_08618	not a candidate	
+Na		A4A49_08959	A4A49_08959	not a candidate	
+Na		A4A49_09203	A4A49_09203	not a candidate	
+Na	Na_L010	A4A49_10140	A4A49_10140	consistent	
+Na		A4A49_10293	A4A49_10293	not a candidate	
+Na	Na_L001	A4A49_10361	A4A49_10361	consistent	
+Na		A4A49_10415	A4A49_10415	not a candidate	
+Na		A4A49_10537	A4A49_10537	not a candidate	
+Na	Na_L041	NaPLT3L	A4A49_10642	consistent	
+Na	Na_L013	NaAP2d	A4A49_10848	consistent	
+Na		A4A49_10988	A4A49_10988	not a candidate	
+Na		A4A49_11348	A4A49_11348	not a candidate	
+Na		A4A49_11674	A4A49_11674	not a candidate	
+Na		A4A49_12232	A4A49_12232	not a candidate	
+Na		A4A49_12259	A4A49_12259	not a candidate	
+Na		A4A49_12887	A4A49_12887	not a candidate	
+Na		A4A49_12888	A4A49_12888	not a candidate	
+Na	Na_L036	A4A49_12899	A4A49_12899	consistent	
+Na	Na_L032	A4A49_13807	A4A49_13807	consistent	
+Na		A4A49_13998	A4A49_13998	not a candidate	
+Na	Na_L012	A4A49_14253	A4A49_14253	consistent	
+Na		A4A49_14320	A4A49_14320	not a candidate	
+Na	Na_L040	A4A49_14321	A4A49_14321	consistent	
+Na	Na_L033	NaAP2S	A4A49_14482	consistent	
+Na		A4A49_14610	A4A49_14610	not a candidate	
+Na		A4A49_15089	A4A49_15089	not a candidate	
+Na		A4A49_15465	A4A49_15465	not a candidate	
+Na		A4A49_15620	A4A49_15620	not a candidate	
+Na		A4A49_15621	A4A49_15621	not a candidate	
+Na		A4A49_15668	A4A49_15668	not a candidate	
+Na		A4A49_16120	A4A49_16120	not a candidate	
+Na	Na_L054	A4A49_16244	A4A49_16244	consistent	
+Na		A4A49_16579	A4A49_16579	not a candidate	
+Na		A4A49_16759	A4A49_16759	not a candidate	
+Na		A4A49_16799	A4A49_16799	not a candidate	
+Na		A4A49_16905	A4A49_16905	not a candidate	
+Na	Na_L043	NaWRI3Lb	A4A49_16909	undetermined	extra_sequence(intron_retention?);missing_exon;RNA tested, introns supported 0/6
+Na		A4A49_17268	A4A49_17268	not a candidate	
+Na		A4A49_17425	A4A49_17425	not a candidate	
+Na	Na_L018	A4A49_17427	A4A49_17427	consistent	
+Na	Na_L005	NaSoloist	A4A49_17585	consistent	
+Na		A4A49_17681	A4A49_17681	not a candidate	
+Na		A4A49_17723	A4A49_17723	not a candidate	
+Na		A4A49_17843	A4A49_17843	not a candidate	
+Na		A4A49_18104	A4A49_18104	not a candidate	
+Na		A4A49_18156	A4A49_18156	not a candidate	
+Na	Na_L017	NaAIL1	A4A49_18219	consistent	
+Na	Na_L014	NaAP2e	A4A49_19373	consistent	
+Na		A4A49_19387	A4A49_19387	not a candidate	
+Na		A4A49_19642	A4A49_19642	not a candidate	
+Na	Na_L049	A4A49_20188	A4A49_20188	consistent	
+Na		A4A49_20235	A4A49_20235	not a candidate	
+Na	Na_L057	A4A49_20397	A4A49_20397	consistent	
+Na		A4A49_20472	A4A49_20472	not a candidate	
+Na		A4A49_20806	A4A49_20806	not a candidate	
+Na		A4A49_20885	A4A49_20885	not a candidate	
+Na		A4A49_20932	A4A49_20932	not a candidate	
+Na		A4A49_21042	A4A49_21042	not a candidate	
+Na		A4A49_21212	A4A49_21212	not a candidate	
+Na		A4A49_21566	A4A49_21566	not a candidate	
+Na		A4A49_21968	A4A49_21968	not a candidate	
+Na		A4A49_21979	A4A49_21979	not a candidate	
+Na		A4A49_22097	A4A49_22097	not a candidate	
+Na		A4A49_22960	A4A49_22960	not a candidate	
+Na	Na_L015	A4A49_23010	A4A49_23010	consistent	
+Na		A4A49_23016	A4A49_23016	not a candidate	
+Na		A4A49_23019	A4A49_23019	not a candidate	
+Na		A4A49_23226	A4A49_23226	not a candidate	
+Na		A4A49_23921	A4A49_23921	not a candidate	
+Na		A4A49_24041	A4A49_24041	not a candidate	
+Na		A4A49_24642	A4A49_24642	not a candidate	
+Na		A4A49_25089	A4A49_25089	not a candidate	
+Na		A4A49_25134	A4A49_25134	not a candidate	
+Na		A4A49_25493	A4A49_25493	not a candidate	
+Na		A4A49_25653	A4A49_25653	not a candidate	
+Na		A4A49_27142	A4A49_27142	not a candidate	
+Na		A4A49_27413	A4A49_27413	not a candidate	
+Na		A4A49_27754	A4A49_27754	not a candidate	
+Na		A4A49_27755	A4A49_27755	not a candidate	
+Na		A4A49_27829	A4A49_27829	not a candidate	
+Na		A4A49_28009	A4A49_28009	not a candidate	
+Na		A4A49_28100	A4A49_28100	not a candidate	
+Na	Na_L034	NaANTL	A4A49_28124	consistent	
+Na		A4A49_28228	A4A49_28228	not a candidate	
+Na	Na_L053	NaPLT5	A4A49_28363	consistent	
+Na		A4A49_28735	A4A49_28735	not a candidate	
+Na		A4A49_28744	A4A49_28744	not a candidate	
+Na		A4A49_28978	A4A49_28978	not a candidate	
+Na		A4A49_29131	A4A49_29131	not a candidate	
+Na		A4A49_29132	A4A49_29132	not a candidate	
+Na		A4A49_29133	A4A49_29133	not a candidate	
+Na		A4A49_29633	A4A49_29633	not a candidate	
+Na	Na_L003	A4A49_29936	A4A49_29936	consistent	
+Na		A4A49_30015	A4A49_30015	not a candidate	
+Na	Na_L038	A4A49_30236	A4A49_30236	consistent	
+Na		A4A49_30409	A4A49_30409	not a candidate	
+Na		A4A49_30553	A4A49_30553	not a candidate	
+Na		A4A49_30641	A4A49_30641	not a candidate	
+Na		A4A49_30642	A4A49_30642	not a candidate	
+Na		A4A49_30738	A4A49_30738	not a candidate	
+Na	Na_L048	A4A49_30862	A4A49_30862	consistent	
+Na		A4A49_30919	A4A49_30919	not a candidate	
+Na	Na_L020	NaPLT1/2	A4A49_31033	consistent	
+Na		A4A49_31675	A4A49_31675	not a candidate	
+Na		A4A49_31769	A4A49_31769	not a candidate	
+Na		A4A49_32276	A4A49_32276	not a candidate	
+Na	Na_L037	NaWRI3La	A4A49_32573	consistent	
+Na	Na_L035	A4A49_32641	A4A49_32641	consistent	
+Na		A4A49_33000	A4A49_33000	not a candidate	
+Na	Na_L016	NaTOE2La	A4A49_33107	consistent	
+Na		A4A49_33410	A4A49_33410	not a candidate	
+Na		A4A49_34477	A4A49_34477	not a candidate	
+Na		A4A49_34728	A4A49_34728	not a candidate	
+Na	Na_L030	A4A49_34862	A4A49_34862	consistent	
+Na		A4A49_34891	A4A49_34891	not a candidate	
+Na	Na_L021	NaANT	A4A49_34987	consistent	
+Na		A4A49_35008	A4A49_35008	not a candidate	
+Na	Na_L022	A4A49_35119	A4A49_35119	consistent	
+Na		A4A49_35180	A4A49_35180	not a candidate	
+Na		A4A49_35187	A4A49_35187	not a candidate	
+Na	Na_L050	A4A49_36078	A4A49_36078	consistent	
+Na		A4A49_36228	A4A49_36228	not a candidate	
+Na		A4A49_36455	A4A49_36455	not a candidate	
+Na	Na_L039	A4A49_36835	A4A49_36835	consistent	
+Na	Na_L024	A4A49_36848	A4A49_36848	consistent	
+Na		A4A49_36962	A4A49_36962	not a candidate	
+Na		A4A49_37357	A4A49_37357	not a candidate	
+Na	Na_L025	A4A49_37471	A4A49_37471	consistent	
+Na		A4A49_38093	A4A49_38093	not a candidate	
+Na		A4A49_38622	A4A49_38622	not a candidate	
+Na		A4A49_38928	A4A49_38928	not a candidate	
+Na		A4A49_39222	A4A49_39222	not a candidate	
+Na		A4A49_39586	A4A49_39586	not a candidate	
+Na		A4A49_39806	A4A49_39806	not a candidate	
+Na		A4A49_40092	A4A49_40092	not a candidate	
+Na		A4A49_40351	A4A49_40351	not a candidate	
+Na		A4A49_40581	A4A49_40581	not a candidate	
+Na		A4A49_40871	A4A49_40871	not a candidate	
+Na		A4A49_40884	A4A49_40884	not a candidate	
+Na	Na_L023	NaAP2a	A4A49_41243	consistent	
+Na	Na_L026	NaTOE2Lc	A4A49_41272	consistent	
+Na	Na_L019	A4A49_41474	A4A49_41474	consistent	
+Na		A4A49_41728	A4A49_41728	not a candidate	
+Na		A4A49_41828	A4A49_41828	not a candidate	
+Na		A4A49_42088	A4A49_42088	not a candidate	
+Na		A4A49_42272	A4A49_42272	not a candidate	
+Na		A4A49_42290	A4A49_42290	not a candidate	
+Na		A4A49_42535	A4A49_42535	not a candidate	
+Na	Na_L029	NaTOE2L-x	A4A49_42690	consistent	
+Na		A4A49_42697	A4A49_42697	not a candidate	
+Na		A4A49_43699	A4A49_43699	not a candidate	
+Na		A4A49_43728	A4A49_43728	not a candidate	
+Na		A4A49_53738	A4A49_53738	not a candidate	
+Na	Na_L044	NaWRI3Lc	A4A49_56478	consistent	
+Na		A4A49_56500	A4A49_56500	not a candidate	
+Na	Na_L028	A4A49_57094	A4A49_57094	consistent	
+Na		A4A49_57162	A4A49_57162	not a candidate	
+Na	Na_L006	A4A49_58784	A4A49_58784	consistent	
+Na		A4A49_60734	A4A49_60734	not a candidate	
+Na		A4A49_62676	A4A49_62676	not a candidate	
+Na		A4A49_62975	A4A49_62975	not a candidate	
+Na		A4A49_63107	A4A49_63107	not a candidate	
+Na		A4A49_63260	A4A49_63260	not a candidate	
+Na	Na_L027	A4A49_64911	A4A49_64911	consistent	
+Na		A4A49_65681	A4A49_65681	not a candidate	

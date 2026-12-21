@@ -1,0 +1,384 @@
+species	locus_id	call	error_type
+Sp	Sp_L001	consistent	
+Sp	Sp_L002	consistent	
+Sp	Sp_L003	consistent	
+Sp	Sp_L004	consistent	
+Sp	Sp_L005	consistent	
+Sp	Sp_L006	consistent	
+Sp	Sp_L007	consistent	
+Sp	Sp_L008	consistent	
+Sp	Sp_L009	consistent	
+Sp	Sp_L010	consistent	
+Sp	Sp_L011	consistent	
+Sp	Sp_L012	consistent	
+Sp	Sp_L013	consistent	
+Sp	Sp_L014	consistent	
+Sp	Sp_L015	consistent	
+Sp	Sp_L016	consistent	
+Sp	Sp_L017	consistent	
+Sp	Sp_L018	consistent	
+Sp	Sp_L019	consistent	
+Sp	Sp_L020	consistent	
+Sp	Sp_L021	consistent	
+Sp	Sp_L022	consistent	
+Sp	Sp_L023	consistent	
+Sp	Sp_L024	consistent	
+Sp	Sp_L025	consistent	
+Sp	Sp_L026	consistent	
+Sp	Sp_L027	consistent	
+Sp	Sp_L028	consistent	
+Sp	Sp_L029	consistent	
+Sp	Sp_L030	consistent	
+Sp	Sp_L031	consistent	
+Sp	Sp_L032	consistent	
+Sp	Sp_L033	consistent	
+Sp	Sp_L034	consistent	
+Sp	Sp_L035	undetermined	split_model? (merge supported by 1 guide species)
+Sp	Sp_L036	consistent	
+Sp	Sp_L037	consistent	
+Sp	Sp_L038	consistent	
+Sp	Sp_L039	consistent	
+Sp	Sp_L040	consistent	
+Sp	Sp_L041	consistent	
+Sp	Sp_L042	consistent	
+Sp	Sp_L043	annotation_error	extra_sequence(intron_retention?);missing_exon
+Sp	Sp_L044	annotation_error	extra_sequence(intron_retention?);missing_exon
+Sp	Sp_L045	consistent	
+Sp	Sp_L046	consistent	
+Sp	Sp_L047	consistent	
+Sp	Sp_L048	consistent	
+Sp	Sp_L049	consistent	
+Sp	Sp_L050	consistent	
+Sp	Sp_L051	consistent	
+Sp	Sp_L052	consistent	
+Sp	Sp_L053	undetermined	domain fragment (no domain or < 70% of guide length)
+Sp	Sp_L054	annotation_error	missing_gene
+Sp	Sp_L055	undetermined	missing_gene;repeated-domain ORF (3 AP2/ERF domains in model,  in annotation)
+Sp	Sp_L056	annotation_error	missing_gene
+Sp	Sp_L057	real_degeneration	19 in-frame stop; 1 frameshift; CDS not multiple of 3
+Sp	Sp_L058	annotation_error	missing_gene
+Sp	Sp_L059	annotation_error	missing_gene
+Sl	Sl_L001	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Sl	Sl_L002	consistent	
+Sl	Sl_L003	consistent	
+Sl	Sl_L004	consistent	
+Sl	Sl_L005	annotation_error	split_model
+Sl	Sl_L006	consistent	
+Sl	Sl_L007	consistent	
+Sl	Sl_L008	consistent	
+Sl	Sl_L009	consistent	
+Sl	Sl_L010	annotation_error	missing_VYL_microexon
+Sl	Sl_L011	consistent	
+Sl	Sl_L012	consistent	
+Sl	Sl_L013	undetermined	split_model? (merge supported by 1 guide species)
+Sl	Sl_L014	consistent	
+Sl	Sl_L015	consistent	
+Sl	Sl_L016	consistent	
+Sl	Sl_L017	consistent	
+Sl	Sl_L018	consistent	
+Sl	Sl_L019	consistent	
+Sl	Sl_L020	consistent	
+Sl	Sl_L021	consistent	
+Sl	Sl_L022	consistent	
+Sl	Sl_L023	annotation_error	3'_truncation;5'_truncation
+Sl	Sl_L024	consistent	
+Sl	Sl_L025	consistent	
+Sl	Sl_L026	consistent	
+Sl	Sl_L027	consistent	
+Sl	Sl_L028	consistent	
+Sl	Sl_L029	consistent	
+Sl	Sl_L030	consistent	
+Sl	Sl_L031	consistent	
+Sl	Sl_L032	consistent	
+Sl	Sl_L033	consistent	
+Sl	Sl_L034	consistent	
+Sl	Sl_L035	consistent	
+Sl	Sl_L036	consistent	
+Sl	Sl_L037	consistent	
+Sl	Sl_L038	consistent	
+Sl	Sl_L039	consistent	
+Sl	Sl_L040	consistent	
+Sl	Sl_L041	consistent	
+Sl	Sl_L042	consistent	
+Sl	Sl_L043	consistent	
+Sl	Sl_L044	consistent	
+Sl	Sl_L045	consistent	
+Sl	Sl_L046	consistent	
+Sl	Sl_L047	consistent	
+Sl	Sl_L048	consistent	
+Sl	Sl_L049	consistent	
+Sl	Sl_L050	consistent	
+Sl	Sl_L051	annotation_error	missing_VYL_microexon
+Sl	Sl_L052	annotation_error	missing_VYL_microexon;missing_exon
+Sl	Sl_L053	annotation_error	missing_VYL_microexon
+Sl	Sl_L054	consistent	
+Sl	Sl_L055	consistent	
+Sl	Sl_L056	consistent	
+Sl	Sl_L057	consistent	
+Sl	Sl_L058	consistent	
+Sl	Sl_L059	consistent	
+Sl	Sl_L060	consistent	
+Sl	Sl_L061	annotation_error	missing_VYL_microexon
+Sl	Sl_L062	annotation_error	extra_sequence(intron_retention?);missing_exon
+Sl	Sl_L063	undetermined	split_model? (merge supported by 1 guide species)
+Sl	Sl_L064	consistent	
+Sl	Sl_L065	consistent	
+Sl	Sl_L066	consistent	
+Sl	Sl_L067	consistent	
+Sl	Sl_L068	consistent	
+Sl	Sl_L069	consistent	
+Sl	Sl_L070	annotation_error	missing_exon
+Sl	Sl_L071	consistent	
+Sl	Sl_L072	consistent	
+Sl	Sl_L073	annotation_error	missing_gene
+Sl	Sl_L074	annotation_error	missing_exon
+Sl	Sl_L075	real_degeneration	5 in-frame stop; 2 frameshift
+St	St_L001	consistent	
+St	St_L003	consistent	
+St	St_L004	annotation_error	missing_exon
+St	St_L005	consistent	
+St	St_L006	consistent	
+St	St_L007	consistent	
+St	St_L008	consistent	
+St	St_L009	consistent	
+St	St_L010	annotation_error	5'_truncation
+St	St_L011	consistent	
+St	St_L012	consistent	
+St	St_L013	consistent	
+St	St_L014	annotation_error	5'_truncation
+St	St_L015	real_degeneration	3 in-frame stop; 1 frameshift; CDS not multiple of 3
+St	St_L016	consistent	
+St	St_L017	consistent	
+St	St_L018	consistent	
+St	St_L020	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L021	consistent	
+St	St_L022	annotation_error	split_model
+St	St_L023	consistent	
+St	St_L024	consistent	
+St	St_L025	annotation_error	split_model
+St	St_L027	consistent	
+St	St_L028	consistent	
+St	St_L029	consistent	
+St	St_L030	consistent	
+St	St_L031	consistent	
+St	St_L032	consistent	
+St	St_L033	consistent	
+St	St_L034	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L036	undetermined	split_model? (merge supported by 1 guide species)
+St	St_L038	consistent	
+St	St_L039	consistent	
+St	St_L040	consistent	
+St	St_L041	consistent	
+St	St_L042	consistent	
+St	St_L043	consistent	
+St	St_L044	annotation_error	missing_VYL_microexon
+St	St_L045	consistent	
+St	St_L046	consistent	
+St	St_L047	annotation_error	split_model
+St	St_L048	consistent	
+St	St_L049	consistent	
+St	St_L050	consistent	
+St	St_L051	consistent	
+St	St_L052	annotation_error	5'_truncation
+St	St_L053	consistent	
+St	St_L054	consistent	
+St	St_L055	consistent	
+St	St_L056	undetermined	5'_truncation;extra_sequence(intron_retention?);missing_exon;repeated-domain ORF (2 AP2/ERF domains in model, 3 in annotation)
+St	St_L057	consistent	
+St	St_L058	annotation_error	missing_VYL_microexon
+St	St_L060	consistent	
+St	St_L061	consistent	
+St	St_L062	consistent	
+St	St_L063	consistent	
+St	St_L064	annotation_error	split_model
+St	St_L066	annotation_error	missing_VYL_microexon
+St	St_L067	annotation_error	missing_gene
+St	St_L068	annotation_error	missing_gene
+St	St_L069	annotation_error	missing_gene
+St	St_L070	annotation_error	missing_gene
+St	St_L071	real_degeneration	22 in-frame stop; 1 frameshift; CDS not multiple of 3
+St	St_L072	annotation_error	missing_gene
+St	St_L073	annotation_error	missing_gene
+St	St_L074	annotation_error	missing_gene
+Sm	Sm_L001	consistent	
+Sm	Sm_L002	consistent	
+Sm	Sm_L003	consistent	
+Sm	Sm_L004	consistent	
+Sm	Sm_L005	consistent	
+Sm	Sm_L006	consistent	
+Sm	Sm_L007	consistent	
+Sm	Sm_L008	consistent	
+Sm	Sm_L009	consistent	
+Sm	Sm_L010	consistent	
+Sm	Sm_L012	consistent	
+Sm	Sm_L013	consistent	
+Sm	Sm_L014	consistent	
+Sm	Sm_L015	consistent	
+Sm	Sm_L016	consistent	
+Sm	Sm_L017	consistent	
+Sm	Sm_L018	consistent	
+Sm	Sm_L019	annotation_error	missing_VYL_microexon
+Sm	Sm_L020	consistent	
+Sm	Sm_L021	consistent	
+Sm	Sm_L022	annotation_error	extra_sequence(intron_retention?)
+Sm	Sm_L023	consistent	
+Sm	Sm_L024	consistent	
+Sm	Sm_L025	consistent	
+Sm	Sm_L026	consistent	
+Sm	Sm_L027	consistent	
+Sm	Sm_L028	annotation_error	missing_VYL_microexon
+Sm	Sm_L029	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Sm	Sm_L030	consistent	
+Sm	Sm_L031	consistent	
+Sm	Sm_L032	consistent	
+Sm	Sm_L033	consistent	
+Sm	Sm_L034	annotation_error	extra_sequence(intron_retention?)
+Sm	Sm_L035	consistent	
+Sm	Sm_L036	consistent	
+Sm	Sm_L037	undetermined	split_model? (merge supported by 1 guide species)
+Sm	Sm_L038	consistent	
+Sm	Sm_L039	consistent	
+Sm	Sm_L040	consistent	
+Sm	Sm_L041	consistent	
+Sm	Sm_L042	consistent	
+Sm	Sm_L043	consistent	
+Sm	Sm_L044	consistent	
+Sm	Sm_L045	consistent	
+Sm	Sm_L046	consistent	
+Sm	Sm_L047	annotation_error	missing_VYL_microexon
+Sm	Sm_L048	annotation_error	missing_VYL_microexon
+Sm	Sm_L049	consistent	
+Sm	Sm_L050	consistent	
+Sm	Sm_L051	consistent	
+Sm	Sm_L052	consistent	
+Sm	Sm_L053	consistent	
+Sm	Sm_L054	consistent	
+Sm	Sm_L055	consistent	
+Sm	Sm_L056	consistent	
+Sm	Sm_L057	consistent	
+Sm	Sm_L058	consistent	
+Sm	Sm_L059	consistent	
+Ca	Ca_L001	consistent	
+Ca	Ca_L002	consistent	
+Ca	Ca_L003	real_degeneration	10 in-frame stop; 3 frameshift; non-canonical splice AT..AG; alt-assembly: no same-locus region in alternative assembly (best identity 0.982 < 0.99)
+Ca	Ca_L004	undetermined	split_model? (merge supported by 1 guide species)
+Ca	Ca_L005	consistent	
+Ca	Ca_L006	consistent	
+Ca	Ca_L008	consistent	
+Ca	Ca_L009	consistent	
+Ca	Ca_L010	consistent	
+Ca	Ca_L012	consistent	
+Ca	Ca_L014	consistent	
+Ca	Ca_L015	consistent	
+Ca	Ca_L017	consistent	
+Ca	Ca_L018	consistent	
+Ca	Ca_L020	consistent	
+Ca	Ca_L021	consistent	
+Ca	Ca_L022	annotation_error	extra_sequence(intron_retention?);missing_exon;needs assumed assembly-gap length (gap138678800-138678806:+1); alt-assembly: gap filled from independent assembly gives an intact model
+Ca	Ca_L023	annotation_error	split_model
+Ca	Ca_L024	annotation_error	missing_VYL_microexon
+Ca	Ca_L025	consistent	
+Ca	Ca_L026	consistent	
+Ca	Ca_L027	annotation_error	missing_exon;needs assumed assembly-gap length (gap27148787-27148801:+2); alt-assembly: gap filled from independent assembly gives an intact model
+Ca	Ca_L028	annotation_error	missing_VYL_microexon
+Ca	Ca_L029	consistent	
+Ca	Ca_L030	consistent	
+Ca	Ca_L031	consistent	
+Ca	Ca_L032	consistent	
+Ca	Ca_L033	undetermined	split_model;model QC: intron > 25 kb
+Ca	Ca_L034	consistent	
+Ca	Ca_L035	consistent	
+Ca	Ca_L036	annotation_error	missing_VYL_microexon
+Ca	Ca_L037	consistent	
+Ca	Ca_L038	consistent	
+Ca	Ca_L039	real_degeneration	35 in-frame stop; 3 frameshift; CDS not multiple of 3; alt-assembly: 31/35 disabling defects identical in independent assembly
+Ca	Ca_L040	consistent	
+Ca	Ca_L041	consistent	
+Ca	Ca_L042	consistent	
+Ca	Ca_L043	consistent	
+Ca	Ca_L044	consistent	
+Ca	Ca_L045	consistent	
+Ca	Ca_L046	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Ca	Ca_L047	consistent	
+Ca	Ca_L048	consistent	
+Ca	Ca_L049	consistent	
+Ca	Ca_L050	annotation_error	missing_VYL_microexon
+Ca	Ca_L051	consistent	
+Ca	Ca_L052	consistent	
+Ca	Ca_L053	consistent	
+Ca	Ca_L054	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Ca	Ca_L055	annotation_error	split_model
+Ca	Ca_L056	real_degeneration	1 in-frame stop; non-canonical splice GT..CT; alt-assembly: 2/2 disabling defects identical in independent assembly
+Ca	Ca_L057	consistent	
+Ca	Ca_L058	consistent	
+Ca	Ca_L059	consistent	
+Ca	Ca_L062	annotation_error	missing_VYL_microexon
+Ca	Ca_L063	undetermined	17 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-assembly: same exon structure is an intact ORF in the independent assembly (defect absent there: assembly error or cultivar difference)
+Ca	Ca_L064	undetermined	split_model;model QC: intron > 25 kb
+Ca	Ca_L065	consistent	
+Ca	Ca_L066	consistent	
+Ca	Ca_L067	annotation_error	missing_VYL_microexon
+Ca	Ca_L068	consistent	
+Ca	Ca_L069	annotation_error	missing_VYL_microexon
+Ca	Ca_L070	consistent	
+Ca	Ca_L071	real_degeneration	9 in-frame stop; 3 frameshift; alt-assembly: 6/9 disabling defects identical in independent assembly
+Ca	Ca_L072	real_degeneration	1 in-frame stop; alt-assembly: 1/1 disabling defects identical in independent assembly
+Ca	Ca_L073	real_degeneration	30 in-frame stop; 1 frameshift; CDS not multiple of 3; alt-assembly: 12/30 disabling defects identical in independent assembly
+Na	Na_L001	consistent	
+Na	Na_L003	consistent	
+Na	Na_L004	consistent	
+Na	Na_L005	consistent	
+Na	Na_L006	consistent	
+Na	Na_L007	annotation_error	missing_VYL_microexon
+Na	Na_L008	consistent	
+Na	Na_L009	consistent	
+Na	Na_L010	consistent	
+Na	Na_L011	consistent	
+Na	Na_L012	consistent	
+Na	Na_L013	consistent	
+Na	Na_L014	consistent	
+Na	Na_L015	consistent	
+Na	Na_L016	consistent	
+Na	Na_L017	consistent	
+Na	Na_L018	consistent	
+Na	Na_L019	consistent	
+Na	Na_L020	consistent	
+Na	Na_L021	consistent	
+Na	Na_L022	consistent	
+Na	Na_L023	consistent	
+Na	Na_L024	consistent	
+Na	Na_L025	consistent	
+Na	Na_L026	consistent	
+Na	Na_L027	consistent	
+Na	Na_L028	consistent	
+Na	Na_L029	consistent	
+Na	Na_L030	consistent	
+Na	Na_L031	undetermined	split_model? (merge supported by 1 guide species)
+Na	Na_L032	consistent	
+Na	Na_L033	consistent	
+Na	Na_L034	consistent	
+Na	Na_L035	consistent	
+Na	Na_L036	consistent	
+Na	Na_L037	consistent	
+Na	Na_L038	consistent	
+Na	Na_L039	consistent	
+Na	Na_L040	consistent	
+Na	Na_L041	consistent	
+Na	Na_L042	annotation_error	missing_VYL_microexon
+Na	Na_L043	undetermined	extra_sequence(intron_retention?);missing_exon;RNA tested, introns supported 0/6
+Na	Na_L044	consistent	
+Na	Na_L045	consistent	
+Na	Na_L046	consistent	
+Na	Na_L047	consistent	
+Na	Na_L048	consistent	
+Na	Na_L049	consistent	
+Na	Na_L050	consistent	
+Na	Na_L051	annotation_error	missing_VYL_microexon(intron fragment in annotation)
+Na	Na_L052	consistent	
+Na	Na_L053	consistent	
+Na	Na_L054	consistent	
+Na	Na_L055	annotation_error	split_model
+Na	Na_L057	consistent	
+Na	Na_L058	annotation_error	missing_gene
+Na	Na_L059	real_degeneration	6 in-frame stop; 5 frameshift
+Na	Na_L060	annotation_error	missing_gene

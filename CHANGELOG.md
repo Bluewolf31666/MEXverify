@@ -1,5 +1,53 @@
 # Changelog
 
+## Unreleased
+- panel/: fetch_panel.sh downloads the nine-species panel (18 files, MD5 of decompressed content in
+  panel_files.tsv) and writes samples.tsv; check_panel.sh compares missing.tsv with the paper's calls. Checked: all
+  files match the inputs of the reference run; discover on the generated samples.tsv reproduces exons.tsv,
+  clusters.tsv and missing.tsv (34 missing_exon_in_genome calls).
+- tests/test_units.py (standard library unittest: sequence utilities, genome check on synthetic genes for both
+  strands and all verdicts, review note, repaired-output IDs, RNA counting/classes/intervals/junction formats,
+  samples parsing, bundled example when HMMER/DIAMOND are present) and a GitHub Actions workflow.
+- repaired outputs: one ID per repaired model (`<transcript>.mexv`) in repaired.faa, repaired.cds.fa, repaired.gff3
+  and a new `repaired_id` column in repaired.tsv. FASTA headers changed from `<sp>|<transcript>|repaired` to
+  `<transcript>.mexv species=<sp> repaired_from=<transcript> status=<status>`. repaired.gff3 gains a gene line
+  (original gene ID, spanning its repaired mRNAs) so every mRNA Parent resolves. Sequences, CDS coordinates and
+  phases unchanged; exons/clusters/missing.tsv unchanged.
+- discover: new last column `note` in `missing.tsv`: `review_recommended` for `missing_exon_in_genome` calls on a 9-nt
+  exon with score < 1.0. Verdicts, scores and all other columns and files are unchanged (9-species panel: columns
+  1-19 of missing.tsv and exons/clusters/repaired files byte-identical; 2 of 34 calls flagged).
+- Usability fixes after the reviewer-style test (2026-12-16); outputs unchanged (example: exons, clusters,
+  missing, repaired.* byte-identical):
+  - Pre-flight checks with clear messages: samples file missing, columns not tab-separated, input files missing,
+    duplicate species codes, HMM file missing, hmmsearch/diamond not on PATH, fewer species than --min-species
+    (warning), 0 proteins built for a species (GFF3 seqids vs FASTA headers).
+  - verify: --preset also accepts a path to an .env file; relative --config paths are looked up in the current
+    directory first, then in the engine. README gains a "verify mode" section (engine v1.0.0, setup, regression).
+  - example/check.sh now exits 1 when a comparison fails.
+  - runtime.tsv: per-species peak memory now includes child processes (hmmsearch).
+  - README: `consensus` column = partner exon peptide in ortholog mode (cluster consensus in flank mode);
+    found_aa/score explained, with the short-exon chance-match rate; Colab wording; test status.
+  - Colab notebook: USE_EXAMPLE toggle runs the bundled example and check.sh.
+- rna (new, optional subcommand): PSI per sample from splice-junction reads at `missing_exon_in_genome` calls
+  (STAR SJ.out.tab, 4-column junction TSV, or indexed BAM via optional pysam); classes annotation_error /
+  unannotated_alt_splicing_putative / review_low_inclusion / undetermined_rna / no_rna, borderline flag, cultivar
+  note. Writes only `rna.tsv`; discover code and outputs unchanged (example check passes).
+  Check against the development RNA classification (9-species panel, 34 confirmed calls, round 1-4 junction
+  tables): class, best-sample PSI and per-sample counts identical 34/34. Intentional differences from the
+  development script, after review (2026-12-16):
+  - 95% interval: Wilson on the junction-level proportion min/(min+S), mapped to the PSI scale (the development
+    script counted inclusion reads twice, giving too-narrow intervals). Lower bounds move by <= 0.04.
+  - borderline is tested in every qualifying sample, not only the deepest one: adds Zm00001eb144510
+    (SRR1170972, PSI 0.96); St 018306 and Ca PHT74855 stay flagged. Classes unchanged.
+  - cultivar note also for mixed evidence ("includes cultivar-mismatched samples: ..."): Sl 05g051380,
+    St 018306, Vv 023549; blank cultivar_match now means "unknown" and counts as mismatched.
+  Example data gains `rna_samples.tsv`, `rna/` junction tables and `expected_rna.tsv`.
+- discover: repaired models for every `missing_exon_in_genome` call (`repaired.tsv`, `repaired.faa`,
+  `repaired.cds.fa`, `repaired.gff3`). Existing outputs unchanged (exons/clusters/missing.tsv byte-identical on the
+  9-species panel). Check: 34/34 repaired without frame shift or internal stop; AP2 VYL-only repairs identical to
+  the AP2 pipeline v2 final models (10 loci) and matching at the VYL junction where those models carry further
+  corrections; potato bHLH AN1 repair matches mRNA JX848660 around the SARIQ exon.
+
 ## 0.1.0.dev0 - 2026-12-15 (speed-up)
 - discover: genomes streamed once in large blocks (no second read for the genome check; gene regions kept from the
   first pass), species processed in parallel (`--jobs`), faster built-in Smith-Waterman (same algorithm and

@@ -42,7 +42,7 @@ flowchart LR
 | Mode | What it does |
 |---|---|
 | `mexverify discover` | Finds short coding exons conserved across species in a gene family, lists members whose models lack them, and looks in the genome for the missing exon. |
-| `mexverify verify` | Gene-by-gene verification of family models (annotation error / real degeneration / undetermined) with a family preset (`presets/*.env`). Needs the pipeline v2 engine. |
+| `mexverify verify` | Gene-by-gene verification of family models (annotation error / real degeneration / undetermined) with a family preset (`presets/*.env`). Needs the AP2 pipeline v2 engine (see [verify](#verify-mode)). |
 
 ## Installation
 
@@ -87,10 +87,22 @@ MEXverify itself has **no Python package dependencies**.
        --cpu 4
    ```
 
+### Example data
+
+A small bundled example (5 species, gene-region slices, about 170 KB) runs in about 10 s:
+
+```bash
+mexverify discover --samples example/samples.tsv --hmm presets/TF_PlantTFDB_noaux.hmm --out example_out --cpu 2
+bash example/check.sh example_out
+```
+
+See [`example/README.md`](example/README.md) for the expected calls.
+
 ### Google Colab
 
 Open [`colab/mexverify_discover_colab.ipynb`](colab/mexverify_discover_colab.ipynb) in Colab. It installs HMMER and
-DIAMOND without conda and runs discover on inputs from Google Drive.
+DIAMOND with micromamba (no conda installation needed) and runs discover on inputs from Google Drive, or on the
+bundled example (`USE_EXAMPLE = True`).
 
 > While the repository is private, add a GitHub token with read access as a Colab secret named `GITHUB_TOKEN`.
 
@@ -101,21 +113,128 @@ DIAMOND without conda and runs discover on inputs from Google Drive.
 | `exons.tsv` | All short internal coding exons of family members |
 | `clusters.tsv` | Exons conserved in ≥ `--min-species` species (`MX001`, `MX002`, ...) with consensus peptide |
 | `missing.tsv` | Family members lacking a conserved exon, with partner, junction and genome-check verdict |
-| `repaired.tsv` | One row per model with a `missing_exon_in_genome` call: inserted exon(s), old and new protein length, status (`ok`, `frame_shift`, `internal_stop`, `not_inserted`) |
-| `repaired.faa`, `repaired.cds.fa` | Repaired protein and CDS sequences (all confirmed exons of a model inserted together) |
-| `repaired.gff3` | Repaired models (mRNA + CDS with phase; `ID=<transcript>.mexv`, `repaired_from=<transcript>`) |
-| `runtime.tsv` | Wall time and peak memory per step and per species |
+| `repaired.tsv` | One row per model with a `missing_exon_in_genome` call: repaired ID, inserted exon(s), old and new protein length, status (`ok`, `frame_shift`, `internal_stop`, `not_inserted`) |
+| `repaired.faa`, `repaired.cds.fa` | Repaired protein and CDS sequences (all confirmed exons of a model inserted together). Header: `>ID species=<sp> repaired_from=<transcript> status=<status>` |
+| `repaired.gff3` | Repaired models: gene (original gene ID), mRNA (`ID=<transcript>.mexv`, `Parent=<gene>`, `repaired_from=<transcript>`) and CDS lines with phase |
+
+The repaired ID `<transcript>.mexv` is the same in `repaired.tsv`, both FASTA files and `repaired.gff3`.
+| `runtime.tsv` | Wall time and peak memory per step and per species (peak resident memory of the MEXverify process or of its largest child process such as `hmmsearch`, whichever is larger; not a sum over parallel workers) |
 | `species/<sp>/` | Proteins (`proteins.faa`) and HMM hits (`family.domtbl`) per species |
 
 Genome-check verdicts in `missing.tsv`:
 
 | Verdict | Meaning |
 |---|---|
-| `missing_exon_in_genome` | An in-frame AG-[exon]-GT segment encoding a peptide similar to the consensus (≥ 0.5) is present in the intron |
+| `missing_exon_in_genome` | An in-frame AG-[exon]-GT segment encoding a peptide similar to the reference peptide (score ≥ 0.5) is present in the intron |
 | `in_other_isoform` | The exon exists, and another annotated isoform of the same gene already uses it |
 | `weak_match` | A candidate segment exists but is only weakly similar (0.3–0.5) |
 | `not_found` | No suitable segment in the intron |
 | `no_intron_at_junction` | The model has no intron where the exon would sit |
+
+Columns of `missing.tsv` worth knowing:
+
+- `consensus`: the reference peptide used in the genome check. In `--mode ortholog` (default) this is the peptide of
+  the partner's exon (the best orthologue that has the exon); in `--mode flank` it is the cluster consensus from
+  `clusters.tsv`.
+- `found_aa`, `score`: the peptide encoded by the candidate segment and its identity to the reference peptide. The
+  peptide includes the codons split by the two flanking junctions, so for a 9-nt exon it has 4 residues, and two of
+  them are partly fixed by the existing model. Short exons therefore reach 0.5 more easily: in a test on 4,841
+  intron junctions of Arabidopsis TF models (assumed to hold no hidden exon), the 9-nt VYLG reference gave
+  score ≥ 0.5 at 1.1% of junctions (all at 0.5 or 0.75, none at 1.0); 15-nt references at 0.04%, 45-nt at 0%.
+  Treat 9-nt calls with a score below 1.0 as needing RNA or orthologue support.
+- `note`: `review_recommended` on a `missing_exon_in_genome` call for a 9-nt exon with a score below 1.0, i.e. the
+  calls the test above says need RNA or orthologue support; empty otherwise. It does not change `verdict` or `score`.
+
+## Reproducing the nine-species panel
+
+`panel/fetch_panel.sh` downloads the genomes and annotations of the nine-species panel used in the paper (tomato,
+potato, pepper, Arabidopsis, rice, maize, soybean, grape, *P. patens*; about 4.5 GB), checks each file against the
+MD5 of its decompressed content in `panel/panel_files.tsv`, and writes `samples.tsv`:
+
+```bash
+bash panel/fetch_panel.sh panel_data
+mexverify discover --samples panel_data/samples.tsv --hmm presets/TF_PlantTFDB_noaux.hmm --out panel_out --cpu 4
+bash panel/check_panel.sh panel_out     # 34 missing_exon_in_genome calls expected
+```
+
+Sources: Ensembl Plants release 63 (tomato, potato, pepper), NCBI (Arabidopsis TAIR10.1, *P. patens* V3), RAP-DB
+(rice IRGSP-1.0, representative annotation 2026-02-05), MaizeGDB (B73 NAM-5.0, Zm00001eb.1), LegumeInfo (soybean
+Wm82.gnm6), Zenodo 10969867 (grape PN40024 T2T). If a source has re-released a file, the script reports the
+checksum difference.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Unit tests use the standard library only; the bundled-example test runs when `hmmsearch` and `diamond` are on
+`PATH`. GitHub Actions (`.github/workflows/tests.yml`) runs the unit tests on Python 3.9 and 3.12 and the example
+with HMMER 3.4 and DIAMOND 2.2.9. `tests/regression_ap2.sh` checks the 383 AP2/ERF locus calls (needs the engine and
+data, see verify mode).
+
+## verify mode
+
+`mexverify verify` runs the AP2/ERF pipeline v2 engine (Choi 2026, ap2-annotation-check v1.0.0,
+DOI 10.5281/zenodo.25186565) with a family preset. The engine is not bundled:
+
+```bash
+git clone --branch v1.0.0 https://github.com/Bluewolf31666/ap2-annotation-check.git engine
+bash engine/setup_env.sh        # miniprot, samtools, minimap2, HMMER and Python packages (see the engine README)
+mexverify verify --engine engine --genomes <prepared genomes> --work work --out out \
+       --preset AP2-VYL --config presets/paper.env
+```
+
+`--preset` takes a preset name in `<engine>/presets/` or a path to an `.env` file. `--config` paths are looked up in
+the current directory first, then in the engine folder. `presets/AP2-VYL.env` and `presets/paper.env` in this
+repository are identical to the engine v1.0.0 files. `tests/regression_ap2.sh` checks that the 383 locus calls of
+the AP2/ERF study are reproduced; it needs the engine and the six genomes listed in the engine README.
+
+## Optional: RNA-seq junction evidence
+
+`mexverify rna` checks splice-junction reads at each `missing_exon_in_genome` call. It is optional: it reads
+`missing.tsv` and junction files you already have, writes one extra table, and leaves discover output unchanged.
+Read download and alignment are not part of the tool.
+
+```bash
+mexverify rna --missing results/missing.tsv --samples rna_samples.tsv --out results/rna.tsv
+```
+
+`rna_samples.tsv` (tab-separated, header optional):
+
+| Column | Content |
+|---|---|
+| `sample` | Sample name |
+| `species` | Species code as in `--samples` of discover |
+| `junctions` | STAR `SJ.out.tab`, a 4-column TSV (`chrom`, `intron_start`, `intron_end`, `reads`; 1-based, inclusive intron), or an indexed BAM (needs `pip install pysam`) |
+| `cultivar_match` | `yes` if the sample comes from the reference genome's cultivar or accession; anything else, or blank (= `unknown`), counts as mismatched |
+
+Per sample, RL and RR are the inclusion junction reads on each side of the short exon and S the skip reads.
+PSI = 2·min(RL, RR) / (2·min(RL, RR) + S) (Song et al. 2019), and a sample counts when 2·min(RL, RR) + S ≥
+`--min-reads` (10). This PSI is a ratio of balanced inclusion reads to skip reads, not an isoform fraction: a 1:1 mix
+of inclusion and skipping isoforms gives about 0.67.
+
+| `rna_class` | Rule |
+|---|---|
+| `annotation_error` | All counted samples have PSI ≥ `--psi-high` (0.9) |
+| `unannotated_alt_splicing_putative` | A counted sample has PSI between `--psi-low` (0.1) and `--psi-high` |
+| `review_low_inclusion` | All counted samples have PSI ≤ `--psi-low` |
+| `undetermined_rna` | Junction reads present, but no sample reaches `--min-reads` |
+| `no_rna` | No junction reads |
+
+`flag` is `borderline` when, in any counted sample with skip reads, the 95% interval of PSI contains `--psi-high`.
+The interval is a Wilson interval on min(RL, RR) / (min(RL, RR) + S), mapped to the PSI scale (approximate).
+`cultivar_note` marks evidence from samples of another cultivar: the full note when every counted sample is
+mismatched, an "includes cultivar-mismatched samples" note when only some are.
+BAM input counts primary, non-duplicate alignments only. For STAR files, unique reads are used, and `--multi` adds
+multi-mapping reads.
+
+The example includes junction tables:
+
+```bash
+mexverify rna --missing example_out/missing.tsv --samples example/rna_samples.tsv --out example_out/rna.tsv
+bash example/check.sh example_out
+```
 
 ## Options
 
@@ -143,8 +262,7 @@ Each genome is read once, one chromosome at a time.
 
 ## Status
 
-Development version (see [CHANGELOG](CHANGELOG.md)). Not yet included: example data, tests, orthogroup-aware
-conservation, RNA-seq evidence, conda recipe.
+Development version (see [CHANGELOG](CHANGELOG.md)). Not yet included: orthogroup-aware conservation, conda recipe.
 
 ## Citation
 

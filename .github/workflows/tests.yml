@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install .
+      - name: Unit tests (example test skipped without HMMER/DIAMOND)
+        run: python -m unittest discover -s tests -v
+
+  example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: mexverify
+          create-args: >-
+            -c conda-forge -c bioconda
+            python=3.12 hmmer=3.4 diamond=2.2.9
+      - name: Install
+        run: pip install .
+      - name: Unit tests including the bundled example
+        run: python -m unittest discover -s tests -v
+      - name: Example from the command line
+        run: |
+          mexverify discover --samples example/samples.tsv --hmm presets/TF_PlantTFDB_noaux.hmm --out example_out --cpu 2
+          mexverify rna --missing example_out/missing.tsv --samples example/rna_samples.tsv --out example_out/rna.tsv
+          bash example/check.sh example_out

@@ -7,8 +7,8 @@ Ca	genome	Capsicum_annuum.ASM51225v2.dna.toplevel.fa.gz	7641ad535c7101a260c67be1
 Ca	gff	Capsicum_annuum.ASM51225v2.63.gff3.gz	4ddad3629c1d5c2c64d129d01ab5bb70	https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/gff3/capsicum_annuum/Capsicum_annuum.ASM51225v2.63.gff3.gz
 At	genome	GCF_000001735.4_TAIR10.1_genomic.fna.gz	cdd0e8abffbe11ad045f89e30f2721c1	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_genomic.fna.gz
 At	gff	GCF_000001735.4_TAIR10.1_genomic.gff.gz	373a2f1b047a198abe5367800375fbe6	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_genomic.gff.gz
-Os	genome	IRGSP-1.0_genome.fasta.gz	c0272c99133f017834199d512d525ea4	https://rapdb.dna.affrc.go.jp/download/archive/irgsp1/IRGSP-1.0_genome.fasta.gz
-Os	gff_tar	IRGSP-1.0_representative_2026-02-05.tar.gz	12b4108baf8902a962b3a0fe0e6283cf	https://rapdb.dna.affrc.go.jp/download/archive/irgsp1/IRGSP-1.0_representative_2026-02-05.tar.gz
+Os	genome	IRGSP-1.0_genome.fasta.gz	c0272c99133f017834199d512d525ea4	https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_genome.fasta.gz
+Os	gff_tar	IRGSP-1.0_representative_2026-02-05.tar.gz	12b4108baf8902a962b3a0fe0e6283cf	https://rapdb.dna.naro.go.jp/download/archive/irgsp1/IRGSP-1.0_representative_2026-02-05.tar.gz
 Zm	genome	Zm-B73-REFERENCE-NAM-5.0.fa.gz	42892bbb260cd0da9e14707ccdc433fa	https://download.maizegdb.org/Zm-B73-REFERENCE-NAM-5.0/Zm-B73-REFERENCE-NAM-5.0.fa.gz
 Zm	gff	Zm-B73-REFERENCE-NAM-5.0_Zm00001eb.1.gff3.gz	f871ea0778b4f12992b3ee9ebb67d4b6	https://download.maizegdb.org/Zm-B73-REFERENCE-NAM-5.0/Zm-B73-REFERENCE-NAM-5.0_Zm00001eb.1.gff3.gz
 Gm	genome	glyma.Wm82.gnm6.S97D.genome_main.fna.gz	00d663621ffb872e6212e126625d8548	https://data.legumeinfo.org/Glycine/max/genomes/Wm82.gnm6.S97D/glyma.Wm82.gnm6.S97D.genome_main.fna.gz

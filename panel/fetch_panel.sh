@@ -7,13 +7,36 @@ here=$(cd "$(dirname "$0")" && pwd)
 dest=${1:?usage: fetch_panel.sh <target_dir>}
 mkdir -p "$dest"; dest=$(cd "$dest" && pwd)
 fail=0
+OS_ENSEMBL=https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/oryza_sativa/dna/Oryza_sativa.IRGSP-1.0.dna.toplevel.fa.gz
+OS_UPPER_MD5=95a24b485e944dbc189521dcaecf8275
 while IFS=$'\t' read -r sp role file md5 url; do
   [ "$sp" = "species" ] && continue
   mkdir -p "$dest/$sp"
   out="$dest/$sp/$file"
   if [ ! -s "$out" ]; then
     echo "downloading $sp $file"
-    curl -fsSL --retry 3 -o "$out.part" "$url" && mv "$out.part" "$out"
+    curl -fsSL --retry 3 -o "$out.part" "$url" && mv "$out.part" "$out" || echo "  download failed: $url"
+  fi
+  if [ ! -s "$out" ] && [ "$sp" = "Os" ] && [ "$role" = "genome" ]; then
+    # RAP-DB unreachable: take the same IRGSP-1.0 assembly from Ensembl Plants release 63 (chr 1-12 renamed
+    # chr01-chr12, 60 nt per line). RAP-DB soft-masks repeats and Ensembl does not, so this copy is checked
+    # against the upper-case md5 of the RAP-DB file. MEXverify reads genomes in upper case.
+    echo "  using Ensembl Plants copy of IRGSP-1.0"
+    curl -fsSL --retry 3 -o "$out.ens.gz" "$OS_ENSEMBL"
+    python3 - "$out.ens.gz" "$out" <<'P'
+import sys, gzip
+recs, cur = {}, None
+for line in gzip.open(sys.argv[1], "rt"):
+    if line[0] == ">":
+        n = line[1:].split()[0]; cur = n if n.isdigit() else None
+        if cur: recs[cur] = []
+    elif cur: recs[cur].append(line.strip())
+with gzip.open(sys.argv[2], "wt", compresslevel=1) as w:
+    for i in range(1, 13):
+        s = "".join(recs[str(i)]); w.write(">chr%02d\n" % i)
+        for j in range(0, len(s), 60): w.write(s[j:j + 60] + "\n")
+P
+    rm -f "$out.ens.gz"
   fi
   if [ "$role" = "gff_tar" ]; then
     # RAP-DB representative annotation: transcripts.gff inside the archive is the annotation used
@@ -21,6 +44,10 @@ while IFS=$'\t' read -r sp role file md5 url; do
     got=$(md5sum < "$dest/$sp/IRGSP-1.0_representative/transcripts.gff" | cut -c1-32)
   else
     got=$(gzip -cdf "$out" | md5sum | cut -c1-32)
+    if [ "$sp" = "Os" ] && [ "$role" = "genome" ] && [ "$got" != "$md5" ] && \
+       [ "$(gzip -cdf "$out" | tr a-z A-Z | md5sum | cut -c1-32)" = "$OS_UPPER_MD5" ]; then
+      echo "  Os genome sequence identical to RAP-DB (upper-case md5)"; got=$md5
+    fi
   fi
   if [ "$got" = "$md5" ]; then echo "  $sp $role OK"; else echo "  $sp $role CHECKSUM DIFFERS ($got, expected $md5)"; fail=1; fi
 done < "$here/panel_files.tsv"

@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mexverify"
-version = "0.1.0.dev0"
+version = "1.0.0"
 description = "Gene-level check of gene-family annotations: discover conserved microexons and verify gene models against the genome"
 readme = "README.md"
+authors = [{name = "Hyeon Ho Choi"}]
 license = {text = "AGPL-3.0-only"}
 requires-python = ">=3.9"
 dependencies = []

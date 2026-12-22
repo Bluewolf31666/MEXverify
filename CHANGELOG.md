@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2026-12-22)
+- First release. Version set to 1.0.0; `CITATION.cff` added (author, ORCID, license). Colab notebooks no
+  longer need a GitHub token.
 - The `verify` command is renamed `locus` (per-locus calls with the AP2 ruleset, Choi 2026). `mexverify verify` is still
   accepted and runs `locus`. Arguments, engine and outputs are unchanged.
 - panel/: fetch_panel.sh downloads the nine-species panel (18 files, MD5 of decompressed content in

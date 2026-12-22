@@ -251,8 +251,9 @@ Peak memory is per process, not summed over workers.
 | 4 | 125 s | 1.1 GB |
 | 2 | 235 s | 1.1 GB |
 
-On a Google Colab runtime (2 vCPUs, Intel Xeon 2.20 GHz, 12.7 GB RAM) the same run took 1213 s (about 20 min;
-most of it in DIAMOND) with 1.1 GB peak memory per process, and all outputs were identical to the run above.
+On a Google Colab runtime (2 vCPUs, Intel Xeon 2.20 GHz, 12.7 GB RAM) with MEXverify 1.0.0 the same run took
+1303 s (about 22 min; 907 s of it in DIAMOND) with 1.1 GB peak memory per process, and `missing.tsv` was identical
+to the run above.
 
 Each genome is read once, one chromosome at a time.
 

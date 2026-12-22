@@ -61,7 +61,7 @@ ax.text(fx0 + 0.12, fy1 - 0.07, 'mexverify discover', fontsize=8.5, fontweight='
 steps = [('1  Find family members', 'hmmsearch on the primary-isoform protein of every gene model\n(other isoforms of each gene are kept for the check in step 4)'),
          ('2  Find conserved short exons', 'Internal coding exons ≤ 51 nt, same length and family, similar\nflanking peptide, kept when shared by ≥ 3 species'),
          ('3  Find members lacking a conserved exon', 'DIAMOND best partner in each other species, then local\nSmith–Waterman alignment around the exon: gap at the junction?'),
-         ('4  Check the genome', 'Search the intron at the junction for an AG–exon–GT copy (GT–AG introns)\nthat continues the upstream reading frame with no stop codon and\nmatches the cluster peptide. Exon already in another isoform → in_other_isoform')]
+         ('4  Check the genome', 'Search the intron at the junction for an AG–exon–GT copy (GT–AG introns)\nthat continues the upstream reading frame with no stop codon and matches\nthe exon peptide of the orthologous partner. Exon already in another isoform\n→ in_other_isoform')]
 sx, sw, sh, sg = 0.38, 4.74, 0.72, 0.11
 ys = []
 for i, (t, b) in enumerate(steps):
@@ -171,7 +171,7 @@ box(jx, py, jw, ph, 'Junction files (user)', 'BAM, STAR SJ.out.tab or\n4-column 
     fc='white', ec=TEAL, lw=1.1, ls=DASH, tfs=8, bfs=7, gap=0.04)
 arrow(jx, py + ph / 2, px + pw, py + ph / 2, col=TEAL)
 arrow(3.2, oy, 3.2, py + ph, ls=(0, (4, 2)), col=TEAL)
-ax.text(rx1 - 0.1, py - 0.07, 'Read download and alignment: outside the tool (example Colab notebook)', fontsize=7,
+ax.text(rx1 - 0.1, py - 0.07, 'Read download and alignment: outside the tool', fontsize=7,
         color=INK2, va='top', ha='right', style='italic')
 cy, ch = 0.63, 0.8
 cl = [('Annotation\nerror', 'every counted sample\nPSI ≥ 0.9', ORANGE_L, ORANGE, '-'),

@@ -60,7 +60,8 @@ Tested on Linux (Ubuntu 24.04 cloud VM, Python 3.13) and Google Colab (Ubuntu 24
 
 ## Quick start
 
-1. Write a `samples.tsv` (tab-separated; paths may be relative to the TSV):
+1. Write a `samples.tsv` (tab-separated; paths may be relative to the TSV). Annotations must be GFF3 (GTF is not
+   supported; convert it first, e.g. with gffread or AGAT):
 
    ```tsv
    species	genome	gff
@@ -107,7 +108,7 @@ bundled example (`USE_EXAMPLE = True`).
 | `repaired.faa`, `repaired.cds.fa` | Repaired protein and CDS sequences (all confirmed exons of a model inserted together). Header: `>ID species=<sp> repaired_from=<transcript> status=<status>` |
 | `repaired.gff3` | Repaired models: gene (original gene ID), mRNA (`ID=<transcript>.mexv`, `Parent=<gene>`, `repaired_from=<transcript>`) and CDS lines with phase |
 | `runtime.tsv` | Wall time and peak memory per step and per species (peak resident memory of the MEXverify process or of its largest child process such as `hmmsearch`, whichever is larger; not a sum over parallel workers) |
-| `species/<sp>/` | Proteins (`proteins.faa`) and HMM hits (`family.domtbl`) per species |
+| `species/<sp>/` | Proteins (`proteins.faa`), HMM hits (`family.domtbl`) and the MD5 of their inputs (`family.domtbl.inputs`, used by `--reuse`) per species |
 
 The repaired ID `<transcript>.mexv` is the same in `repaired.tsv`, both FASTA files and `repaired.gff3`.
 
@@ -236,7 +237,7 @@ bash example/check.sh example_out
 | `--jobs` | = `--cpu` | Species processed in parallel. Lower it if memory is short |
 | `--mode` | `ortholog` | `ortholog` (DIAMOND best partners + alignment) or `flank` (flank motifs) |
 | `--aligner` | `python` | `python` (built-in) or `parasail` (`pip install parasail`). Scores are identical; among co-optimal alignments parasail may choose a different one, which can change calls |
-| `--reuse` | off | Reuse existing per-species `hmmsearch` results in `--out` |
+| `--reuse` | off | Reuse existing per-species `hmmsearch` results in `--out` (only when proteins and HMM file are unchanged; checked by MD5) |
 
 ## Performance
 

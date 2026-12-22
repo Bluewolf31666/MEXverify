@@ -290,6 +290,19 @@ def write_tsv(path, rows, cols):
             w.write("\t".join(str(r.get(c, "")) for c in cols) + "\n")
 
 
+def _inputs_stamp(*paths):
+    """MD5 of the hmmsearch inputs, saved beside family.domtbl so --reuse only reuses results of the same inputs."""
+    import hashlib
+    out = []
+    for p in paths:
+        h = hashlib.md5()
+        with open(p, "rb") as fh:
+            for b in iter(lambda: fh.read(1 << 22), b""):
+                h.update(b)
+        out.append(f"{h.hexdigest()}  {os.path.basename(p)}")
+    return "\n".join(out) + "\n"
+
+
 def _species_job(args):
     """prepare + hmmsearch + exon table for one species (runs in a worker process)."""
     import resource
@@ -299,8 +312,15 @@ def _species_job(args):
     d = os.path.join(outdir, "species", sp)
     struct, regions = prepare_species(sp, genome, gff, d)
     dom = os.path.join(d, "family.domtbl")
-    if not (reuse and os.path.exists(dom)):
+    stamp_file = dom + ".inputs"
+    stamp = _inputs_stamp(os.path.join(d, "proteins.faa"), hmm)
+    old = open(stamp_file).read() if os.path.exists(stamp_file) else None
+    if reuse and os.path.exists(dom) and old != stamp:
+        log(f"{sp}: --reuse ignored, proteins or HMM changed since the saved hmmsearch run")
+    if not (reuse and os.path.exists(dom) and old == stamp):
         run_hmmsearch(hmm, os.path.join(d, "proteins.faa"), dom, cpu=cpu, hmmsearch=hmmsearch)
+        with open(stamp_file, "w") as fh:
+            fh.write(stamp)
     hits = read_domtbl(dom)
     rows = exon_table(sp, struct, hits, max_exon)
     log(f"{sp}: {len(hits)} family members, {len(rows)} short internal exons")

@@ -149,6 +149,28 @@ class RnaTests(unittest.TestCase):
         lo, hi = rna.psi_ci(10, 10)  # PSI = 2*10/(2*10+10) = 0.67
         self.assertTrue(lo < 2 / 3 < hi)
 
+    def test_min_reads_zero_and_bam_suffix(self):
+        # --min-reads 0 must not divide by zero on a sample without informative reads
+        cls, best, q = rna.classify([("s1", (0, 0, 0), "yes"), ("s2", (5, 0, 0), "yes")], 0, 0.9, 0.1)
+        self.assertEqual(cls, "undetermined_rna")
+        self.assertTrue(rna._is_bam("x.BAM") and rna._is_bam("x.bam") and not rna._is_bam("x.tsv"))
+
+    def test_unknown_species_warning(self):
+        import contextlib
+        import io
+        d = tempfile.mkdtemp()
+        m, man, j = os.path.join(d, "missing.tsv"), os.path.join(d, "man.tsv"), os.path.join(d, "j.tsv")
+        wr(m, "cluster\tspecies\ttranscript\texon_nt\tchrom\tg_start\tg_end\tverdict\n"
+              "MX1\tSl\tt1\t9\tc\t50\t58\tmissing_exon_in_genome\n")
+        wr(j, "chrom\tintron_start\tintron_end\treads\nc\t10\t49\t30\nc\t59\t99\t30\n")
+        wr(man, "sample\tspecies\tjunctions\tcultivar_match\ns1\tSI\tj.tsv\tyes\n")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rows = rna.run(m, man, os.path.join(d, "rna.tsv"))
+        self.assertIn("species 'SI' is not in", err.getvalue())
+        self.assertEqual(rows[0][7], "no_rna")
+        shutil.rmtree(d)
+
     def test_star_and_tsv_tables(self):
         d = tempfile.mkdtemp()
         sj, tsv = os.path.join(d, "SJ.out.tab"), os.path.join(d, "j.tsv")

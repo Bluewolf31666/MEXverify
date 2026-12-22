@@ -1,5 +1,6 @@
-"""Read CDS structures from GFF3/GTF-like files of the main annotation sources
-(Ensembl, RefSeq, Phytozome/LIS, MaizeGDB, RAP-DB, EVM/MAKER style)."""
+"""Read CDS structures from GFF3 files of the main annotation sources
+(Ensembl, RefSeq, Phytozome/LIS, MaizeGDB, RAP-DB, EVM/MAKER style).
+GTF (key "value" attributes) is not supported: convert it to GFF3 first, e.g. with gffread or AGAT."""
 import collections
 from .seqio import opener
 

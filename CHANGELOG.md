@@ -1,6 +1,14 @@
 # Changelog
 
 ## 1.0.0 (2026-12-22)
+- Fixes after code review (outputs unchanged: example exons/clusters/missing/repaired/rna and the 9-species rna
+  table byte-identical to the previous commit):
+  - rna: `--min-reads 0` no longer divides by zero; a warning when a manifest species is not in missing.tsv
+    (previously silent `no_rna`); `.BAM` recognised in any letter case.
+  - discover `--reuse`: reuses hmmsearch results only when proteins and HMM file are unchanged (MD5 saved in
+    `species/<sp>/family.domtbl.inputs`); otherwise hmmsearch runs again.
+  - Annotation input documented as GFF3 only (GTF not supported).
+  - pyproject.toml: SPDX license expression (setuptools >= 77).
 - First release. Version set to 1.0.0; `CITATION.cff` added (author, ORCID, license). Colab notebooks no
   longer need a GitHub token.
 - The `verify` command is renamed `locus` (per-locus calls with the AP2 ruleset, Choi 2026). `mexverify verify` is still

@@ -68,6 +68,10 @@ def read_manifest(path):
     return out
 
 
+def _is_bam(p):
+    return p.lower().endswith(".bam")
+
+
 def _alias(c):
     return c[3:] if c.lower().startswith("chr") else "chr" + c
 
@@ -129,7 +133,7 @@ def classify(per, min_reads, hi, lo):
     for name, (rl, rr, sk), cm in per:
         m = min(rl, rr)
         n = 2 * m + sk
-        if n >= min_reads:
+        if n and n >= min_reads:  # n = 0 never counts, also with --min-reads 0
             q.append((2 * m / n, n, m, name, cm, sk))
     if not any(sum(c) for _, c, _ in per):
         return "no_rna", None, q
@@ -147,11 +151,18 @@ def classify(per, min_reads, hi, lo):
 
 
 def run(missing, manifest, out, min_reads=10, hi=0.9, lo=0.1, multi=False):
-    calls = [r for r in csv.DictReader(open(missing), delimiter="\t") if r["verdict"] == "missing_exon_in_genome"]
+    with open(missing) as fh:
+        allrows = list(csv.DictReader(fh, delimiter="\t"))
+    calls = [r for r in allrows if r["verdict"] == "missing_exon_in_genome"]
     samples = read_manifest(manifest)
+    known = {r["species"] for r in allrows}
+    for s in samples:
+        if s["species"] not in known:
+            print(f"[mexverify rna] warning: sample {s['sample']}: species '{s['species']}' is not in {missing} "
+                  f"(species there: {', '.join(sorted(known))}); its reads are not used", file=sys.stderr)
     tables = {}
     for s in samples:
-        if not s["junctions"].endswith(".bam"):
+        if not _is_bam(s["junctions"]):
             tables[s["sample"]] = load_table(s["junctions"], multi)
     rows = []
     for c in calls:
@@ -160,7 +171,7 @@ def run(missing, manifest, out, min_reads=10, hi=0.9, lo=0.1, multi=False):
         for s in samples:
             if s["species"] != c["species"]:
                 continue
-            if s["junctions"].endswith(".bam"):
+            if _is_bam(s["junctions"]):
                 junc = bam_junctions(s["junctions"], c["chrom"], ms - 1, me + 1)
             else:
                 t = tables[s["sample"]]

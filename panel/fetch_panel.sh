@@ -9,6 +9,7 @@ mkdir -p "$dest"; dest=$(cd "$dest" && pwd)
 fail=0
 OS_ENSEMBL=https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/oryza_sativa/dna/Oryza_sativa.IRGSP-1.0.dna.toplevel.fa.gz
 OS_UPPER_MD5=95a24b485e944dbc189521dcaecf8275
+ZM_ENSEMBL=https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/zea_mays/dna/Zea_mays.Zm-B73-REFERENCE-NAM-5.0.dna.toplevel.fa.gz
 while IFS=$'\t' read -r sp role file md5 url; do
   [ "$sp" = "species" ] && continue
   mkdir -p "$dest/$sp"
@@ -16,6 +17,29 @@ while IFS=$'\t' read -r sp role file md5 url; do
   if [ ! -s "$out" ]; then
     echo "downloading $sp $file"
     curl -fsSL --retry 3 -o "$out.part" "$url" && mv "$out.part" "$out" || echo "  download failed: $url"
+  fi
+  if [ ! -s "$out" ] && [ "$sp" = "Zm" ] && [ "$role" = "genome" ]; then
+    # MaizeGDB unreachable: the same B73 NAM-5.0 assembly from Ensembl Plants release 63 (chr 1-10 renamed chr1-chr10,
+    # 80 nt per line) is byte-identical to the MaizeGDB file after decompression, so the normal check below applies.
+    echo "  using Ensembl Plants copy of Zm-B73-REFERENCE-NAM-5.0"
+    curl -fsSL --retry 3 -o "$out.ens.gz" "$ZM_ENSEMBL"
+    python3 - "$out.ens.gz" "$out" <<'P'
+import sys, gzip
+with gzip.open(sys.argv[1], "rt") as f, gzip.open(sys.argv[2], "wt", compresslevel=1) as w:
+    buf, name = [], None
+    def flush():
+        if name is None:
+            return
+        s = "".join(buf); w.write(">" + name + "\n")
+        for j in range(0, len(s), 80): w.write(s[j:j + 80] + "\n")
+    for line in f:
+        if line[0] == ">":
+            flush(); n = line[1:].split()[0]; name = "chr" + n if n.isdigit() else n; buf = []
+        else:
+            buf.append(line.strip())
+    flush()
+P
+    rm -f "$out.ens.gz"
   fi
   if [ ! -s "$out" ] && [ "$sp" = "Os" ] && [ "$role" = "genome" ]; then
     # RAP-DB unreachable: take the same IRGSP-1.0 assembly from Ensembl Plants release 63 (chr 1-12 renamed

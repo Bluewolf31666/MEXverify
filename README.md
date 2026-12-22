@@ -1,7 +1,7 @@
 <h1 align="center">MEXverify</h1>
 
 <p align="center">
-  Gene-level check of gene-family annotations against the genome, centred on short conserved coding exons.
+  Genome-level detection of missing microexons in gene-family annotations, tested on plant transcription factors.
 </p>
 
 <p align="center">

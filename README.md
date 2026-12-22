@@ -6,10 +6,15 @@
 
 <p align="center">
   <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg">
-<img alt="Python 3.9+" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&amp;logoColor=white">
-  <img alt="Pure Python" src="https://img.shields.io/badge/python%20deps-none-success.svg">
+  <img alt="Python ≥3.9" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&amp;logoColor=white">
+  <img alt="Python deps: none" src="https://img.shields.io/badge/python%20deps-none-success.svg">
   <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue.svg">
+  <a href="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_discover_colab.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> · <a href="#how-it-works">How it works</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick start</a> · <a href="#outputs">Outputs</a> · <a href="#performance">Performance</a> · <a href="#citation">Citation</a>
 </p>
 
 ---
@@ -19,6 +24,16 @@
 MEXverify targets short coding exons (≤ 51 nt; default) in gene families. It compares gene models across
 species, identifies short exons conserved within a family, and checks the genome of every model that lacks
 one for an in-frame, splice-site-flanked copy of the exon.
+
+### Key benchmark results
+
+| Metric | Result |
+|---|---|
+| Plant panel | 9 species (moss to maize; pepper 3.1 Gb, maize 2.2 Gb) |
+| Genome-confirmed missing exons | 34 across 5 TF families |
+| *In silico* deletion benchmark | 253 / 322 recovered (79%), no new calls on untouched genes |
+| Negative control (*WRKY*) | 0 calls |
+| Runtime & memory (4 CPU cores, no GPU) | 125 s · 1.1 GB peak memory per process |
 
 ## How it works
 
@@ -242,7 +257,7 @@ bash example/check.sh example_out
 ## Performance
 
 9-species plant panel (tomato, potato, pepper, Arabidopsis, rice, maize, soybean, grape, *P. patens*;
-47 TF Pfam profiles), all nine species including pepper (3.1 Gb) and maize (2.1 Gb). Linux VM, Intel Xeon 2.30 GHz,
+47 TF Pfam profiles), all nine species including pepper (3.1 Gb) and maize (2.2 Gb). Linux VM, Intel Xeon 2.30 GHz,
 15 GB RAM, no GPU. Warm file cache (first run after a restart: up to 206 s on 4 cores and 276 s on 2 cores).
 Peak memory is per process, not summed over workers.
 

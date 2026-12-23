@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- discover: the all-vs-all DIAMOND search no longer stops at 500 targets per query (`--max-target-seqs 0`). In
+  large families, same-species paralogs could otherwise fill the list and hide another species' best hit without
+  a warning. On the 9-species panel 38% of queries reached 500, but no best hit per species changed: all outputs
+  and the deletion benchmark are byte-identical to 1.0.1. Cost: DIAMOND step about 20% longer, same memory.
+
+
 ## 1.0.1 (2026-12-23)
 - discover: when none of the sequence names in a species' GFF3 matches a sequence name in its genome FASTA
   (for example `chr1` in one file and `1` in the other), the run now stops with an error message that names the

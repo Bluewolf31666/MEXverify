@@ -440,7 +440,9 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
 
 # ---------------------------------------------------------------- ortholog-aware missing exons
 def best_hits(proteins_by_sp, workdir, cpu=4, diamond="diamond"):
-    """All-vs-all DIAMOND within the family. Returns {(sp,tx): {target_sp: (sp2,tx2,bits,qs,ss)}}."""
+    """All-vs-all DIAMOND within the family. Returns {(sp,tx): {target_sp: (sp2,tx2,bits,qs,ss)}}.
+    No limit on targets per query (--max-target-seqs 0): with a limit, same-species paralogs of a large family
+    could push every hit of another species out of the reported list without a warning."""
     from .seqio import write_fasta
     faa = os.path.join(workdir, "family_all.faa")
     recs = [(f"{sp}|{t}", p) for sp, d in proteins_by_sp.items() for t, p in d.items()]
@@ -449,7 +451,7 @@ def best_hits(proteins_by_sp, workdir, cpu=4, diamond="diamond"):
     subprocess.run([diamond, "makedb", "--in", faa, "-d", db, "--quiet"], check=True)
     out = os.path.join(workdir, "family_allvsall.tsv")
     subprocess.run([diamond, "blastp", "-q", faa, "-d", db, "-o", out, "--quiet", "--threads", str(cpu),
-                    "--more-sensitive", "--max-target-seqs", "500", "--evalue", "1e-5",
+                    "--more-sensitive", "--max-target-seqs", "0", "--evalue", "1e-5",
                     "--outfmt", "6", "qseqid", "sseqid", "pident", "qstart", "qend", "sstart", "send", "bitscore"],
                    check=True)
     best = collections.defaultdict(dict)

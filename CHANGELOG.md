@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+- discover: when none of the sequence names in a species' GFF3 matches a sequence name in its genome FASTA
+  (for example `chr1` in one file and `1` in the other), the run now stops with an error message that names the
+  problem, shows example names from both files and exits with code 1. In 1.0.0 this case hung without a message
+  when species ran in parallel (`--cpu`/`--jobs` 2 or more with 2 or more species); with one worker it already
+  exited with a shorter message.
+- Outputs are unchanged: example and 9-species panel exons/clusters/missing/repaired files are byte-identical
+  to 1.0.0. The 1.0.0 benchmark results are not affected (all panel annotations use the genome's sequence names).
+
+
 ## 1.0.0 (2026-12-22)
 - Fixes after code review (outputs unchanged: example exons/clusters/missing/repaired/rna and the 9-species rna
   table byte-identical to the previous commit):

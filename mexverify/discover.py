@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from .gff import read_cds, primary_transcripts
-from .seqio import iter_fasta, read_fasta, write_fasta, translate, revcomp
+from .seqio import iter_fasta, opener, read_fasta, write_fasta, translate, revcomp
 
 
 def log(*a):
@@ -58,6 +58,39 @@ class Region:
 REGION_PAD = 1000
 
 
+class InputError(Exception):
+    """Problem with a species' input files. A plain Exception (not SystemExit) so that it also reaches the
+    main process when species run in worker processes; run() turns it into an error exit."""
+
+
+def _fasta_names(path, limit=200000):
+    names = []
+    with opener(path) as fh:
+        for line in fh:
+            if line.startswith(">"):
+                names.append(line[1:].split()[0])
+                if len(names) >= limit:
+                    break
+    return names
+
+
+def _name_mismatch_message(sp, n_tx, gff_names, seen, genome, gff):
+    """Error text for a species with no usable protein, naming the most likely cause."""
+    msg = f"{sp}: 0 proteins built from {n_tx} transcripts."
+    if gff_names and not seen:
+        fa = _fasta_names(genome)
+        g_ex, f_ex = sorted(gff_names)[:3], fa[:3]
+        msg += (f" None of the sequence names in the annotation ({gff}) is a sequence name in the genome ({genome})."
+                f" Annotation uses e.g. {', '.join(g_ex)}; genome uses e.g. {', '.join(f_ex) or '(no sequences)'}.")
+        strip = lambda n: n.lower()[3:] if n.lower().startswith("chr") else n.lower()  # noqa: E731
+        if {strip(n) for n in gff_names} & {strip(n) for n in fa}:
+            msg += " The names differ only by a 'chr' prefix (e.g. chr1 vs 1)."
+        msg += " Rename the sequences in one file so that both use the same names."
+    else:
+        msg += f" Check that the GFF3 seqids match the FASTA headers of {genome} and that CDS features are present."
+    return msg
+
+
 def prepare_species(sp, genome, gff, outdir, all_isoforms=False):
     """Build proteins from genome + GFF (primary isoform per gene). Returns (structures dict, regions dict).
     The genome is streamed one chromosome at a time; for every kept transcript the genomic region it spans
@@ -99,8 +132,7 @@ def prepare_species(sp, genome, gff, outdir, all_isoforms=False):
         struct[t] = dict(r, prot=prot,
                          iso_segs=[seg for t2 in gene_tx.get(r["gene"], [t]) for seg in cds[t2]["segs"]])
     if not recs:
-        raise SystemExit(f"{sp}: 0 proteins built from {len(keep)} transcripts - check that the GFF3 seqids match "
-                         f"the FASTA headers of {genome}")
+        raise InputError(_name_mismatch_message(sp, len(keep), chroms, seen, genome, gff))
     write_fasta(os.path.join(outdir, "proteins.faa"), recs)
     log(f"{sp}: {len(recs)} proteins (of {len(keep)} transcripts)")
     return struct, regions
@@ -352,12 +384,18 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
     results = pool.imap(_species_job, tasks) if pool else map(_species_job, tasks)
     all_rows, structs, members, regions = [], {}, {}, {}
     per_sp = []
-    for sp, rows, st, reg, info in results:  # sample order is kept, so outputs are identical to a serial run
-        all_rows += rows
-        structs[sp] = st
-        members[sp] = {t: r["prot"] for t, r in st.items()}
-        regions[sp] = reg
-        per_sp.append(info)
+    try:
+        for sp, rows, st, reg, info in results:  # sample order is kept, so outputs are identical to a serial run
+            all_rows += rows
+            structs[sp] = st
+            members[sp] = {t: r["prot"] for t, r in st.items()}
+            regions[sp] = reg
+            per_sp.append(info)
+    except InputError as e:
+        if pool:
+            pool.terminate()
+            pool.join()
+        raise SystemExit(str(e))
     if pool:
         pool.close()
         pool.join()

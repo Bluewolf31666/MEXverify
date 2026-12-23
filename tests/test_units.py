@@ -199,6 +199,23 @@ class CliTests(unittest.TestCase):
         shutil.rmtree(d)
 
 
+class SeqidMismatchTest(unittest.TestCase):
+    def test_error_exit_not_hang_with_workers(self):
+        # GFF seqids that are not in the genome: clear error and non-zero exit, also with worker processes
+        d = tempfile.mkdtemp()
+        fa, gff = os.path.join(d, "g.fa"), os.path.join(d, "a.gff3")
+        wr(fa, ">1\n" + "ATG" + "GCT" * 40 + "TAA\n")
+        wr(gff, "##gff-version 3\nchr1\tt\tmRNA\t1\t126\t.\t+\t.\tID=t1;Parent=g1\n"
+                "chr1\tt\tCDS\t1\t126\t.\t+\t0\tParent=t1\n")
+        code = ("import sys; sys.path.insert(0, %r); from mexverify import discover; "
+                "discover.run([('A', %r, %r), ('B', %r, %r)], 'x.hmm', %r, cpu=2)" % (ROOT, fa, gff, fa, gff, d))
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("0 proteins built", r.stderr)
+        self.assertIn("'chr' prefix", r.stderr)
+        shutil.rmtree(d)
+
+
 class LocusCommandTest(unittest.TestCase):
     def _run(self, *a):
         env = dict(os.environ, PYTHONPATH=ROOT, MEXVERIFY_ENGINE="")

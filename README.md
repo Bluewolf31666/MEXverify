@@ -8,7 +8,7 @@
   <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg">
   <img alt="Python ≥3.9" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&amp;logoColor=white">
   <img alt="Python deps: none" src="https://img.shields.io/badge/python%20deps-none-success.svg">
-  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-blue.svg">
+  <img alt="Version 1.0.2" src="https://img.shields.io/badge/version-1.0.2-blue.svg">
   <a href="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_discover_colab.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
 </p>
@@ -274,7 +274,7 @@ Each genome is read once, one chromosome at a time.
 
 ## Status
 
-Version 1.0.1 (see [CHANGELOG](CHANGELOG.md)). Not yet included: orthogroup-aware conservation, conda recipe.
+Version 1.0.2 (see [CHANGELOG](CHANGELOG.md)). Not yet included: orthogroup-aware conservation, conda recipe.
 
 ## Citation
 

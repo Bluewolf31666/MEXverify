@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 (2026-12-23)
 - discover: the all-vs-all DIAMOND search no longer stops at 500 targets per query (`--max-target-seqs 0`). In
   large families, same-species paralogs could otherwise fill the list and hide another species' best hit without
   a warning. On the 9-species panel 38% of queries reached 500, but no best hit per species changed: all outputs
-  and the deletion benchmark are byte-identical to 1.0.1. Cost: DIAMOND step about 20% longer, same memory.
+  and the deletion benchmark are byte-identical to 1.0.1 (and 1.0.0). Cost: DIAMOND step about 20% longer, same memory.
 
 
 ## 1.0.1 (2026-12-23)

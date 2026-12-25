@@ -1,5 +1,6 @@
-"""Draw the MEXverify workflow figure (docs/mexverify_workflow.png).
+"""Draw the MEXverify 2.0 workflow figure (docs/mexverify_workflow.png).
 
+Solid lines: what a run does by default. Dashed lines: optional, off by default.
 Usage: python make_workflow_figure.py [output.png]
 Needs matplotlib only.
 """
@@ -8,194 +9,153 @@ import sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle, FancyArrowPatch, PathPatch
-from matplotlib.path import Path
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
-plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8, 'svg.fonttype': 'none',
-                     'pdf.fonttype': 42, 'savefig.bbox': 'standard'})
-INK, INK2, GRID = '#191919', '#5f5f5f', '#e6e6e6'
-BLUE, BLUE_L = '#1b64be', '#cce3fd'
-ORANGE, ORANGE_L = '#e8692a', '#fde3d8'
-TEAL, TEAL_L = '#0f8a7c', '#d3f0ec'
-GRAYE, GRAYF = '#6b6b6b', '#f1f1f1'
-
-W, H = 7.2, 10.45
-UP = 0.75  # extra room above the verdict row
-fig = plt.figure(figsize=(W, H))
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')
+plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8, 'savefig.bbox': 'standard'})
+INK, INK2, GRAY, GRAY_L = '#191919', '#505050', '#6b6b6b', '#f3f3f3'
+BLUE, BLUE_L = '#1b64be', '#dcebfd'
+ORANGE, ORANGE_L = '#c9541a', '#fde3d8'
+TEAL, TEAL_E, TEAL_L = '#0b7568', '#5fa096', '#f5faf9'
+NAVY = '#143f7a'
 MONO = 'DejaVu Sans Mono'
-DASH = (0, (5, 3))
+DASH = (0, (4, 2.5))
+W, H = 7.2, 9.15
+fig = plt.figure(figsize=(W, H))
+ax = fig.add_axes([0, 0, 1, 1])
+ax.set_xlim(0, W)
+ax.set_ylim(H, 0)  # y runs downwards
+ax.axis('off')
 
 
-def box(x, y, w, h, title=None, body=None, fc=BLUE_L, ec=BLUE, ls='-', lw=1.3, tfs=8.5, bfs=7.5, pad=0.1, gap=0.07):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=0.06', fc=fc, ec=ec, ls=ls, lw=lw, zorder=2))
-    ty = y + h - pad
-    if title:
-        ax.text(x + pad, ty, title, va='top', fontsize=tfs, fontweight='bold', color=INK, zorder=3)
-        ty -= tfs / 72 * 1.25 + gap
-    if body:
-        ax.text(x + pad, ty, body, va='top', fontsize=bfs, color=INK2, zorder=3, linespacing=1.3)
+def frame(x, y, w, h, fc='white', ec=GRAY, dashed=False, lw=1.2, z=1):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=0.06', fc=fc, ec=ec, lw=lw,
+                                ls=DASH if dashed else '-', zorder=z))
 
 
-def arrow(x0, y0, x1, y1, ls='-', col=GRAYE):
-    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle='-|>', mutation_scale=10, color=col, lw=1.3, ls=ls,
-                                 shrinkA=0, shrinkB=0, zorder=1))
+def text(x, y, s, size=8, color=INK2, bold=False, mono=False, ha='left', va='top'):
+    ax.text(x, y, s, fontsize=size, color=color, fontweight='bold' if bold else 'normal', ha=ha, va=va, zorder=5,
+            linespacing=1.3, **({'family': MONO} if mono else {}))
 
 
-def line(xs, ys, ls='-', col=GRAYE):
-    ax.plot(xs, ys, color=col, lw=1.3, ls=ls, zorder=1, solid_capstyle='butt')
+def box(x, y, w, h, title, body='', mono=False, tcolor=INK, tsize=8.5, **kw):
+    frame(x, y, w, h, z=2, **kw)
+    text(x + 0.1, y + 0.09, title, tsize, tcolor, True, mono)
+    text(x + 0.1, y + 0.3, body)
 
 
-# ---------- inputs ----------
-ax.text(0.2, 9.6 + UP, 'Inputs (one row per species in samples.tsv)', fontsize=8, color=INK2, va='top')
-iw, ig, iy, ih = 1.62, 0.12, 8.62 + UP, 0.7
-for i, (t, b) in enumerate([('Family profile HMMs', 'e.g. plant TF set'), ('Genome', 'FASTA, one per species'),
-                            ('Gene models', 'GFF3, one per species')]):
-    box(0.2 + i * (iw + ig), iy, iw, ih, t, b, fc='white', ec=GRAYE, lw=1.1)
+def arrow(x0, y0, x1, y1, color=GRAY, dashed=False):
+    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle='-|>', mutation_scale=10, color=color, lw=1.3,
+                                 ls=DASH if dashed else '-', shrinkA=0, shrinkB=0, zorder=4))
+
+
+LX, LW, RX, RW = 0.15, 4.45, 4.95, 2.0  # left lane: discover and rna; right lane: pairs, options, locus
+IX, IW = LX + 0.13, LW - 0.26
+cx, rc = LX + LW / 2, RX + RW / 2
+
+
+def step(n, y, h, title, body=''):
+    frame(IX, y, IW, h, z=2, fc=BLUE_L, ec=BLUE)
+    ax.add_patch(Circle((IX + 0.2, y + 0.18), 0.105, fc=NAVY, ec='none', zorder=4))
+    text(IX + 0.2, y + 0.172, str(n), 8, 'white', True, ha='center', va='center_baseline')
+    text(IX + 0.38, y + 0.18, title, 8.5, INK, True, va='center')
+    text(IX + 0.38, y + 0.33, body)
+
+
+# ---------- heading and key ----------
+text(LX, 0.12, 'MEXverify 2.0', 11, INK, True)
+for x, dashed, s in ((3.75, False, 'default'), (4.95, True, 'optional (off by default)')):
+    ax.plot([x, x + 0.36], [0.23, 0.23], color=INK, lw=1.4, ls=DASH if dashed else '-')
+    text(x + 0.44, 0.23, s, va='center')
 
 # ---------- discover ----------
-fx0, fx1, fy0, fy1 = 0.2, 5.3, 5.12, 8.3 + UP
-ax.add_patch(FancyBboxPatch((fx0, fy0), fx1 - fx0, fy1 - fy0, boxstyle='round,pad=0,rounding_size=0.08',
-                            fc='none', ec='#b5b5b5', lw=1.0, zorder=0))
-ax.text(fx0 + 0.12, fy1 - 0.07, 'mexverify discover', fontsize=8.5, fontweight='bold', family=MONO, color=BLUE, va='top')
-steps = [('1  Find family members', 'hmmsearch on the primary-isoform protein of every gene model\n(other isoforms of each gene are kept for the check in step 4)'),
-         ('2  Find conserved short exons', 'Internal coding exons ≤ 51 nt, same length and family, similar\nflanking peptide, kept when shared by ≥ 3 species'),
-         ('3  Find members lacking a conserved exon', 'DIAMOND best partner in each other species, then local\nSmith–Waterman alignment around the exon: gap at the junction?'),
-         ('4  Check the genome', 'Search the intron at the junction for an AG–exon–GT copy (GT–AG introns)\nthat continues the upstream reading frame with no stop codon and matches\nthe exon peptide of the orthologous partner. Exon already in another isoform\n→ in_other_isoform')]
-sx, sw, sh, sg = 0.38, 4.74, 0.72, 0.11
-ys = []
-for i, (t, b) in enumerate(steps):
-    h_ = sh + (0.28 if i == 3 else 0)
-    y = (ys[-1] - sg if ys else fy1 - 0.4) - h_
-    box(sx, y, sw, h_, t, b)
-    if ys:
-        arrow(sx + sw / 2, ys[-1], sx + sw / 2, y + h_)
-    ys.append(y)
+box(LX, 0.5, LW, 0.55, 'Genomes and gene models', 'several species: FASTA + GFF3 each (samples.tsv)')
+arrow(cx, 1.05, cx, 1.27)
+frame(LX, 1.27, LW, 4.38, ec='#9db9dc')
+text(IX, 1.36, 'mexverify discover', 9, BLUE, True, True)
+step(1, 1.64, 1.08, 'Group the genes (choose one)')
+hw = (IW - 0.3) / 2
+for x, t, s in ((IX + 0.1, '--hmm', 'gene families (profile HMMs)'),
+                (IX + 0.2 + hw, '--all-genes', 'reciprocal best hits')):
+    frame(x, 2.0, hw, 0.6, z=3, ec=BLUE, lw=1)
+    text(x + 0.09, 2.08, t, 8, INK, True, True)
+    text(x + 0.09, 2.31, s)
+step(2, 2.86, 0.58, 'Find conserved short exons', '≤ 51 nt · same length · similar peptide · ≥ 3 species')
+step(3, 3.58, 0.58, 'Find gene models that lack one', 'gap in the alignment to the best match in other species')
+step(4, 4.3, 1.22, 'Look for the exon in the genome',
+     'AG–exon–GT in intron · in frame · no stop · similar peptide\n≤ 15 nt: splice-site score → high / low confidence')
+frame(IX + 0.38, 5.05, 3.48, 0.33, ec=BLUE, dashed=True, lw=1, z=3)
+text(IX + 0.47, 5.215, '--max-len-diff', 8, INK, True, True, va='center')
+text(IX + 1.5, 5.215, 'also other lengths (exons ≥ 31 nt)', va='center')
+for y in (2.72, 3.44, 4.16):
+    arrow(cx, y, cx, y + 0.14)
 
-# ---------- locus (side lane) ----------
-vx, vw, vy, vh = 5.5, 1.5, 6.1 + UP, 2.2
-box(vx, vy, vw, vh, fc=GRAYF, ec=GRAYE, lw=1.1)
-# locus output
-voy = vy - 0.75
-box(vx, voy, vw, 0.5, fc='white', ec=INK, lw=1.2)
-ax.text(vx + 0.1, voy + 0.25, 'all_calls.tsv', fontsize=8, fontweight='bold', family=MONO, va='bottom')
-ax.text(vx + 0.1, voy + 0.22, 'call per locus', fontsize=7, color=INK2, va='top')
-arrow(vx + vw / 2, vy, vx + vw / 2, voy + 0.5)
-ax.text(vx + 0.1, vy + vh - 0.1, 'mexverify locus', fontsize=8.5, fontweight='bold', family=MONO, color=INK, va='top')
-ax.text(vx + 0.1, vy + vh - 0.4, 'Per-locus check,\nindependent of discover.\nCalls each locus with\nthe AP2 ruleset\n(Choi 2026)\n\nCalls:\nannotation error\nreal degeneration\nundetermined\nconsistent',
-        fontsize=7.5, color=INK2, va='top', linespacing=1.3)
-# input bus: every input feeds both discover and locus
-# HMM set -> discover only; genome + gene models -> discover and locus (locus takes its HMM from the AP2 ruleset)
-bus = iy - 0.1
-arrow(0.2 + iw / 2, iy, 0.2 + iw / 2, fy1)
-for i in (1, 2):
-    line([0.2 + i * (iw + ig) + iw / 2] * 2, [iy, bus])
-line([0.2 + (iw + ig) + iw / 2, vx + vw / 2], [bus, bus])
-arrow(0.2 + 1.5 * (iw + ig) + iw / 2 - ig / 2, bus, 0.2 + 1.5 * (iw + ig) + iw / 2 - ig / 2, fy1)
-arrow(vx + vw / 2, bus, vx + vw / 2, vy + vh)
+# ---------- outputs of discover: only missing_exon_in_genome calls are repaired ----------
+OY, OH, HL = 5.93, 1.33, 0.4
+MX, MW = LX + 1.7, LW - 1.7
+arrow(MX + MW / 2, 5.65, MX + MW / 2, OY)
+frame(MX, OY, MW, OH, ec=INK, z=2)
+text(MX + 0.1, OY + 0.09, 'missing.tsv', 8.5, INK, True, True)
+text(MX + MW - 0.1, OY + 0.1, 'one verdict per case', ha='right')
+frame(MX + 0.08, OY + HL - 0.1, MW - 0.16, 0.2, fc=ORANGE_L, ec='none', z=3)
+for i, s in enumerate(('missing_exon_in_genome', 'in_other_isoform', 'weak_match', 'not_found', 'no_intron_at_junction')):
+    text(MX + 0.13, OY + HL + i * 0.195, s, 8, INK if i == 0 else INK2, i == 0, True, va='center')
+box(LX, OY, 1.35, 0.8, 'Repaired models', 'exon inserted:\nprotein, CDS, GFF3', ec=ORANGE)
+arrow(MX + 0.08, OY + HL, LX + 1.35, OY + HL, ORANGE)
 
-# ---------- genome-level verdicts (five, as in discover.genome_check) ----------
-gy, gh = 4.08, 0.62
-gv = [('Exon found\nin genome', 'missing_exon_in_genome', ORANGE_L, ORANGE),
-      ('Weak match\nin genome', 'weak_match', 'white', GRAYE),
-      ('Exon in another\nisoform', 'in_other_isoform', 'white', GRAYE),
-      ('Not found', 'not_found', 'white', GRAYE),
-      ('No intron at\njunction', 'no_intron_at_junction', 'white', GRAYE)]
-gg = 0.08
-gw = (6.8 - 4 * gg) / 5
-gx = [0.2 + i * (gw + gg) for i in range(5)]
-bar = gy + gh + 0.38
-line([sx + sw / 2, sx + sw / 2], [ys[-1], bar])
-line([gx[0] + gw / 2, gx[4] + gw / 2], [bar, bar])
-for i, (t, code, fc, ec) in enumerate(gv):
-    box(gx[i], gy, gw, gh, fc=fc, ec=ec, lw=1.2)
-    ax.text(gx[i] + gw / 2, gy + gh - 0.08, t, ha='center', va='top', fontsize=7.5, fontweight='bold', color=INK, linespacing=1.15)
-    ax.text(gx[i] + gw / 2, gy + 0.06, code, ha='center', va='bottom', fontsize=6.3 if len(code) > 18 else 7, family=MONO, color=INK2)
-    arrow(gx[i] + gw / 2, bar, gx[i] + gw / 2, gy + gh)
+# ---------- pairs ----------
+box(RX, 0.5, RW, 0.55, 'Two annotations', 'of one assembly (GFF3)')
+arrow(rc, 1.05, rc, 1.27)
+box(RX, 1.27, RW, 0.72, 'mexverify pairs', 'short exons in one that the\nother splices over', True, BLUE, 9, fc=BLUE_L, ec=BLUE)
+arrow(rc, 1.99, rc, 2.21)
+box(RX, 2.21, RW, 0.55, 'Table of skipped exons', 'one row per exon', ec=INK)
 
-# ---------- outputs: repaired models only from missing_exon_in_genome; every verdict to missing.tsv ----------
-oy, oh = 3.3, 0.5
-ax.text(5.45, oy + oh / 2, 'Outputs', fontsize=7.5, color=INK2, va='center')
-box(0.2, oy, 2.5, oh, fc='white', ec=ORANGE, lw=1.2)
-ax.text(0.3, oy + oh / 2, 'Repaired models', fontsize=8, fontweight='bold', va='center')
-ax.text(1.52, oy + oh / 2, 'protein, CDS\n(FASTA), GFF3', fontsize=7, color=INK2, va='center', linespacing=1.15)
-box(2.8, oy, 2.5, oh, fc='white', ec=INK, lw=1.2)
-ax.text(2.9, oy + oh / 2, 'missing.tsv', fontsize=8, fontweight='bold', family=MONO, va='center')
-ax.text(4.05, oy + oh / 2, 'verdict for every\nmodel and exon', fontsize=7, color=INK2, va='center', linespacing=1.15)
-xr = gx[0] + 0.3            # orange: exon found -> repaired
-arrow(xr, gy, xr, oy + oh, col=ORANGE)
-b2 = gy - 0.14
-xb = gx[0] + gw - 0.3       # every verdict -> missing.tsv
-line([xb, gx[4] + gw / 2], [b2, b2])
-line([xb, xb], [gy, b2])
-for i in range(1, 5):
-    line([gx[i] + gw / 2] * 2, [gy, b2])
-arrow(4.05, b2, 4.05, oy + oh)
+# ---------- optional columns (discover and pairs) ----------
+EY, EH = 3.58, 1.5
+frame(RX, EY, RW, EH, fc=TEAL_L, ec=TEAL_E, dashed=True, lw=1)
+text(RX + 0.1, EY + 0.09, 'Optional evidence', 8.5, TEAL, True)
+text(RX + 0.1, EY + 0.3, 'verdicts stay the same')
+for y, t, s in ((EY + 0.6, '--protein-effect', 'residues lost, frame changed?'), (EY + 1.03, '--relatives', 'exon in related species?')):
+    text(RX + 0.1, y, t, 8, INK, True, True)
+    text(RX + 0.1, y + 0.18, s)
+arrow(rc, EY, rc, 2.76, TEAL_E, True)
+text(rc + 0.09, (EY + 2.76) / 2, '+ columns', 8, TEAL, va='center')
+ax.plot([rc, rc], [EY + EH, OY + 0.13], color=TEAL_E, lw=1.3, ls=DASH, zorder=1)
+arrow(rc, OY + 0.13, MX + MW, OY + 0.13, TEAL_E, True)
+text(rc - 0.09, OY + 0.13 - 0.07, '+ columns', 8, TEAL, ha='right', va='bottom')
 
-# ---------- optional RNA layer ----------
-rx0, rx1, ry0, ry1 = 0.2, 7.0, 0.08, 3.0
-ax.add_patch(FancyBboxPatch((rx0, ry0), rx1 - rx0, ry1 - ry0, boxstyle='round,pad=0,rounding_size=0.08',
-                            fc='#fbfbfb', ec=TEAL, lw=1.3, ls=DASH, zorder=0))
-ax.text(rx0 + 0.12, ry1 - 0.08, 'mexverify rna', fontsize=8.5, fontweight='bold', family=MONO, color=TEAL, va='top')
-ax.text(rx1 - 0.12, ry1 - 0.085, 'optional layer, does not change discover output',
-        fontsize=7, color=INK2, va='top', ha='right')
-px, py, pw, ph = 0.38, 1.8, 4.3, 0.95
-box(px, py, pw, ph, fc=TEAL_L, ec=TEAL, lw=1.2, ls=DASH)
-dy = py + 0.36
-ex = [(0.5, 0.95), (1.32, 1.42), (1.8, 2.25)]
-line([ex[0][0], ex[2][1]], [dy, dy], col='#9a9a9a')
-for i, (a, b) in enumerate(ex):
-    ax.add_patch(Rectangle((a, dy - 0.07), b - a, 0.14, fc=ORANGE if i == 1 else '#7d7d7d', ec='none', zorder=3))
+# ---------- junction lists: optional files from the proposed exons of discover and the listed exons of pairs ----------
+JY, JH, JX = OY + 0.24, 1.17, 7.09
+frame(RX, JY, RW, JH, fc='#fffaf7', ec=ORANGE, dashed=True, lw=1)
+text(RX + 0.1, JY + 0.09, 'Junction lists', 8.5, INK, True)
+text(RX + 0.1, JY + 0.29, 'for RNA-seq aligners')
+for i, t in enumerate(('--star-junctions', '--hisat2-junctions', '--bed-junctions')):
+    text(RX + 0.1, JY + 0.62 + i * 0.185, t, 8, INK, True, True, va='center')
+arrow(MX + MW - 0.08, OY + HL, RX, OY + HL, ORANGE, True)
+ax.plot([RX + RW, JX, JX], [2.485, 2.485, JY + JH / 2], color=ORANGE, lw=1.3, ls=DASH, zorder=1)
+arrow(JX, JY + JH / 2, RX + RW, JY + JH / 2, ORANGE)
 
+# ---------- rna: a further command, optional ----------
+RY, RH = 7.64, 1.4
+arrow(MX + MW / 2, OY + OH, MX + MW / 2, RY, BLUE, True)
+text(MX + MW / 2 + 0.09, (OY + OH + RY) / 2, 'optional step', 8, BLUE, va='center')
+frame(LX, RY, LW, RH, fc='#f7faff', ec=BLUE, dashed=True)
+text(IX, RY + 0.09, 'mexverify rna', 9, BLUE, True, True)
+text(IX + 1.3, RY + 0.11, 'your splice-junction reads → one class per call')
+rows = (('annotation_error', 'PSI ≥ 0.9 in every counted sample'),
+        ('unannotated_alt_splicing_putative', 'PSI in between, or samples disagree'),
+        ('review_low_inclusion', 'PSI ≤ 0.1 in every counted sample'), ('undetermined_rna', 'too few reads'),
+        ('no_rna', 'no junction reads'))
+for i, (k, s) in enumerate(rows):
+    y = RY + 0.45 + i * 0.195
+    text(IX, y, k, 7.5, INK, False, True, va='center')
+    text(IX + 2.25, y, s, 7.5, va='center')
 
-def arcp(a, b, up, lab, col):
-    h = 0.22 if up else -0.2
-    e = 0.07 if up else -0.07
-    pth = Path([(a, dy + e), ((a + b) / 2, dy + h * 1.8), (b, dy + e)], [1, 3, 3])
-    ax.add_patch(PathPatch(pth, fc='none', ec=col, lw=1.1, zorder=3))
-    if up:
-        ax.text((a + b) / 2, dy + h + 0.02, lab, ha='center', va='bottom', fontsize=7, color=col, fontweight='bold')
-    else:
-        ax.text((a + b) / 2 + 0.22, dy - 0.095, lab, ha='center', va='center', fontsize=6.5, color=col, fontweight='bold')
-
-
-arcp(0.95, 1.32, True, 'L', TEAL)
-arcp(1.42, 1.8, True, 'R', TEAL)
-arcp(0.95, 1.8, False, 'S', INK2)
-ax.text(1.37, py + ph - 0.08, 'per sample', ha='center', va='top', fontsize=7, color=INK2)
-ax.text(2.45, py + ph - 0.1, 'PSI = 2·min(L, R) / (2·min(L, R) + S)', fontsize=8, fontweight='bold', color=INK, va='top')
-ax.text(2.45, py + ph - 0.38, 'A sample counts with ≥ 10\ninformative junction reads\nPSI with 95% Wilson interval',
-        fontsize=7, color=INK2, va='top', linespacing=1.3)
-jx, jw = 4.9, 1.95
-box(jx, py, jw, ph, 'Junction files (user)', 'BAM, STAR SJ.out.tab or\n4-column TSV, plus a sample\nlist with cultivar match',
-    fc='white', ec=TEAL, lw=1.1, ls=DASH, tfs=8, bfs=7, gap=0.04)
-arrow(jx, py + ph / 2, px + pw, py + ph / 2, col=TEAL)
-arrow(3.2, oy, 3.2, py + ph, ls=(0, (4, 2)), col=TEAL)
-ax.text(rx1 - 0.1, py - 0.07, 'Read download and alignment: outside the tool', fontsize=7,
-        color=INK2, va='top', ha='right', style='italic')
-cy, ch = 0.63, 0.8
-cl = [('Annotation\nerror', 'every counted sample\nPSI ≥ 0.9', ORANGE_L, ORANGE, '-'),
-      ('Unannotated alt.\nsplicing (putative)', 'any counted sample\n0.1 < PSI < 0.9', TEAL_L, TEAL, '-'),
-      ('Low inclusion\n(review)', 'every counted\nsample PSI ≤ 0.1', GRAYF, GRAYE, '-'),
-      ('Undetermined\n(too few reads)', 'reads present, no\nsample with ≥ 10', 'white', GRAYE, '--'),
-      ('No RNA', 'no junction reads', 'white', '#a0a0a0', '--')]
-cw, cg = 1.25, 0.08
-cxs = [0.38 + i * (cw + cg) for i in range(5)]
-cb = cy + ch + 0.13
-line([px + pw / 2] * 2, [py, cb], col=TEAL)
-line([cxs[0] + cw / 2, cxs[4] + cw / 2], [cb, cb], col=TEAL)
-for i, (t, b, fc, ec, ls) in enumerate(cl):
-    arrow(cxs[i] + cw / 2, cb, cxs[i] + cw / 2, cy + ch, col=TEAL)
-    box(cxs[i], cy, cw, ch, fc=fc, ec=ec, lw=1.2, ls=ls)
-    ax.text(cxs[i] + cw / 2, cy + ch - 0.07, t, ha='center', va='top', fontsize=7.5, fontweight='bold', color=INK, linespacing=1.15)
-    ax.text(cxs[i] + cw / 2, cy + 0.07, b, ha='center', va='bottom', fontsize=7, color=INK2, linespacing=1.2)
-ax.text(0.38, 0.5, 'Flags on any call\n'
-        'borderline: a counted sample with skip reads whose 95% interval contains 0.9\n'
-        'cultivar note: counted samples from another cultivar (all or some)',
-        fontsize=7, color=INK2, va='top', linespacing=1.3)
-
+# ---------- locus ----------
+text(RX, RY + 0.42, 'Separate command', 8, INK2)
+box(RX, RY + 0.63, RW, RH - 0.63, 'mexverify locus', 'AP2/ERF genes, locus by\nlocus (Choi 2026)', True, INK, 9, fc=GRAY_L)
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mexverify_workflow.png')
-    fig.savefig(out, dpi=300, bbox_inches='tight', pad_inches=0.06)
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'mexverify_workflow.png')
+    fig.savefig(out, dpi=300)
     print(out)

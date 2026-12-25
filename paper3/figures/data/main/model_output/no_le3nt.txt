@@ -1,0 +1,39 @@
+Loading required package: Matrix
+Amborella trichopoda           plant   3/ 11  27.3% (9.7-56.6)
+Caretta caretta                animal  18/ 26  69.2% (50.0-83.5)
+Cricetulus griseus             animal  53/ 72  73.6% (62.4-82.4)
+Cucumis sativus                plant   4/  6  66.7% (30.0-90.3)
+Daucus carota subsp. sativus   plant  38/ 41  92.7% (80.6-97.5)
+Glycine max                    plant   1/  4  25.0% (4.6-69.9)
+Hermetia illucens              animal   4/ 15  26.7% (10.9-52.0)
+Homarus americanus             animal  31/ 86  36.0% (26.7-46.6)
+Juglans regia                  plant   0/  2   0.0% (0.0-65.8)
+Lactuca serriola               plant   5/  5 100.0% (56.6-100.0)
+Mizuhopecten yessoensis        animal  16/ 70  22.9% (14.6-34.0)
+Papaver somniferum             plant  13/ 16  81.2% (57.0-93.4)
+Perca fluviatilis              animal  24/ 73  32.9% (23.2-44.3)
+Photinus pyralis               animal   4/ 21  19.0% (7.7-40.0)
+Pomacea canaliculata           animal  55/ 87  63.2% (52.7-72.6)
+Prunus persica                 plant   3/  5  60.0% (23.1-88.2)
+Raphanus sativus               plant  13/ 13 100.0% (77.2-100.0)
+Silurus meridionalis           animal  20/ 74  27.0% (18.2-38.1)
+Sorghum bicolor                plant  10/ 16  62.5% (38.6-81.5)
+Struthio camelus               animal  32/ 85  37.6% (28.1-48.3)
+Tupaia belangeri chinensis     animal  71/ 91  78.0% (68.5-85.3)
+Vitis vinifera                 plant   2/  5  40.0% (11.8-76.9)
+Xenopus tropicalis             animal  14/ 19  73.7% (51.2-88.2)
+Zingiber officinale            plant  14/ 16  87.5% (64.0-96.5)
+
+PRIMARY ( bobyqa )
+ Groups  Name        Std.Dev.
+ species (Intercept) 0.81403 
+ lineage (Intercept) 0.60504 
+  log_odds         OR      OR_lo      OR_hi          t         df          p 
+ 1.0816141  2.9494363  0.8080074 10.7662063  1.8897008  9.0000000  0.0913799 
+difference, percentage points: 25.1  95% bootstrap interval: -0.2 46.8 
+
+KEY SECONDARY ( bobyqa )
+   log_odds          OR       OR_lo       OR_hi           t          df 
+ 1.30073190  3.67198321  0.95872774 14.06391013  2.00878169 22.00000000 
+          p 
+ 0.05698905 

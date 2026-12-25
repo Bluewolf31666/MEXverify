@@ -1,10 +1,9 @@
 cff-version: 1.2.0
 message: "If you use MEXverify, please cite it as below."
 title: "MEXverify"
-abstract: "Genome-level detection of missing microexons in gene-family annotations, tested on plant transcription factors."
+abstract: "Genome-level detection of missing short exons in gene annotations, for gene families or all genes of plants and animals."
 type: software
-version: 1.0.2
-date-released: 2026-12-23
+version: 2.0.0
 license: AGPL-3.0-only
 repository-code: "https://github.com/Bluewolf31666/MEXverify"
 authors:
@@ -18,3 +17,5 @@ keywords:
   - gene family
   - transcription factor
   - plant genomics
+  - animal genomics
+  - RNA splicing

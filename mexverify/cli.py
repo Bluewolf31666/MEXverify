@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import sys
 
-from . import __version__
+from . import __version__, runinfo
 
 
 def read_samples(path):
@@ -41,6 +41,37 @@ def check_tool(name, flag):
                  f"mamba install -c conda-forge -c bioconda hmmer diamond)")
 
 
+def _evidence_options(p, needs=""):
+    p.add_argument("--protein-effect", action="store_true",
+                   help="add columns on what each missing exon changes in the protein: residues only or the reading "
+                        "frame, and how many residues; calls are unchanged" + needs)
+    p.add_argument("--relatives", metavar="TSV",
+                   help="add columns on whether the best-matching protein of each related species carries the exon "
+                        "(TSV: name<TAB>proteins.fa[.gz][<TAB>species codes it is used for]); supporting information "
+                        "only, weak for exons <= 15 nt; calls are unchanged" + needs)
+
+
+def _junction_options(p, name):
+    for fmt, tool, use in (("star", "STAR", "--sjdbFileChrStartEnd"), ("hisat2", "HISAT2", "--known-splicesite-infile"),
+                           ("bed", "BED", "")):
+        p.add_argument(f"--{fmt}-junctions", action="store_true",
+                       help=f"also write {name}.{'bed' if fmt == 'bed' else fmt + '.tsv'}: the introns on both sides of "
+                            f"each proposed exon, " + (f"for {tool} {use}" if use else "as standard BED"))
+
+
+def _junction_formats(a):
+    from .junctions import FORMATS
+    return [f for f in FORMATS if getattr(a, f"{f}_junctions")]
+
+
+def _relatives(a):
+    if not a.relatives:
+        return None
+    from .evidence import read_relatives
+    check_tool(a.diamond, "--diamond")
+    return read_relatives(a.relatives)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="mexverify", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
@@ -48,21 +79,44 @@ def main(argv=None):
 
     d = sub.add_parser("discover", help="find conserved short exons in a gene family and models that miss them")
     d.add_argument("--samples", required=True, help="TSV: species<TAB>genome.fa[.gz]<TAB>annotation.gff3[.gz]")
-    d.add_argument("--hmm", required=True, help="profile HMM(s) defining the family (HMMER3)")
+    fam = d.add_mutually_exclusive_group(required=True)
+    fam.add_argument("--hmm", help="profile HMM(s) defining the family (HMMER3)")
+    fam.add_argument("--all-genes", action="store_true",
+                     help="search every gene: groups come from reciprocal best DIAMOND hits between species, no HMM")
     d.add_argument("--out", required=True)
     d.add_argument("--max-exon", type=int, default=51, help="max coding exon length in nt (default 51)")
+    d.add_argument("--min-exon", type=int, default=1,
+                   help="min coding exon length in nt (default 1 = no lower limit, v1.0.0 results)")
     d.add_argument("--min-species", type=int, default=3)
     d.add_argument("--cpu", type=int, default=4, help="CPU cores to use (default 4); results do not depend on it")
     d.add_argument("--jobs", type=int, default=None,
                    help="species processed in parallel (default: --cpu). Lower it if memory is short")
-    d.add_argument("--aligner", choices=["python", "parasail"], default="python",
-                   help="local aligner for the ortholog step: built-in (default, reference results) or parasail "
+    d.add_argument("--aligner", choices=["python", "numba", "parasail"], default="python",
+                   help="local aligner for the ortholog step: built-in (default, reference results), numba (the same "
+                        "algorithm compiled, same alignments, needs numba) or parasail "
                         "(optional SIMD; same scores, but tie-breaking among co-optimal alignments can change calls)")
     d.add_argument("--hmmsearch", default="hmmsearch")
     d.add_argument("--diamond", default="diamond")
+    d.add_argument("--search", choices=["per-species", "pooled"], default="per-species",
+                   help="DIAMOND search: one per target species, best subject only (default), or all species in one "
+                        "without a limit on subjects, as in 1.0.2")
     d.add_argument("--mode", choices=["ortholog", "flank"], default="ortholog",
                    help="how members lacking an exon are found: DIAMOND best hits + alignment (default) or flank motifs")
-    d.add_argument("--reuse", action="store_true", help="reuse per-species hmmsearch results in --out")
+    d.add_argument("--reuse", action="store_true", help="reuse hmmsearch and per-species DIAMOND results in --out whose inputs are unchanged")
+
+    d.add_argument("--incremental", action="store_true",
+                   help="for species that are added later: DIAMOND searches every pair of species on its own and keeps "
+                        "the results in --out; the next run with this option and the same --out searches only pairs "
+                        "with a new or changed species. Includes --reuse")
+    d.add_argument("--splice", choices=["label", "filter", "off"], default="label",
+                   help="splice-site score learned from each species' annotation: label calls of exons <= 15 nt with "
+                        "a confidence and break ties (default), filter out candidates below the cut-off (loses some real exons), or off")
+    d.add_argument("--max-len-diff", type=float, default=0, metavar="SHARE",
+                   help="also find missing exons whose length differs from the partner's by up to this share, in "
+                        "whole codons, for exons >= 31 nt (default 0 = same length only; 0.2 suits exons to 200 nt)")
+
+    _evidence_options(d)
+    _junction_options(d, "junctions.<species>")
 
     v = sub.add_parser("locus", help="locus-by-locus calls for family models with a preset (pipeline v2 engine)")
     v.add_argument("--genomes", required=True, help="directory with prepared genomes")
@@ -84,6 +138,19 @@ def main(argv=None):
     r.add_argument("--psi-low", type=float, default=0.1, help="PSI at or below = low inclusion (default 0.1)")
     r.add_argument("--multi", action="store_true", help="STAR SJ.out.tab: add multi-mapping reads (column 8)")
 
+    q = sub.add_parser("pairs", help="short exons of one annotation that another annotation of the same assembly "
+                                     "splices over")
+    q.add_argument("--reference", required=True, help="reference annotation, GFF3 (e.g. RefSeq)")
+    q.add_argument("--test", required=True, help="annotation to check, GFF3 (e.g. the submitter's)")
+    q.add_argument("--out", required=True, help="output TSV")
+    q.add_argument("--genome", help="genome FASTA with the reference's sequence names; adds splice-site scores")
+    q.add_argument("--seqmap", help="TSV: test name<TAB>reference name, or an NCBI *_assembly_report.txt")
+    q.add_argument("--max-exon", type=int, default=51, help="max coding exon length in nt (default 51)")
+    _evidence_options(q, " (needs --genome)")
+    _junction_options(q, "<out>.junctions")
+    q.add_argument("--diamond", default="diamond", help="used by --relatives")
+    q.add_argument("--cpu", type=int, default=4, help="threads for --relatives (default 4)")
+
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["verify"]:  # former name of the locus command, still accepted
         print("[mexverify] note: 'verify' is now 'locus'", file=sys.stderr)
@@ -91,20 +158,48 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.cmd == "discover":
         from .discover import run
+        if a.incremental and (a.search == "pooled" or a.mode != "ortholog"):
+            sys.exit("--incremental needs --search per-species and --mode ortholog")
         samples = read_samples(a.samples)
-        if not os.path.exists(a.hmm):
-            sys.exit(f"HMM file not found: {a.hmm}")
-        check_tool(a.hmmsearch, "--hmmsearch")
+        if a.all_genes and a.search == "pooled":
+            sys.exit("--all-genes needs --search per-species")
+        if a.all_genes and a.mode != "ortholog":
+            sys.exit("--all-genes needs --mode ortholog")
+        if a.hmm:
+            if not os.path.exists(a.hmm):
+                sys.exit(f"HMM file not found: {a.hmm}")
+            check_tool(a.hmmsearch, "--hmmsearch")
         if a.mode == "ortholog":
             check_tool(a.diamond, "--diamond")
         if len(samples) < a.min_species:
             print(f"[mexverify] warning: {len(samples)} species but --min-species {a.min_species}: "
                   f"no exon can count as conserved, so outputs will be empty", file=sys.stderr)
-        run(samples, a.hmm, a.out, a.max_exon, a.min_species, a.cpu, a.hmmsearch,
-            a.diamond, a.mode, a.reuse, a.jobs, a.aligner)
+        relatives = _relatives(a)
+        os.makedirs(a.out, exist_ok=True)
+        runinfo.note_earlier_results(a.out, os.path.join(a.out, "missing.tsv"), a.reuse or a.incremental)
+        tools = [("hmmsearch", a.hmmsearch)] * bool(a.hmm) + [("diamond", a.diamond)] * bool(a.mode == "ortholog" or relatives)
+        with runinfo.Record(runinfo.path_for(a.out), argv, vars(a), tools,
+                            [a.aligner] if a.aligner != "python" else [], samples):
+            run(samples, a.hmm, a.out, a.max_exon, a.min_species, a.cpu, a.hmmsearch,
+                a.diamond, a.mode, a.reuse, a.jobs, a.aligner, a.splice, a.min_exon, a.search,
+                a.max_len_diff, a.protein_effect, relatives, _junction_formats(a), a.incremental)
     elif a.cmd == "rna":
         from .rna import run as rna_run
-        rna_run(a.missing, a.samples, a.out, a.min_reads, a.psi_high, a.psi_low, a.multi)
+        runinfo.note_earlier_results(a.out, a.out)
+        with runinfo.Record(runinfo.path_for(a.out), argv, vars(a)):
+            rna_run(a.missing, a.samples, a.out, a.min_reads, a.psi_high, a.psi_low, a.multi)
+    elif a.cmd == "pairs":
+        for x in (a.reference, a.test, a.genome, a.seqmap):
+            if x and not os.path.exists(x):
+                sys.exit(f"pairs: file not found: {x}")
+        if (a.protein_effect or a.relatives) and not a.genome:
+            sys.exit("pairs: --protein-effect and --relatives need --genome")
+        from .pairs import run as pairs_run
+        relatives = _relatives(a)
+        runinfo.note_earlier_results(a.out, a.out)
+        with runinfo.Record(runinfo.path_for(a.out), argv, vars(a), [("diamond", a.diamond)] if relatives else []):
+            pairs_run(a.reference, a.test, a.out, a.genome, a.seqmap, a.max_exon, a.protein_effect, relatives,
+                      a.diamond, a.cpu, _junction_formats(a))
     elif a.cmd == "locus":
         if not a.engine or not os.path.exists(os.path.join(a.engine, "run_pipeline.sh")):
             sys.exit("locus: set --engine to the pipeline v2 folder (contains run_pipeline.sh)")

@@ -1,0 +1,7 @@
+kingdom,type,annotated,rna_tested,classified,refseq_form_only,both_forms,other_form_only,undetermined,real_difference,refseq_has_both_forms,refseq_gap_correction,other_reasons,countable
+animal,clean skip (paper candidates),2187,918,742,352,343,47,176,,,,,
+animal,replaced by exon with other ends,5636,907,598,382,145,71,309,1926,1355,2036,319,1475
+animal,"skipped, flanks differ",8975,973,533,375,101,57,440,6833,636,1212,294,5606
+plant,clean skip (paper candidates),788,240,144,109,22,13,96,,,,,
+plant,replaced by exon with other ends,5602,589,348,213,82,53,241,2659,2016,782,145,653
+plant,"skipped, flanks differ",2580,565,208,174,11,23,357,2092,181,220,87,793

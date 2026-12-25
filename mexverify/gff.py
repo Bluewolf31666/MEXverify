@@ -14,12 +14,14 @@ def _attrs(col9):
     return a
 
 
-def read_cds(gff_path):
+def read_cds(gff_path, phases=False):
     """Return dict transcript_id -> {'chrom','strand','segs':[(start,end),...] (5'->3'),'gene'}.
-    Transcript = Parent of CDS; gene = Parent of the transcript when available."""
+    Transcript = Parent of CDS; gene = Parent of the transcript when available.
+    phases: also keep 'phases', the GFF3 phase of each segment (None where the file has none)."""
     tx_gene = {}
     cds = collections.defaultdict(list)
     info = {}
+    phase = collections.defaultdict(dict)
     with opener(gff_path) as fh:
         for line in fh:
             if not line.strip() or line.startswith("#"):
@@ -37,6 +39,8 @@ def read_cds(gff_path):
                         continue
                     cds[parent].append((int(f[3]), int(f[4])))
                     info[parent] = (f[0], f[6])
+                    if phases:
+                        phase[parent][int(f[3]), int(f[4])] = int(f[7]) if f[7] in ("0", "1", "2") else None
     out = {}
     for tx, segs in cds.items():
         chrom, strand = info[tx]
@@ -44,6 +48,8 @@ def read_cds(gff_path):
         if strand == "-":
             segs = segs[::-1]
         out[tx] = {"chrom": chrom, "strand": strand, "segs": segs, "gene": tx_gene.get(tx, tx)}
+        if phases:
+            out[tx]["phases"] = [phase[tx][x] for x in segs]
     return out
 
 

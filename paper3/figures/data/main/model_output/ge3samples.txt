@@ -1,0 +1,41 @@
+Loading required package: Matrix
+Amborella trichopoda           plant   3/  8  37.5% (13.7-69.4)
+Caretta caretta                animal  15/ 24  62.5% (42.7-78.8)
+Cricetulus griseus             animal  42/ 59  71.2% (58.6-81.2)
+Cucumis sativus                plant   3/  5  60.0% (23.1-88.2)
+Daucus carota subsp. sativus   plant  32/ 34  94.1% (80.9-98.4)
+Glycine max                    plant   1/  3  33.3% (6.1-79.2)
+Hermetia illucens              animal   1/ 10  10.0% (1.8-40.4)
+Homarus americanus             animal  17/ 58  29.3% (19.2-42.0)
+Juglans regia                  plant   0/  1   0.0% (0.0-79.3)
+Lactuca serriola               plant   2/  2 100.0% (34.2-100.0)
+Mizuhopecten yessoensis        animal  14/ 33  42.4% (27.2-59.2)
+Papaver somniferum             plant   9/ 11  81.8% (52.3-94.9)
+Perca fluviatilis              animal  10/ 44  22.7% (12.8-37.0)
+Photinus pyralis               animal   3/ 19  15.8% (5.5-37.6)
+Pomacea canaliculata           animal  44/ 70  62.9% (51.1-73.2)
+Prunus persica                 plant   4/  6  66.7% (30.0-90.3)
+Raphanus sativus               plant   6/  6 100.0% (61.0-100.0)
+Silurus meridionalis           animal   8/ 56  14.3% (7.4-25.7)
+Sorghum bicolor                plant   6/ 11  54.5% (28.0-78.7)
+Struthio camelus               animal  27/ 72  37.5% (27.2-49.0)
+Tupaia belangeri chinensis     animal  54/ 72  75.0% (63.9-83.6)
+Vitis vinifera                 plant   1/  2  50.0% (9.5-90.5)
+Xenopus tropicalis             animal   6/  9  66.7% (35.4-87.9)
+Zingiber officinale            plant  14/ 16  87.5% (64.0-96.5)
+
+PRIMARY ( bobyqa )
+ Groups  Name        Std.Dev.
+ species (Intercept) 0.43182 
+ lineage (Intercept) 0.82557 
+   log_odds          OR       OR_lo       OR_hi           t          df 
+ 1.35951365  3.89429885  0.97100125 15.61847991  2.21422880  9.00000000 
+          p 
+ 0.05407089 
+difference, percentage points: 31.3  95% bootstrap interval: 3.8 53.9 
+
+KEY SECONDARY ( bobyqa )
+   log_odds          OR       OR_lo       OR_hi           t          df 
+ 1.63457040  5.12725485  0.78491364 33.49252835  1.80625440 22.00000000 
+          p 
+ 0.08457916 

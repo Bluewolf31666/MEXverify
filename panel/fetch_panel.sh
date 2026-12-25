@@ -6,7 +6,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 dest=${1:?usage: fetch_panel.sh <target_dir>}
 mkdir -p "$dest"; dest=$(cd "$dest" && pwd)
-fail=0
+fail=0; missing=""
 OS_ENSEMBL=https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/oryza_sativa/dna/Oryza_sativa.IRGSP-1.0.dna.toplevel.fa.gz
 OS_UPPER_MD5=95a24b485e944dbc189521dcaecf8275
 ZM_ENSEMBL=https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/fasta/zea_mays/dna/Zea_mays.Zm-B73-REFERENCE-NAM-5.0.dna.toplevel.fa.gz
@@ -22,8 +22,7 @@ while IFS=$'\t' read -r sp role file md5 url; do
     # MaizeGDB unreachable: the same B73 NAM-5.0 assembly from Ensembl Plants release 63 (chr 1-10 renamed chr1-chr10,
     # 80 nt per line) is byte-identical to the MaizeGDB file after decompression, so the normal check below applies.
     echo "  using Ensembl Plants copy of Zm-B73-REFERENCE-NAM-5.0"
-    curl -fsSL --retry 3 -o "$out.ens.gz" "$ZM_ENSEMBL"
-    python3 - "$out.ens.gz" "$out" <<'P'
+    curl -fsSL --retry 3 -o "$out.ens.gz" "$ZM_ENSEMBL" && python3 - "$out.ens.gz" "$out" <<'P' || { echo "  download failed: $ZM_ENSEMBL"; rm -f "$out"; }
 import sys, gzip
 with gzip.open(sys.argv[1], "rt") as f, gzip.open(sys.argv[2], "wt", compresslevel=1) as w:
     buf, name = [], None
@@ -46,8 +45,7 @@ P
     # chr01-chr12, 60 nt per line). RAP-DB soft-masks repeats and Ensembl does not, so this copy is checked
     # against the upper-case md5 of the RAP-DB file. MEXverify reads genomes in upper case.
     echo "  using Ensembl Plants copy of IRGSP-1.0"
-    curl -fsSL --retry 3 -o "$out.ens.gz" "$OS_ENSEMBL"
-    python3 - "$out.ens.gz" "$out" <<'P'
+    curl -fsSL --retry 3 -o "$out.ens.gz" "$OS_ENSEMBL" && python3 - "$out.ens.gz" "$out" <<'P' || { echo "  download failed: $OS_ENSEMBL"; rm -f "$out"; }
 import sys, gzip
 recs, cur = {}, None
 for line in gzip.open(sys.argv[1], "rt"):
@@ -62,6 +60,9 @@ with gzip.open(sys.argv[2], "wt", compresslevel=1) as w:
 P
     rm -f "$out.ens.gz"
   fi
+  if [ ! -s "$out" ]; then  # go on with the other files
+    echo "  $sp $role MISSING"; missing="$missing $sp/$file"; continue
+  fi
   if [ "$role" = "gff_tar" ]; then
     # RAP-DB representative annotation: transcripts.gff inside the archive is the annotation used
     tar -xzf "$out" -C "$dest/$sp" IRGSP-1.0_representative/transcripts.gff
@@ -75,6 +76,11 @@ P
   fi
   if [ "$got" = "$md5" ]; then echo "  $sp $role OK"; else echo "  $sp $role CHECKSUM DIFFERS ($got, expected $md5)"; fail=1; fi
 done < "$here/panel_files.tsv"
+if [ -n "$missing" ]; then
+  echo "Not downloaded:$missing"
+  echo "Run this script again later (files already there are kept), or put these files in $dest yourself."
+  exit 1
+fi
 python3 - "$here/panel_files.tsv" "$dest" <<'P'
 import sys, csv, collections
 rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
@@ -93,5 +99,5 @@ if [ $fail -ne 0 ]; then
   exit 1
 fi
 echo "All files match. Run:"
-echo "  mexverify discover --samples $dest/samples.tsv --hmm presets/TF_PlantTFDB_noaux.hmm --out panel_out --cpu 4"
+echo "  mexverify discover --samples $dest/samples.tsv --hmm presets/TF_PlantTFDB_noaux.hmm --out panel_out --cpu 4 --splice off --search pooled   # without the last two options in 1.0.x"
 echo "  bash panel/check_panel.sh panel_out"

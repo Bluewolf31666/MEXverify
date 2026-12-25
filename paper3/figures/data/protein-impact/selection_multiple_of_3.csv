@@ -1,0 +1,289 @@
+species,kingdom,where,mult3,n
+Glycine max,plant,"inside a community intron, flanks differ",False,72
+Glycine max,plant,in both,False,5315
+Glycine max,plant,in both,True,3993
+Glycine max,plant,no community model spans it,False,407
+Glycine max,plant,overlapped by a community exon with other boundaries,False,207
+Glycine max,plant,RefSeq also skips,False,96
+Glycine max,plant,overlapped by a community exon with other boundaries,True,102
+Glycine max,plant,RefSeq also skips,True,237
+Glycine max,plant,no community model spans it,True,228
+Glycine max,plant,"inside a community intron, flanks differ",True,18
+Glycine max,plant,direct skip (candidate),True,4
+Glycine max,plant,direct skip (candidate),False,7
+Vitis vinifera,plant,in both,False,2525
+Vitis vinifera,plant,in both,True,2035
+Vitis vinifera,plant,overlapped by a community exon with other boundaries,False,137
+Vitis vinifera,plant,no community model spans it,True,208
+Vitis vinifera,plant,no community model spans it,False,237
+Vitis vinifera,plant,"inside a community intron, flanks differ",False,70
+Vitis vinifera,plant,RefSeq also skips,False,49
+Vitis vinifera,plant,RefSeq also skips,True,118
+Vitis vinifera,plant,direct skip (candidate),False,4
+Vitis vinifera,plant,overlapped by a community exon with other boundaries,True,102
+Vitis vinifera,plant,"inside a community intron, flanks differ",True,29
+Vitis vinifera,plant,direct skip (candidate),True,18
+Cucumis sativus,plant,in both,True,1852
+Cucumis sativus,plant,in both,False,2423
+Cucumis sativus,plant,overlapped by a community exon with other boundaries,True,110
+Cucumis sativus,plant,"inside a community intron, flanks differ",False,71
+Cucumis sativus,plant,no community model spans it,False,106
+Cucumis sativus,plant,overlapped by a community exon with other boundaries,False,207
+Cucumis sativus,plant,RefSeq also skips,True,87
+Cucumis sativus,plant,RefSeq also skips,False,59
+Cucumis sativus,plant,no community model spans it,True,94
+Cucumis sativus,plant,"inside a community intron, flanks differ",True,25
+Cucumis sativus,plant,direct skip (candidate),True,5
+Cucumis sativus,plant,direct skip (candidate),False,8
+Prunus persica,plant,in both,True,2033
+Prunus persica,plant,in both,False,2620
+Prunus persica,plant,RefSeq also skips,False,34
+Prunus persica,plant,no community model spans it,False,92
+Prunus persica,plant,"inside a community intron, flanks differ",False,50
+Prunus persica,plant,overlapped by a community exon with other boundaries,True,67
+Prunus persica,plant,no community model spans it,True,49
+Prunus persica,plant,RefSeq also skips,True,93
+Prunus persica,plant,overlapped by a community exon with other boundaries,False,94
+Prunus persica,plant,"inside a community intron, flanks differ",True,31
+Prunus persica,plant,direct skip (candidate),True,10
+Prunus persica,plant,direct skip (candidate),False,1
+Raphanus sativus,plant,no community model spans it,False,654
+Raphanus sativus,plant,RefSeq also skips,True,77
+Raphanus sativus,plant,overlapped by a community exon with other boundaries,False,543
+Raphanus sativus,plant,in both,True,3837
+Raphanus sativus,plant,"inside a community intron, flanks differ",True,115
+Raphanus sativus,plant,no community model spans it,True,408
+Raphanus sativus,plant,in both,False,4644
+Raphanus sativus,plant,overlapped by a community exon with other boundaries,True,319
+Raphanus sativus,plant,"inside a community intron, flanks differ",False,236
+Raphanus sativus,plant,direct skip (candidate),True,82
+Raphanus sativus,plant,RefSeq also skips,False,27
+Raphanus sativus,plant,direct skip (candidate),False,9
+Juglans regia,plant,in both,False,3386
+Juglans regia,plant,in both,True,2586
+Juglans regia,plant,no community model spans it,False,259
+Juglans regia,plant,no community model spans it,True,197
+Juglans regia,plant,RefSeq also skips,True,160
+Juglans regia,plant,overlapped by a community exon with other boundaries,True,54
+Juglans regia,plant,overlapped by a community exon with other boundaries,False,114
+Juglans regia,plant,"inside a community intron, flanks differ",False,46
+Juglans regia,plant,"inside a community intron, flanks differ",True,39
+Juglans regia,plant,RefSeq also skips,False,53
+Juglans regia,plant,direct skip (candidate),True,4
+Juglans regia,plant,direct skip (candidate),False,2
+Daucus carota subsp. sativus,plant,no community model spans it,False,255
+Daucus carota subsp. sativus,plant,overlapped by a community exon with other boundaries,False,230
+Daucus carota subsp. sativus,plant,"inside a community intron, flanks differ",False,235
+Daucus carota subsp. sativus,plant,no community model spans it,True,207
+Daucus carota subsp. sativus,plant,RefSeq also skips,False,39
+Daucus carota subsp. sativus,plant,in both,False,3028
+Daucus carota subsp. sativus,plant,in both,True,2376
+Daucus carota subsp. sativus,plant,RefSeq also skips,True,108
+Daucus carota subsp. sativus,plant,direct skip (candidate),True,77
+Daucus carota subsp. sativus,plant,overlapped by a community exon with other boundaries,True,154
+Daucus carota subsp. sativus,plant,"inside a community intron, flanks differ",True,88
+Daucus carota subsp. sativus,plant,direct skip (candidate),False,6
+Sorghum bicolor,plant,"inside a community intron, flanks differ",False,43
+Sorghum bicolor,plant,in both,False,2933
+Sorghum bicolor,plant,in both,True,2244
+Sorghum bicolor,plant,overlapped by a community exon with other boundaries,False,139
+Sorghum bicolor,plant,no community model spans it,True,104
+Sorghum bicolor,plant,no community model spans it,False,189
+Sorghum bicolor,plant,RefSeq also skips,False,43
+Sorghum bicolor,plant,direct skip (candidate),False,6
+Sorghum bicolor,plant,RefSeq also skips,True,86
+Sorghum bicolor,plant,overlapped by a community exon with other boundaries,True,71
+Sorghum bicolor,plant,"inside a community intron, flanks differ",True,19
+Sorghum bicolor,plant,direct skip (candidate),True,20
+Zingiber officinale,plant,in both,False,5344
+Zingiber officinale,plant,"inside a community intron, flanks differ",False,608
+Zingiber officinale,plant,no community model spans it,False,1307
+Zingiber officinale,plant,RefSeq also skips,True,239
+Zingiber officinale,plant,overlapped by a community exon with other boundaries,True,717
+Zingiber officinale,plant,in both,True,3875
+Zingiber officinale,plant,"inside a community intron, flanks differ",True,307
+Zingiber officinale,plant,overlapped by a community exon with other boundaries,False,992
+Zingiber officinale,plant,no community model spans it,True,956
+Zingiber officinale,plant,direct skip (candidate),True,276
+Zingiber officinale,plant,direct skip (candidate),False,46
+Zingiber officinale,plant,RefSeq also skips,False,119
+Papaver somniferum,plant,in both,False,3788
+Papaver somniferum,plant,no community model spans it,False,1717
+Papaver somniferum,plant,in both,True,2963
+Papaver somniferum,plant,RefSeq also skips,True,192
+Papaver somniferum,plant,overlapped by a community exon with other boundaries,False,505
+Papaver somniferum,plant,no community model spans it,True,1198
+Papaver somniferum,plant,RefSeq also skips,False,49
+Papaver somniferum,plant,overlapped by a community exon with other boundaries,True,287
+Papaver somniferum,plant,direct skip (candidate),True,134
+Papaver somniferum,plant,"inside a community intron, flanks differ",True,102
+Papaver somniferum,plant,direct skip (candidate),False,33
+Papaver somniferum,plant,"inside a community intron, flanks differ",False,257
+Amborella trichopoda,plant,no community model spans it,False,105
+Amborella trichopoda,plant,in both,False,2247
+Amborella trichopoda,plant,in both,True,1623
+Amborella trichopoda,plant,RefSeq also skips,False,130
+Amborella trichopoda,plant,RefSeq also skips,True,219
+Amborella trichopoda,plant,overlapped by a community exon with other boundaries,False,155
+Amborella trichopoda,plant,overlapped by a community exon with other boundaries,True,82
+Amborella trichopoda,plant,"inside a community intron, flanks differ",False,53
+Amborella trichopoda,plant,no community model spans it,True,66
+Amborella trichopoda,plant,direct skip (candidate),True,15
+Amborella trichopoda,plant,"inside a community intron, flanks differ",True,12
+Amborella trichopoda,plant,direct skip (candidate),False,5
+Cricetulus griseus,animal,in both,False,1887
+Cricetulus griseus,animal,in both,True,1234
+Cricetulus griseus,animal,no community model spans it,True,1061
+Cricetulus griseus,animal,"inside a community intron, flanks differ",False,838
+Cricetulus griseus,animal,no community model spans it,False,1221
+Cricetulus griseus,animal,"inside a community intron, flanks differ",True,627
+Cricetulus griseus,animal,direct skip (candidate),True,312
+Cricetulus griseus,animal,RefSeq also skips,True,510
+Cricetulus griseus,animal,overlapped by a community exon with other boundaries,True,171
+Cricetulus griseus,animal,RefSeq also skips,False,64
+Cricetulus griseus,animal,overlapped by a community exon with other boundaries,False,261
+Cricetulus griseus,animal,direct skip (candidate),False,17
+Tupaia belangeri chinensis,animal,in both,True,1295
+Tupaia belangeri chinensis,animal,no community model spans it,True,915
+Tupaia belangeri chinensis,animal,in both,False,1875
+Tupaia belangeri chinensis,animal,"inside a community intron, flanks differ",False,1417
+Tupaia belangeri chinensis,animal,no community model spans it,False,1119
+Tupaia belangeri chinensis,animal,RefSeq also skips,True,565
+Tupaia belangeri chinensis,animal,"inside a community intron, flanks differ",True,1003
+Tupaia belangeri chinensis,animal,overlapped by a community exon with other boundaries,False,399
+Tupaia belangeri chinensis,animal,direct skip (candidate),True,522
+Tupaia belangeri chinensis,animal,overlapped by a community exon with other boundaries,True,268
+Tupaia belangeri chinensis,animal,RefSeq also skips,False,79
+Tupaia belangeri chinensis,animal,direct skip (candidate),False,22
+Caretta caretta,animal,no community model spans it,False,103
+Caretta caretta,animal,in both,False,3624
+Caretta caretta,animal,RefSeq also skips,False,152
+Caretta caretta,animal,in both,True,3199
+Caretta caretta,animal,RefSeq also skips,True,1197
+Caretta caretta,animal,overlapped by a community exon with other boundaries,False,191
+Caretta caretta,animal,overlapped by a community exon with other boundaries,True,146
+Caretta caretta,animal,"inside a community intron, flanks differ",False,126
+Caretta caretta,animal,no community model spans it,True,70
+Caretta caretta,animal,direct skip (candidate),True,52
+Caretta caretta,animal,"inside a community intron, flanks differ",True,139
+Caretta caretta,animal,direct skip (candidate),False,2
+Xenopus tropicalis,animal,in both,True,3424
+Xenopus tropicalis,animal,no community model spans it,True,802
+Xenopus tropicalis,animal,in both,False,3849
+Xenopus tropicalis,animal,overlapped by a community exon with other boundaries,False,148
+Xenopus tropicalis,animal,no community model spans it,False,418
+Xenopus tropicalis,animal,"inside a community intron, flanks differ",False,139
+Xenopus tropicalis,animal,RefSeq also skips,True,1149
+Xenopus tropicalis,animal,"inside a community intron, flanks differ",True,231
+Xenopus tropicalis,animal,RefSeq also skips,False,81
+Xenopus tropicalis,animal,direct skip (candidate),False,4
+Xenopus tropicalis,animal,overlapped by a community exon with other boundaries,True,102
+Xenopus tropicalis,animal,direct skip (candidate),True,29
+Perca fluviatilis,animal,no community model spans it,False,762
+Perca fluviatilis,animal,overlapped by a community exon with other boundaries,False,470
+Perca fluviatilis,animal,in both,False,4537
+Perca fluviatilis,animal,"inside a community intron, flanks differ",False,252
+Perca fluviatilis,animal,in both,True,4230
+Perca fluviatilis,animal,overlapped by a community exon with other boundaries,True,297
+Perca fluviatilis,animal,direct skip (candidate),True,180
+Perca fluviatilis,animal,no community model spans it,True,700
+Perca fluviatilis,animal,RefSeq also skips,True,1609
+Perca fluviatilis,animal,"inside a community intron, flanks differ",True,182
+Perca fluviatilis,animal,RefSeq also skips,False,155
+Perca fluviatilis,animal,direct skip (candidate),False,10
+Homarus americanus,animal,direct skip (candidate),True,126
+Homarus americanus,animal,no community model spans it,False,601
+Homarus americanus,animal,in both,False,264
+Homarus americanus,animal,RefSeq also skips,True,1004
+Homarus americanus,animal,no community model spans it,True,565
+Homarus americanus,animal,"inside a community intron, flanks differ",True,101
+Homarus americanus,animal,overlapped by a community exon with other boundaries,False,163
+Homarus americanus,animal,in both,True,224
+Homarus americanus,animal,"inside a community intron, flanks differ",False,166
+Homarus americanus,animal,overlapped by a community exon with other boundaries,True,124
+Homarus americanus,animal,RefSeq also skips,False,72
+Homarus americanus,animal,direct skip (candidate),False,14
+Hermetia illucens,animal,in both,False,229
+Hermetia illucens,animal,RefSeq also skips,True,415
+Hermetia illucens,animal,overlapped by a community exon with other boundaries,False,88
+Hermetia illucens,animal,no community model spans it,False,44
+Hermetia illucens,animal,in both,True,237
+Hermetia illucens,animal,no community model spans it,True,56
+Hermetia illucens,animal,RefSeq also skips,False,20
+Hermetia illucens,animal,"inside a community intron, flanks differ",False,25
+Hermetia illucens,animal,direct skip (candidate),True,26
+Hermetia illucens,animal,"inside a community intron, flanks differ",True,32
+Hermetia illucens,animal,overlapped by a community exon with other boundaries,True,52
+Hermetia illucens,animal,direct skip (candidate),False,2
+Photinus pyralis,animal,no community model spans it,False,179
+Photinus pyralis,animal,no community model spans it,True,425
+Photinus pyralis,animal,in both,True,387
+Photinus pyralis,animal,in both,False,268
+Photinus pyralis,animal,overlapped by a community exon with other boundaries,False,80
+Photinus pyralis,animal,RefSeq also skips,True,360
+Photinus pyralis,animal,"inside a community intron, flanks differ",False,39
+Photinus pyralis,animal,RefSeq also skips,False,26
+Photinus pyralis,animal,overlapped by a community exon with other boundaries,True,67
+Photinus pyralis,animal,"inside a community intron, flanks differ",True,107
+Photinus pyralis,animal,direct skip (candidate),True,32
+Photinus pyralis,animal,direct skip (candidate),False,3
+Mizuhopecten yessoensis,animal,in both,True,2300
+Mizuhopecten yessoensis,animal,in both,False,2877
+Mizuhopecten yessoensis,animal,direct skip (candidate),True,179
+Mizuhopecten yessoensis,animal,"inside a community intron, flanks differ",False,235
+Mizuhopecten yessoensis,animal,no community model spans it,False,816
+Mizuhopecten yessoensis,animal,RefSeq also skips,True,1632
+Mizuhopecten yessoensis,animal,no community model spans it,True,940
+Mizuhopecten yessoensis,animal,overlapped by a community exon with other boundaries,False,124
+Mizuhopecten yessoensis,animal,overlapped by a community exon with other boundaries,True,81
+Mizuhopecten yessoensis,animal,"inside a community intron, flanks differ",True,227
+Mizuhopecten yessoensis,animal,direct skip (candidate),False,20
+Mizuhopecten yessoensis,animal,RefSeq also skips,False,86
+Pomacea canaliculata,animal,direct skip (candidate),True,241
+Pomacea canaliculata,animal,RefSeq also skips,True,841
+Pomacea canaliculata,animal,in both,True,1589
+Pomacea canaliculata,animal,in both,False,2144
+Pomacea canaliculata,animal,no community model spans it,True,809
+Pomacea canaliculata,animal,overlapped by a community exon with other boundaries,True,420
+Pomacea canaliculata,animal,no community model spans it,False,859
+Pomacea canaliculata,animal,"inside a community intron, flanks differ",False,953
+Pomacea canaliculata,animal,overlapped by a community exon with other boundaries,False,630
+Pomacea canaliculata,animal,RefSeq also skips,False,70
+Pomacea canaliculata,animal,"inside a community intron, flanks differ",True,548
+Pomacea canaliculata,animal,direct skip (candidate),False,59
+Silurus meridionalis,animal,in both,True,4272
+Silurus meridionalis,animal,overlapped by a community exon with other boundaries,True,371
+Silurus meridionalis,animal,in both,False,4543
+Silurus meridionalis,animal,RefSeq also skips,True,1276
+Silurus meridionalis,animal,"inside a community intron, flanks differ",True,541
+Silurus meridionalis,animal,overlapped by a community exon with other boundaries,False,596
+Silurus meridionalis,animal,"inside a community intron, flanks differ",False,539
+Silurus meridionalis,animal,no community model spans it,False,391
+Silurus meridionalis,animal,no community model spans it,True,368
+Silurus meridionalis,animal,RefSeq also skips,False,107
+Silurus meridionalis,animal,direct skip (candidate),True,130
+Silurus meridionalis,animal,direct skip (candidate),False,20
+Struthio camelus,animal,in both,False,1558
+Struthio camelus,animal,in both,True,1105
+Struthio camelus,animal,"inside a community intron, flanks differ",False,307
+Struthio camelus,animal,no community model spans it,True,1499
+Struthio camelus,animal,overlapped by a community exon with other boundaries,False,239
+Struthio camelus,animal,no community model spans it,False,1461
+Struthio camelus,animal,"inside a community intron, flanks differ",True,201
+Struthio camelus,animal,direct skip (candidate),True,184
+Struthio camelus,animal,RefSeq also skips,True,447
+Struthio camelus,animal,RefSeq also skips,False,60
+Struthio camelus,animal,overlapped by a community exon with other boundaries,True,148
+Struthio camelus,animal,direct skip (candidate),False,1
+Lactuca serriola,plant,in both,False,2978
+Lactuca serriola,plant,in both,True,2335
+Lactuca serriola,plant,overlapped by a community exon with other boundaries,False,140
+Lactuca serriola,plant,no community model spans it,False,416
+Lactuca serriola,plant,no community model spans it,True,274
+Lactuca serriola,plant,overlapped by a community exon with other boundaries,True,74
+Lactuca serriola,plant,RefSeq also skips,True,67
+Lactuca serriola,plant,RefSeq also skips,False,26
+Lactuca serriola,plant,"inside a community intron, flanks differ",False,42
+Lactuca serriola,plant,"inside a community intron, flanks differ",True,12
+Lactuca serriola,plant,direct skip (candidate),True,13
+Lactuca serriola,plant,direct skip (candidate),False,3

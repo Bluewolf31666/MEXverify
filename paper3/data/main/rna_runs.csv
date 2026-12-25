@@ -1,0 +1,241 @@
+species,run_accession,study_accession,sample_accession,organ,tissue_type,read_pairs_M,bases_per_pair
+Glycine max,DRR1106582,PRJDB43764,SAMD02082620,root,root,22.6,299.0
+Glycine max,DRR1000739,PRJDB41559,SAMD01896208,leaf,leaf,25.5,300.0
+Glycine max,SRR1174217,PRJNA238493,SAMN02644813,flower,Flower2,37.3,200.0
+Glycine max,DRR1098707,PRJDB43196,SAMD02069830,stem,Hypocotyl,25.4,300.0
+Glycine max,DRR1241635,PRJDB45364,SAMD02103435,seed,seed,26.3,302.0
+Glycine max,SRR13080217,PRJNA679227,SAMN16826271,fruit,young pods,47.1,278.0
+Glycine max,DRR761686,PRJDB36166,SAMD01669644,bud/meristem,Apical hook,30.9,300.0
+Glycine max,SRR11098891,PRJNA605671,SAMN14074111,nodule,wide type 28 day nodule,26.3,300.0
+Glycine max,DRR1191454,PRJDB36654,SAMD02099712,root,root,30.1,300.0
+Glycine max,DRR1007673,PRJDB41766,SAMD01897408,leaf,leaf,33.5,300.0
+Vitis vinifera,DRR730254,PRJDB28526,SAMD01418411,root,Root,43.8,300.0
+Vitis vinifera,DRR1234821,PRJDB45226,SAMD02102126,leaf,leaf,20.5,302.0
+Vitis vinifera,DRR1241480,PRJDB45339,SAMD02103365,flower,flower,21.0,300.0
+Vitis vinifera,DRR730320,PRJDB28507,SAMD01418375,stem,Stem,24.2,298.0
+Vitis vinifera,SRR18531202,PRJNA821332,SAMN27065598,seed,Embryo_FCE,35.1,300.0
+Vitis vinifera,DRR1098764,PRJDB43199,SAMD02069857,fruit,fruit,21.0,299.0
+Vitis vinifera,SRR10230315,PRJNA575796,SAMN12911368,bud/meristem,Mature N+2 bud,38.8,300.0
+Vitis vinifera,SRR13822320,PRJNA705741,SAMN18100650,root,roots,20.4,300.0
+Vitis vinifera,DRR785419,PRJDB37236,SAMD01669480,leaf,leaf,22.1,300.0
+Vitis vinifera,DRR999436,PRJDB41489,SAMD01895899,flower,anther,46.9,295.0
+Cucumis sativus,DRR817459,PRJDB38820,SAMD01768985,root,root,22.7,300.0
+Cucumis sativus,DRR818223,PRJDB38855,SAMD01769324,leaf,leaf,20.4,302.0
+Cucumis sativus,SRR15275997,PRJNA748460,SAMN20335868,flower,anther,21.2,300.0
+Cucumis sativus,DRR777315,PRJDB36944,SAMD01666177,stem,shoot,28.8,300.0
+Cucumis sativus,SRR25210790,PRJNA992973,SAMN36083498,seed,non-hollow placenta and seeds,20.7,300.0
+Cucumis sativus,DRR817475,PRJDB38821,SAMD01769001,fruit,Fruit,25.0,300.0
+Cucumis sativus,SRR13645178,PRJNA700062,SAMN17821608,bud/meristem,female bud,27.5,297.0
+Cucumis sativus,SRR11850235,PRJNA634786,SAMN15007351,root,roots,26.3,287.0
+Cucumis sativus,SRR10053801,PRJNA563186,SAMN12670105,leaf,leaf,26.3,300.0
+Cucumis sativus,SRR15461909,PRJNA754772,SAMN20801896,flower,ovary with stigma;fertilized ovary,29.9,300.0
+Prunus persica,DRR771876,PRJDB36435,SAMD01666880,root,root,26.4,300.0
+Prunus persica,SRR13434475,PRJNA691719,SAMN17304417,leaf,Leaf,23.2,300.0
+Prunus persica,SRR10150100,PRJNA567655,SAMN12791348,flower,floral bud,27.0,302.0
+Prunus persica,SRR10390615,PRJNA587386,SAMN13189799,stem,Shoot internode,22.8,202.0
+Prunus persica,SRR13515767,PRJNA694331,SAMN17517079,seed,seed-2,23.8,300.0
+Prunus persica,DRR730067,PRJDB36035,SAMD01671688,fruit,pericarp,35.6,275.0
+Prunus persica,SRR10432649,PRJNA589110,SAMN13266936,bud/meristem,vegetative bud,23.8,300.0
+Prunus persica,DRR772106,PRJDB36565,SAMD01666904,root,root,27.1,300.0
+Prunus persica,SRR13452045,PRJNA692810,SAMN17370824,leaf,leaf,22.9,300.0
+Prunus persica,SRR10269882,PRJNA577143,SAMN13020275,flower,floral bud,22.6,302.0
+Raphanus sativus,DRR014760,PRJDB707,SAMD00011070,root,root vascular cambium,24.4,200.0
+Raphanus sativus,DRR031353,PRJDB3596,SAMD00027239,leaf,Leaf,24.6,202.0
+Raphanus sativus,DRR031365,PRJDB3598,SAMD00027322,flower,Flower,23.8,202.0
+Raphanus sativus,SRR10276748,PRJNA577522,SAMN10698807,stem,Shoot,23.0,202.0
+Raphanus sativus,DRR031348,PRJDB3596,SAMD00027234,seed,Absorbed seed,25.2,202.0
+Raphanus sativus,SRR6144319,PRJNA413464,SAMN07748152,fruit,silique,12.8,180.0
+Raphanus sativus,DRR031354,PRJDB3596,SAMD00027240,bud/meristem,Meristem,22.8,202.0
+Raphanus sativus,DRR988600,PRJDB40915,SAMD01887313,root,taproot,23.9,302.0
+Raphanus sativus,DRR818160,PRJDB38850,SAMD01769288,leaf,leaf,22.5,300.0
+Raphanus sativus,SRR13274992,PRJNA685623,SAMN17088388,flower,petal,25.6,302.0
+Juglans regia,DRR776239,PRJDB36366,SAMD01662237,root,root,21.9,300.0
+Juglans regia,DRR1000143,PRJDB41532,SAMD01896126,leaf,leaf,40.1,278.0
+Juglans regia,SRR12958700,PRJNA673588,SAMN16617024,flower,Flower bud,22.8,300.0
+Juglans regia,SRR11231396,PRJNA609369,SAMN14251628,stem,shoots,27.9,286.0
+Juglans regia,DRR1237944,PRJDB45276,SAMD02103109,seed,embryo,25.4,300.0
+Juglans regia,SRR13114301,PRJNA680307,SAMN16874106,fruit,red peel,27.5,299.0
+Juglans regia,SRR15651918,PRJNA721107,SAMN21019758,bud/meristem,vegetative bud,29.3,300.0
+Juglans regia,DRR776240,PRJDB36366,SAMD01662238,root,root,25.9,300.0
+Juglans regia,SRR13347206,PRJNA688391,SAMN17174335,leaf,leaf,28.9,299.0
+Juglans regia,SRR15650248,PRJNA644222,SAMN15577964,flower,Female flower,24.2,300.0
+Daucus carota subsp. sativus,SRR11243945,PRJNA610539,SAMN14305394,root,whole slice;taproot,21.8,300.0
+Daucus carota subsp. sativus,DRR763145,PRJDB34306,SAMD01560408,leaf,Leaf,22.6,302.0
+Daucus carota subsp. sativus,SRR2148980,PRJNA291977,SAMN03965305,flower,bracts,34.0,194.0
+Daucus carota subsp. sativus,SRR10201888,PRJNA574412,SAMN12871403,stem,petiole,40.8,254.0
+Daucus carota subsp. sativus,SRR2148999,PRJNA291977,SAMN03965323,seed,seeds,29.7,194.0
+Daucus carota subsp. sativus,SRR2148979,PRJNA291977,SAMN03965304,bud/meristem,buds,30.2,194.0
+Daucus carota subsp. sativus,SRR15096351,PRJNA745346,SAMN20164053,root,Orange variety of Daucus carota root,29.5,300.0
+Daucus carota subsp. sativus,SRR13799083,PRJNA705229,SAMN18079526,leaf,leaf,21.6,298.0
+Daucus carota subsp. sativus,SRR28714733,PRJNA1101408,SAMN40992079,flower,flower,20.8,302.0
+Daucus carota subsp. sativus,SRR12848058,PRJNA668894,SAMN16428296,stem,xylem,30.2,202.0
+Sorghum bicolor,DRR1007554,PRJDB41761,SAMD01897325,root,Root,25.0,300.0
+Sorghum bicolor,DRR059875,PRJDB4770,SAMD00051160,leaf,leaf,20.2,200.0
+Sorghum bicolor,SRR12305113,PRJNA648104,SAMN15618966,flower,Sessile Spikelet,53.4,300.0
+Sorghum bicolor,SRR11539621,PRJNA625037,SAMN14591377,stem,Middle internode,45.3,198.0
+Sorghum bicolor,SRR10589255,PRJNA548085,SAMN11774206,seed,seeds,31.3,299.0
+Sorghum bicolor,SRR11614444,PRJNA628612,SAMN14734876,fruit,pericarp,34.0,300.0
+Sorghum bicolor,SRR34257984,PRJNA1275169,SAMN49012604,bud/meristem,,38.9,302.0
+Sorghum bicolor,DRR729171,PRJDB28309,SAMD01422620,root,aerial root,31.0,302.0
+Sorghum bicolor,DRR185933,PRJDB8577,SAMD00179924,leaf,leaf,25.3,302.0
+Sorghum bicolor,SRR14227160,PRJNA705005,SAMN18647276,flower,panicle top,42.6,300.0
+Zingiber officinale,SRR22201559,PRJNA898683,SAMN31621251,root,Root,22.8,300.0
+Zingiber officinale,SRR12329088,PRJNA647255,SAMN15647982,leaf,leaf,27.3,300.0
+Zingiber officinale,SRR30017109,PRJNA1140293,SAMN42828412,stem,stem,24.4,302.0
+Zingiber officinale,SRR12329089,PRJNA647255,SAMN15647983,bud/meristem,bud,25.5,300.0
+Zingiber officinale,SRR15235142,PRJNA749377,SAMN20368257,rhizome,old rhizomes,22.3,300.0
+Zingiber officinale,SRR22201560,PRJNA898683,SAMN31621250,root,Root,23.6,300.0
+Zingiber officinale,SRR12489540,PRJNA658445,SAMN15871572,leaf,leaf,24.6,299.0
+Zingiber officinale,SRR7591095,PRJNA477462,SAMN09711366,stem,stem,27.1,300.0
+Zingiber officinale,SRR15376060,PRJNA752688,SAMN20604943,rhizome,rhizome,22.1,300.0
+Zingiber officinale,SRR22201561,PRJNA898683,SAMN31621249,root,Root,20.8,300.0
+Papaver somniferum,SRR6782296,PRJNA435962,SAMN08606658,root,Tap root,34.0,302.0
+Papaver somniferum,SRR15146360,PRJNA746779,SAMN20243833,leaf,LEAF_RNA_rep21,20.1,300.0
+Papaver somniferum,SRR15146390,PRJNA746779,SAMN20243837,flower,PETAL_RNA_rep31,21.9,300.0
+Papaver somniferum,SRR8305586,PRJNA508405,SAMN10524692,stem,stem,56.8,250.0
+Papaver somniferum,ERR706827,PRJEB8056,SAMEA3178169,fruit,developing fruit,15.2,148.0
+Papaver somniferum,SRR8305589,PRJNA508405,SAMN10524693,root,root,52.0,250.0
+Papaver somniferum,SRR8325936,PRJNA510248,SAMN10600731,leaf,leaves,29.7,300.0
+Papaver somniferum,SRR6782294,PRJNA435962,SAMN08606660,flower,Petal,43.6,302.0
+Papaver somniferum,SRR6782298,PRJNA435962,SAMN08606656,stem,Stem,29.9,302.0
+Papaver somniferum,SRR15146381,PRJNA746779,SAMN20243828,fruit,CAPSULE_RNA_rep31,19.3,300.0
+Amborella trichopoda,SRR5293260,PRJNA212863,SAMN06456812,root,older roots,17.8,200.0
+Amborella trichopoda,SRR9087794,PRJNA543572,SAMN11772368,leaf,leaves,20.0,202.0
+Amborella trichopoda,SRR15206985,PRJNA748676,SAMN20340565,flower,flower buds,30.9,199.0
+Amborella trichopoda,SRR26105721,PRJNA1016111,SAMN37368583,seed,endosperm,30.9,300.0
+Amborella trichopoda,SRR5293265,PRJNA212863,SAMN06456808,bud/meristem,apical meristem,22.4,200.0
+Amborella trichopoda,ERR364329,PRJEB4921,SAMEA2242364,leaf,leaves,13.1,147.0
+Amborella trichopoda,SRR17211479,PRJNA788337,SAMN23965051,flower,Ovule,22.5,195.0
+Amborella trichopoda,SRR26105738,PRJNA1016111,SAMN37368586,seed,endosperm,38.1,300.0
+Amborella trichopoda,SRR3309446,PRJNA212863,SAMN04589827,bud/meristem,Premeiotic female bud,38.7,150.0
+Amborella trichopoda,SRR5293261,PRJNA212863,SAMN06456811,leaf,old leaves,17.4,200.0
+Cricetulus griseus,SRR12774953,PRJNA667472,SAMN16373840,brain/nerve,Brain,29.7,200.0
+Cricetulus griseus,SRR12774961,PRJNA667472,SAMN16373861,muscle,Muscle,29.9,200.0
+Cricetulus griseus,SRR12774956,PRJNA667472,SAMN16373866,heart,Heart,29.1,200.0
+Cricetulus griseus,SRR12774958,PRJNA667472,SAMN16373864,liver/digestive gland,Liver,33.9,200.0
+Cricetulus griseus,SRR12774957,PRJNA667472,SAMN16373865,kidney,Kidney,37.8,200.0
+Cricetulus griseus,SRR12774959,PRJNA667472,SAMN16373863,lung,Lung,32.8,200.0
+Cricetulus griseus,SRR12774963,PRJNA667472,SAMN16373859,blood/immune,Spleen blood,34.0,200.0
+Cricetulus griseus,SRR38797823,PRJNA1468945,SAMN60283941,brain/nerve,brain,24.1,302.0
+Cricetulus griseus,SRR38797858,PRJNA1468945,SAMN60283949,brain/nerve,brain,29.2,302.0
+Cricetulus griseus,SRR38797859,PRJNA1468945,SAMN60283948,brain/nerve,brain,24.1,302.0
+Tupaia belangeri chinensis,DRR775104,PRJDB36801,SAMD01651274,brain/nerve,brain,29.4,300.0
+Tupaia belangeri chinensis,SRR17617340,PRJNA797233,SAMN24975509,head/sense organ,Eye,20.5,300.0
+Tupaia belangeri chinensis,SRR518933,PRJNA170104,SAMN01085960,testis,testis,72.1,180.0
+Tupaia belangeri chinensis,SRR24143946,PRJNA761017,SAMN34124123,ovary,Ovary,19.8,300.0
+Tupaia belangeri chinensis,SRR22799270,PRJNA913448,SAMN32299297,muscle,muscle,49.7,300.0
+Tupaia belangeri chinensis,SRR24143950,PRJNA761017,SAMN34124117,heart,Heart,24.3,300.0
+Tupaia belangeri chinensis,ERR1331707,PRJEB13074,SAMEA3903367,liver/digestive gland,,23.3,200.0
+Tupaia belangeri chinensis,SRR6261042,PRJNA417274,SAMN07981769,kidney,kidney,69.6,300.0
+Tupaia belangeri chinensis,SRR24143945,PRJNA761017,SAMN34124121,lung,Lung,25.4,300.0
+Tupaia belangeri chinensis,SRR29516995,PRJNA1127584,SAMN42010901,blood/immune,spleen,29.0,300.0
+Caretta caretta,SRR12335462,PRJNA649079,SAMN15657955,brain/nerve,Brain,35.3,302.0
+Caretta caretta,SRR32105404,PRJNA1214925,SAMN46373190,testis,testes,116.8,202.0
+Caretta caretta,SRR32073537,PRJNA1213979,SAMN40144760,ovary,ovary,123.5,202.0
+Caretta caretta,SRR32105406,PRJNA1214925,SAMN46373189,heart,heart,96.9,202.0
+Caretta caretta,SRR10032989,PRJNA560561,SAMN12591164,blood/immune,Peripheral blood,28.5,202.0
+Caretta caretta,SRR12630873,PRJNA663187,SAMN16122281,gonad,gonad,50.7,201.0
+Caretta caretta,SRR12335530,PRJNA649079,SAMN15657953,brain/nerve,Brain,25.6,302.0
+Caretta caretta,SRR12540984,PRJNA660024,SAMN15933003,blood/immune,blood,27.7,300.0
+Caretta caretta,SRR12630874,PRJNA663187,SAMN16122280,gonad,gonad,51.4,201.0
+Caretta caretta,SRR32105408,PRJNA1214925,SAMN46373188,brain/nerve,brain,109.1,202.0
+Xenopus tropicalis,DRR540384,PRJDB17814,SAMD00761320,brain/nerve,brain,28.4,300.0
+Xenopus tropicalis,SRR9878360,PRJNA556878,SAMN12392034,head/sense organ,head,58.2,150.0
+Xenopus tropicalis,DRR540467,PRJDB17814,SAMD00761403,testis,testis,22.4,300.0
+Xenopus tropicalis,SRR9878358,PRJNA556878,SAMN12392036,ovary,ovary,59.2,150.0
+Xenopus tropicalis,SRR579564,PRJNA176589,SAMN01758130,muscle,skeletal muscle,34.0,150.0
+Xenopus tropicalis,SRR35602367,PRJNA1299454,SAMN50302216,heart,embryonic heart,51.5,202.0
+Xenopus tropicalis,SRR18840334,PRJNA828585,SAMN27674941,liver/digestive gland,,23.6,199.0
+Xenopus tropicalis,SRR1200460,PRJNA240154,SAMN02671268,kidney,Kidney,16.0,202.0
+Xenopus tropicalis,DRR540502,PRJDB17814,SAMD00761438,lung,lung,21.3,300.0
+Xenopus tropicalis,DRR540479,PRJDB17814,SAMD00761415,blood/immune,spleen,22.7,300.0
+Perca fluviatilis,SRR1533686,PRJNA256973,SAMN02944952,brain/nerve,Brain,23.8,200.0
+Perca fluviatilis,SRR25949662,PRJNA1014212,SAMN37320996,head/sense organ,whole eye,23.3,300.0
+Perca fluviatilis,SRR1533694,PRJNA256973,SAMN02944960,testis,Testis,31.4,200.0
+Perca fluviatilis,SRR1533685,PRJNA256973,SAMN02944951,ovary,Ovary,17.1,200.0
+Perca fluviatilis,SRR1533689,PRJNA256973,SAMN02944955,muscle,Muscle,39.2,200.0
+Perca fluviatilis,SRR1533688,PRJNA256973,SAMN02944954,heart,Heart,32.4,200.0
+Perca fluviatilis,SRR35818323,PRJNA1346549,SAMN52838062,liver/digestive gland,liver,26.1,300.0
+Perca fluviatilis,SRR33289330,PRJNA1254665,SAMN48118145,kidney,head kidney,21.9,302.0
+Perca fluviatilis,SRR25949661,PRJNA1014212,SAMN37320997,gill,gill,21.6,300.0
+Perca fluviatilis,SRR25949659,PRJNA1014212,SAMN37320999,blood/immune,spleen,23.4,300.0
+Homarus americanus,SRR7156175,PRJNA412549,SAMN09199113,brain/nerve,Cardiac Ganglion,22.4,255.0
+Homarus americanus,SRR34579857,PRJNA1272043,SAMN48892179,testis,Testis,24.7,300.0
+Homarus americanus,SRR12671111,PRJNA655509,SAMN16209889,liver/digestive gland,Hepatopancreas,23.2,200.0
+Homarus americanus,SRR12671108,PRJNA655509,SAMN16209892,gut,Intestine,27.5,200.0
+Homarus americanus,SRR23593127,PRJNA937748,SAMN33419939,embryo/larva,whole larvae,30.8,202.0
+Homarus americanus,SRR10874083,PRJNA596786,SAMN13634783,brain/nerve,Brain,64.8,250.0
+Homarus americanus,SRR34579858,PRJNA1272043,SAMN48892178,testis,Testis,25.4,300.0
+Homarus americanus,SRR30502703,PRJNA1154962,SAMN43437695,liver/digestive gland,hepatopancreas,34.5,200.0
+Homarus americanus,SRR12671109,PRJNA655509,SAMN16209891,gut,Intestine,27.2,200.0
+Homarus americanus,SRR28343008,PRJNA1087720,SAMN40453459,embryo/larva,whole animal,39.2,300.0
+Hermetia illucens,DRR502190,PRJDB16266,SAMD00639410,head/sense organ,adult head,26.2,302.0
+Hermetia illucens,DRR426824,PRJDB14676,SAMD00552982,liver/digestive gland,fat body,49.7,202.0
+Hermetia illucens,DRR502200,PRJDB16266,SAMD00639405,kidney,Malpighian tubules,13.3,300.0
+Hermetia illucens,DRR468819,PRJDB14154,SAMD00607371,gut,midgut,48.5,202.0
+Hermetia illucens,DRR667134,PRJDB20549,SAMD00896805,embryo/larva,whole body,26.9,302.0
+Hermetia illucens,SRR10233312,PRJNA575900,SAMN12915779,head/sense organ,antenna,59.3,300.0
+Hermetia illucens,SRR29823054,PRJNA1135673,SAMN42486838,liver/digestive gland,Fat bodies,26.8,302.0
+Hermetia illucens,DRR502201,PRJDB16266,SAMD00639406,kidney,Malpighian tubules,13.1,300.0
+Hermetia illucens,ERR4326440,PRJEB39181,SAMEA7047769,gut,midgut,49.4,202.0
+Hermetia illucens,SRR10158821,PRJNA573413,SAMN12784435,embryo/larva,worm,29.3,300.0
+Photinus pyralis,SRR31666510,PRJNA1196372,SAMN45441942,head/sense organ,antennae,42.2,300.0
+Photinus pyralis,SRR3883767,PRJNA328865,SAMN05382880,liver/digestive gland,Abdominal fat body,13.0,200.0
+Photinus pyralis,SRR3521424,PRJNA321737,SAMN05001774,light organ,Posterior abdomen,20.1,207.0
+Photinus pyralis,SRR6345445,PRJNA378805,SAMN08130331,embryo/larva,whole body - larvae,31.3,300.0
+Photinus pyralis,SRR2103848,PRJNA289908,SAMN03858415,head/sense organ,Head,14.2,200.0
+Photinus pyralis,SRR7345580,PRJNA378805,SAMN09428087,light organ,dissected photophore,43.4,200.0
+Photinus pyralis,SRR21930783,PRJNA891248,SAMN31314048,head/sense organ,head,13.0,221.0
+Photinus pyralis,SRR2103867,PRJNA289908,SAMN03858457,light organ,Light organ,13.0,200.0
+Photinus pyralis,SRR31666512,PRJNA1196372,SAMN45441940,head/sense organ,antennae,43.4,300.0
+Photinus pyralis,SRR6345446,PRJNA378805,SAMN08130329,light organ,dissected photophore,15.5,200.0
+Mizuhopecten yessoensis,SRR32620514,PRJNA1233568,SAMN47272323,brain/nerve,missing,20.4,250.0
+Mizuhopecten yessoensis,SRR4415811,PRJNA259405,SAMN05915721,head/sense organ,Eye,13.6,200.0
+Mizuhopecten yessoensis,SRR10055408,PRJNA562987,SAMN12660986,ovary,Female gonad,20.5,200.0
+Mizuhopecten yessoensis,SRR18361882,PRJNA796071,SAMN25001044,muscle,smooth muscle,14.5,250.0
+Mizuhopecten yessoensis,SRR25069119,PRJNA989074,SAMN36040424,heart,heart,29.8,300.0
+Mizuhopecten yessoensis,SRR18361893,PRJNA796071,SAMN25001034,liver/digestive gland,hepatopancreas,22.2,300.0
+Mizuhopecten yessoensis,SRR14074245,PRJNA717321,SAMN18498573,kidney,kidney-5day,24.1,250.0
+Mizuhopecten yessoensis,SRR17133465,PRJNA786240,SAMN23637716,gill,gill,23.5,282.0
+Mizuhopecten yessoensis,SRR7287158,PRJNA475437,SAMN09389138,blood/immune,Hemocytes of healthy individual 2,26.2,250.0
+Mizuhopecten yessoensis,SRR1185949,PRJNA240639,SAMN02678128,mantle/foot/skin,the mantle from left shell of ordinary strains p. yessonsis,27.4,202.0
+Pomacea canaliculata,SRR7224653,PRJNA473253,SAMN09269463,brain/nerve,Ganglia,23.6,101.0
+Pomacea canaliculata,SRR7216576,PRJNA473031,SAMN09258470,head/sense organ,cephalic tentacle,22.0,300.0
+Pomacea canaliculata,SRR6395537,PRJNA423172,SAMN08213151,testis,testis,26.2,250.0
+Pomacea canaliculata,SRR6429160,PRJNA427478,SAMN08242160,ovary,ovary,26.0,284.0
+Pomacea canaliculata,SRR22253551,PRJNA899707,SAMN31668081,liver/digestive gland,hepatopancreas,22.6,300.0
+Pomacea canaliculata,SRR6395542,PRJNA423172,SAMN08213147,kidney,kidney,25.3,250.0
+Pomacea canaliculata,SRR31174508,PRJNA1178854,SAMN44484602,gill,Gill,24.1,302.0
+Pomacea canaliculata,SRR6395543,PRJNA423172,SAMN08213148,lung,lung,20.4,250.0
+Pomacea canaliculata,SRR6490387,PRJNA429701,SAMN08357953,blood/immune,hemocytes,29.6,300.0
+Pomacea canaliculata,SRR6395545,PRJNA423172,SAMN08213150,gut,stomach,22.4,250.0
+Silurus meridionalis,SRR7224149,PRJNA427243,SAMN09269370,brain/nerve,Brain,51.4,180.0
+Silurus meridionalis,SRR7224137,PRJNA427243,SAMN09269384,head/sense organ,Retina,27.0,300.0
+Silurus meridionalis,SRR7224142,PRJNA427243,SAMN09269379,testis,Testis,51.7,180.0
+Silurus meridionalis,SRR7224147,PRJNA427243,SAMN09269376,ovary,Ovary,52.6,180.0
+Silurus meridionalis,SRR11929429,PRJNA631665,SAMN14558653,muscle,muscle,37.5,300.0
+Silurus meridionalis,SRR7224150,PRJNA427243,SAMN09269373,heart,Heart,51.4,180.0
+Silurus meridionalis,SRR7224144,PRJNA427243,SAMN09269375,liver/digestive gland,Liver,53.4,180.0
+Silurus meridionalis,SRR7224145,PRJNA427243,SAMN09269374,kidney,Kidney,52.1,180.0
+Silurus meridionalis,SRR6489329,PRJNA431022,SAMN08382335,gill,gill,35.4,300.0
+Silurus meridionalis,SRR7224143,PRJNA427243,SAMN09269378,blood/immune,Spleen,51.8,180.0
+Struthio camelus,SRR1619445,PRJNA264356,SAMN03121476,brain/nerve,Cerebellum,35.2,202.0
+Struthio camelus,SRR6820422,PRJNA437520,SAMN08667384,head/sense organ,Retina,39.4,299.0
+Struthio camelus,SRR1619459,PRJNA264356,SAMN03121477,testis,testis,16.1,202.0
+Struthio camelus,SRR504696,,SAMN01041319,liver/digestive gland,,34.2,200.0
+Struthio camelus,SRR9031295,PRJNA542010,SAMN11606407,blood/immune,spleen,24.2,300.0
+Struthio camelus,SRR33406616,PRJNA1258050,SAMN48289020,limb,Limb,12.0,300.0
+Struthio camelus,SRR488565,,SAMN00857833,brain/nerve,,26.6,200.0
+Struthio camelus,SRR507781,,SAMN01041452,liver/digestive gland,,34.6,200.0
+Struthio camelus,SRR9176619,PRJNA544815,SAMN11860710,blood/immune,spleen,24.6,300.0
+Struthio camelus,SRR33406622,PRJNA1258050,SAMN48289014,limb,Limb,12.1,300.0
+Lactuca serriola,SRR26800529,PRJNA1037362,SAMN38169499,root,root,21.8,300.0
+Lactuca serriola,SRR30764661,PRJNA1121944,SAMN43575627,leaf,Leaf,28.4,300.0
+Lactuca serriola,SRR30764663,PRJNA1121944,SAMN43575626,flower,flower,37.1,300.0
+Lactuca serriola,SRR30764659,PRJNA1121944,SAMN43575629,stem,stem,35.6,300.0
+Lactuca serriola,SRR26800530,PRJNA1037362,SAMN38169498,root,root,22.0,300.0
+Lactuca serriola,SRR32708007,PRJNA1234834,SAMN47281125,leaf,Leaf,21.5,300.0
+Lactuca serriola,SRR30764667,PRJNA1121944,SAMN43575622,flower,flower,49.6,300.0
+Lactuca serriola,SRR30764664,PRJNA1121944,SAMN43575625,stem,stem,70.6,300.0
+Lactuca serriola,SRR26800531,PRJNA1037362,SAMN38169497,root,root,28.9,300.0
+Lactuca serriola,SRR5855928,PRJNA394784,SAMN07359476,leaf,leaf,20.6,250.0

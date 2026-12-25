@@ -129,4 +129,10 @@ def get_aligner(name="python"):
         except ImportError:
             raise SystemExit("--aligner parasail needs the parasail package (pip install parasail)")
         return sw_parasail
+    if name == "numba":
+        try:
+            from .align_numba import sw_numba
+        except ImportError:
+            raise SystemExit("--aligner numba needs numpy and numba (pip install 'mexverify[fast]')")
+        return sw_numba
     raise ValueError(f"unknown aligner {name}")

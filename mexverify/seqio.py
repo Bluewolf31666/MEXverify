@@ -1,5 +1,8 @@
 """Minimal sequence utilities (no third-party dependencies)."""
-import gzip
+try:  # optional: isal decompresses gzip about three times faster; the bytes are the same
+    from isal import igzip as gzip
+except ImportError:
+    import gzip
 
 CODON = {}
 _b = "TCAG"
@@ -28,6 +31,7 @@ def opener(path):
 
 
 _WS = b" \t\r\n\v\f"
+_UPPER = bytes(range(256)).upper()
 
 
 def _open_bin(path):
@@ -38,10 +42,17 @@ def iter_fasta(path, keep=None, block=1 << 22):
     """Yield (name, sequence) records (upper case) one at a time, reading the file in large blocks.
     keep: optional set of names; other records are skipped without building their sequence.
     Memory use is one record at a time, so whole genomes are never held in memory."""
-    name, parts, skip = None, [], True
+    for name, seq in iter_fasta_bytes(path, keep, block):
+        yield name, seq.decode("latin-1")
+
+
+def iter_fasta_bytes(path, keep=None, block=1 << 22):
+    """iter_fasta with each sequence as one bytearray, cleaned while it is read, so that a chromosome is held
+    in memory once."""
+    name, parts, skip = None, bytearray(), True
 
     def flush():
-        return name, b"".join(parts).translate(None, _WS).upper().decode("latin-1")
+        return name, parts
 
     def feed(data):
         nonlocal name, parts, skip
@@ -53,14 +64,14 @@ def iter_fasta(path, keep=None, block=1 << 22):
                 e = n if e < 0 else e
                 if name is not None and not skip:
                     out.append(flush())
-                name, parts = data[i + 1:e].decode("latin-1").split()[0], []
+                name, parts = data[i + 1:e].decode("latin-1").split()[0], bytearray()
                 skip = keep is not None and name not in keep
                 i = e + 1
                 continue
             j = data.find(b"\n>", i)
             end = n if j < 0 else j + 1
             if name is not None and not skip:
-                parts.append(data[i:end])
+                parts.extend(data[i:end].translate(_UPPER, _WS))
             i = end
         return out
 

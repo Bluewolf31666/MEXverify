@@ -1,5 +1,55 @@
 # Changelog
 
+## 2.0.0 (2026-12-24)
+Based on 1.0.2. The first major version made for all genes of plants and animals; 1.0.x stays the version of the
+nine-species plant transcription-factor study.
+- discover `--splice {label,filter,off}` (default label): splice-site score trained on each species' own annotation
+  (cut-off: 95% of annotated exons <= 51 nt reach it). It breaks ties between equally similar candidates and labels
+  calls of exons <= 15 nt with a confidence (`high`/`low`); `filter` drops candidates below the cut-off
+  (on the nine-species panel 3 of 34 calls, one of them confirmed by RNA).
+- discover `--max-len-diff SHARE` (default 0): also finds missing exons >= 31 nt whose length differs from the
+  partner's by whole codons, and counts species with such exons towards `--min-species`.
+- missing.tsv has three more columns at the end: length_diff, splice_score, confidence.
+- repaired models: of two overlapping calls in one transcript only the better one is inserted.
+- New command `pairs`: compares two annotations of the same assembly and lists short exons of the
+  reference that the tested annotation splices over, and whether the reference also has a transcript without them.
+- Includes 1.0.1 (sequence-name mismatches) and 1.0.2 (no DIAMOND subject limit); too few exons for `--splice` is reported the same way.
+- discover `--min-exon` (default 1 = no lower limit, as before).
+- discover: gene regions are kept in species/<sp>/regions.bin instead of memory; exons are clustered within
+  family set and length; `--aligner numba` (optional) gives the same alignments compiled; isal is used for gzip
+  when installed. Outputs unchanged.
+- discover: DIAMOND now searches one target species at a time and keeps the best subject, which keeps the output
+  small when all genes are searched. A few candidates can differ from the search of all species together
+  (`--search pooled`, as in 1.0.2). On the nine-species panel all 34 calls are the same with either.
+- discover `--all-genes`: every gene, grouped by reciprocal best hits between species, no HMM needed.
+- benchmarks/: deletion benchmarks (exons up to 51 and up to 200 nt) and intron chance-match test. With `--splice off --search pooled` the calls are those of 1.0.2.
+- discover, pairs: two options that add columns and change no call, both off by default. `--protein-effect`: whether
+  the missing exon changes only its own residues or the reading frame, and how many residues. `--relatives TSV`:
+  whether the best-matching proteins of related species carry the exon (supporting information, weak for exons
+  <= 15 nt).
+- discover, pairs: `--star-junctions`, `--hisat2-junctions` and `--bed-junctions` (off by default) write the introns
+  beside each proposed exon for RNA-seq aligners, which otherwise often miss exons of a few nucleotides.
+- pairs `--genome`: when the reference has too few exons to learn splice sites, a warning is given and the score
+  columns stay empty.
+- discover, pairs: a warning when an exon in use borders a gap shorter than 20 nt, which is not an intron. Such gaps
+  are never written to the junction lists; tables are unchanged.
+- discover: species are read in processes started from the main thread, and one that dies, for example when memory
+  runs out, ends the run with a message.
+- discover `--incremental` (off by default): DIAMOND searches every pair of species on its own and keeps the results,
+  so that a species added later costs only the searches it is part of. Results were the same as without the option in all tests.
+- discover writes species_summary.tsv (one row per species: models, missing exons, repaired models, other verdicts).
+- discover, pairs, rna write run_info.tsv (version, command, options, versions of DIAMOND and HMMER, time, input files)
+  and say so in one line when the output of an earlier run is about to be overwritten.
+- discover and rna write their counts as *_mqc.tsv as well, which MultiQC shows without any setting.
+- discover: messages show how many species are done ("3 of 7 species").
+- colab/: new notebook mexverify_2.0_colab.ipynb (all genes, `pairs`, junction lists); mexverify_discover_colab.ipynb is
+  now fixed to 1.0.2.
+- panel/fetch_panel.sh goes on when a file cannot be downloaded and lists what is missing.
+- docs/: new workflow figure for 2.0, with the optional steps dashed.
+- paper3/: data and code of the study of short exons in 24 species (statistics plan, candidates, RNA junction counts,
+  results per exon, and the code and tables of all figures). Not part of the installed package.
+
+
 ## 1.0.2 (2026-12-23)
 - discover: the all-vs-all DIAMOND search no longer stops at 500 targets per query (`--max-target-seqs 0`). In
   large families, same-species paralogs could otherwise fill the list and hide another species' best hit without

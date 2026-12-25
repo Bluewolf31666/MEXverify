@@ -1,0 +1,99 @@
+species,run_accession,study_accession,sample_accession,instrument_platform,instrument_model,tissue_type,sample_title,read_count,base_count,first_public,use
+Glycine max,SRR34844829,PRJNA1298774,SAMN50284830,PACBIO_SMRT,Sequel II,leaf,Plant sample from Glycine max:QH34,9942354,13076649596,2025-08-03,"counted, main check"
+Glycine max,SRR28278308,PRJNA1085890,SAMN40349390,PACBIO_SMRT,Sequel,leaf and root tissues (mixed),not applicable,368729,599004700,2025-08-26,"counted, main check"
+Vitis vinifera,SRR31342051,PRJNA1185815,SAMN44705374,PACBIO_SMRT,Sequel II,stem,Plant sample from Vitis vinifera,83161,175864553,2024-11-17,"counted, main check"
+Vitis vinifera,SRR36283958,PRJNA1372951,SAMN53631651,PACBIO_SMRT,PacBio RS II,berry,Iso-seq rep1 of kyoho mature fruit,11237647,27123134862,2026-10-16,"counted, main check"
+Vitis vinifera,SRR36283956,PRJNA1372951,SAMN53631652,PACBIO_SMRT,PacBio RS II,berry,Iso-seq rep2 of kyoho mature fruit,13591520,26738705799,2026-10-16,"counted, main check"
+Vitis vinifera,SRR31342050,PRJNA1185815,SAMN44705366,PACBIO_SMRT,Sequel II,tendril,Plant sample from Vitis vinifera,152287,319772620,2024-11-17,"counted, main check"
+Cucumis sativus,SRR11822729,PRJNA634216,SAMN14986781,PACBIO_SMRT,PacBio RS II,"Root, stem, leaf, seed, male flower, female flower, fruit(2 days afer pollination), fruit(6 days afer pollination)",Plant sample from Cucumis sativus,28747,30550321,2020-05-22,"counted, main check"
+Cucumis sativus,SRR11822730,PRJNA634216,SAMN14986780,PACBIO_SMRT,PacBio RS II,"Root, stem, leaf, seed, male flower, female flower, fruit(2 days afer pollination), fruit(6 days afer pollination)",Plant sample from Cucumis sativus,14810,29067621,2020-05-22,"counted, main check"
+Cucumis sativus,SRR24330268,PRJNA956325,SAMN34209945,OXFORD_NANOPORE,GridION,leaf,Indian wild cucumber WI22,11182675,8534840037,2023-11-01,"counted, main check"
+Cucumis sativus,SRR11822731,PRJNA634216,SAMN14986780,PACBIO_SMRT,PacBio RS II,"Root, stem, leaf, seed, male flower, female flower, fruit(2 days afer pollination), fruit(6 days afer pollination)",Plant sample from Cucumis sativus,30155,30665226,2020-05-22,"counted, main check"
+Cucumis sativus,SRR11822728,PRJNA634216,SAMN14986781,PACBIO_SMRT,PacBio RS II,"Root, stem, leaf, seed, male flower, female flower, fruit(2 days afer pollination), fruit(6 days afer pollination)",Plant sample from Cucumis sativus,7514,15584427,2020-05-22,"counted, main check"
+Cucumis sativus,SRR29516966,PRJNA1125650,SAMN41903360,OXFORD_NANOPORE,PromethION,Leaves,Plant sample from Cucumis sativus,15511405,11639092799,2024-06-25,"counted, main check"
+Cucumis sativus,SRR29516967,PRJNA1125650,SAMN41903359,OXFORD_NANOPORE,PromethION,Leaves,Plant sample from Cucumis sativus,13491158,11406577852,2024-06-30,"counted, main check"
+Prunus persica,SRR15465078,PRJNA754788,SAMN20803175,OXFORD_NANOPORE,PromethION,flesh,Plant sample from Prunus persica,6624215,6665384817,2021-08-25,"counted, main check"
+Prunus persica,SRR36403597,PRJNA939397,SAMN23488863,OXFORD_NANOPORE,PromethION,Fruit,"Fruit sample from peach S4 stage, replicate 3",0,0,2026-12-22,"counted, main check"
+Prunus persica,SRR22390537,PRJNA904411,SAMN31842650,PACBIO_SMRT,Sequel II,"young leaf (YL), mature leaf (ML), shoot (SH), flower at balloon stage (BF), juvenile peel (JP), maturing peel (MP), lignified stone (LS), fruit flesh of the first (S1) and the second (S3) ex-ponential expansion, and maturing (S4) stages",Mixed peach samples from various organs,328223,566834932,2023-12-24,"counted, main check"
+Prunus persica,SRR12450895,PRJNA655343,SAMN15733321,PACBIO_SMRT,Sequel II,Leaf,Plant sample from Prunus persica,0,0,2023-06-05,"counted, main check"
+Prunus persica,SRR22390538,PRJNA904411,SAMN31842650,PACBIO_SMRT,Sequel II,"young leaf (YL), mature leaf (ML), shoot (SH), flower at balloon stage (BF), juvenile peel (JP), maturing peel (MP), lignified stone (LS), fruit flesh of the first (S1) and the second (S3) ex-ponential expansion, and maturing (S4) stages",Mixed peach samples from various organs,10152140,18651995504,2023-12-24,"counted, main check"
+Prunus persica,SRR20115451,PRJNA854365,SAMN29438676,PACBIO_SMRT,Sequel II,leaves,Plant sample from Prunus persica,39425,80420445,2024-08-31,"counted, main check"
+Raphanus sativus,ERR4921206,PRJEB36967,SAMEA6595250,PACBIO_SMRT,Sequel II,,PacBio_sequencing_transcriptome,42030828,66402905998,2020-12-08,reference only
+Juglans regia,SRR25617164,PRJNA1004621,SAMN36947557,PACBIO_SMRT,Sequel II,fruit,Juglans regia fruit,341862,974746983,2023-08-18,"counted, main check"
+Juglans regia,SRR25617166,PRJNA1004621,SAMN36947555,PACBIO_SMRT,Sequel II,catkin,Juglans regia catkin tissue,216279,384678597,2023-08-18,"counted, main check"
+Juglans regia,SRR25617170,PRJNA1004621,SAMN36947577,PACBIO_SMRT,Sequel II,bark,Juglans regia bark tissue,202498,319706967,2023-08-18,"counted, main check"
+Juglans regia,SRR25617175,PRJNA1004621,SAMN36947585,PACBIO_SMRT,Sequel II,female bud,Juglans regia 'Chandler' female bud sampled on 6/21/22,390908,861049513,2023-08-18,"counted, main check"
+Juglans regia,SRR25617176,PRJNA1004621,SAMN36947584,PACBIO_SMRT,Sequel II,male bud,Juglans regia 'Chandler' male bud sampled on 6/21/22,214742,467603374,2023-08-18,"counted, main check"
+Juglans regia,SRR25617177,PRJNA1004621,SAMN36947579,PACBIO_SMRT,Sequel II,flower,Juglans regia 'Sharkey' flower sampled on 4/8/22,300871,543815981,2023-08-18,"counted, main check"
+Juglans regia,SRR25617179,PRJNA1004621,SAMN36947578,PACBIO_SMRT,Sequel II,fruit,Juglans regia 'Chandler' mature fruit,520925,970757966,2023-08-18,"counted, main check"
+Juglans regia,SRR25617180,PRJNA1004621,SAMN36947554,PACBIO_SMRT,Sequel II,bark,Juglans regia bark tissue,626577,2049811977,2023-08-18,"counted, main check"
+Juglans regia,SRR25617165,PRJNA1004621,SAMN36947556,PACBIO_SMRT,Sequel II,flower,Juglans regia early flower,311521,699219549,2023-08-18,"counted, main check"
+Juglans regia,SRR25617171,PRJNA1004621,SAMN36947583,PACBIO_SMRT,Sequel II,catkin,Juglans regia 'Sharkey' catkins sampled on 4/8/22,381760,707411025,2023-08-18,"counted, main check"
+Juglans regia,SRR25617178,PRJNA1004621,SAMN36947580,PACBIO_SMRT,Sequel II,fruit,Juglans regia 'Sharkey' small fruit sampled on 4/8/22,539362,1098700002,2023-08-18,"counted, main check"
+Juglans regia,SRR25617172,PRJNA1004621,SAMN36947581,PACBIO_SMRT,Sequel II,male bud,Juglans regia 'Sharkey' male bud sampled on 6/21/22,483918,1001535893,2023-08-18,"counted, main check"
+Juglans regia,SRR25617173,PRJNA1004621,SAMN36947582,PACBIO_SMRT,Sequel II,female bud,Juglans regia 'Sharkey' female bud sampled on 6/21/22,534223,1091352905,2023-08-18,"counted, main check"
+Juglans regia,SRR25617181,PRJNA1004621,SAMN36947553,PACBIO_SMRT,Sequel II,leaf,Juglans regia leaf tissue,1541003,4240866770,2023-08-18,"counted, main check"
+Daucus carota subsp. sativus,SRR27982457,PRJNA865166,SAMN30521941,PACBIO_SMRT,Sequel,"equal parts leaf, petiole, flower",DH1:upper tissues,37345,56834507,2024-02-18,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982452,PRJNA865166,SAMN30521939,PACBIO_SMRT,Sequel,phloem from storage root,DH1:phloem,28780,44991346,2024-03-14,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982454,PRJNA865166,SAMN30521940,PACBIO_SMRT,Sequel,entire germinating seedling,DH1:germinating seedlings,38708,61017751,2024-02-18,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982458,PRJNA865166,SAMN30521938,PACBIO_SMRT,Sequel,xylem from storage root,DH1:xylem,20334,32119702,2024-02-18,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982453,PRJNA865166,SAMN30521939,PACBIO_SMRT,Sequel,phloem from storage root,DH1:phloem,25632,42391895,2024-03-14,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982455,PRJNA865166,SAMN30521940,PACBIO_SMRT,Sequel,entire germinating seedling,DH1:germinating seedlings,33677,52950185,2024-02-18,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982456,PRJNA865166,SAMN30521941,PACBIO_SMRT,Sequel,"equal parts leaf, petiole, flower",DH1:upper tissues,34713,50104931,2024-02-18,"excluded: consensus isoforms, not reads"
+Daucus carota subsp. sativus,SRR27982459,PRJNA865166,SAMN30521938,PACBIO_SMRT,Sequel,xylem from storage root,DH1:xylem,28933,47343613,2024-02-18,"excluded: consensus isoforms, not reads"
+Sorghum bicolor,SRR26636574,PRJNA1034755,SAMN38071629,PACBIO_SMRT,Sequel IIe,whole plant,sorghum Iso-seq,429361,902191658,2023-11-14,"counted, main check"
+Sorghum bicolor,SRR34257871,PRJNA1275171,SAMN49012086,PACBIO_SMRT,Sequel IIe,,Sorghum bicolor Wray Gene Expression Profiling - R3_Int5-1,1385336,1891838992,2025-06-29,"counted, main check"
+Sorghum bicolor,SRR34258119,PRJNA1275264,SAMN49012185,PACBIO_SMRT,Sequel IIe,,Sorghum bicolor Wray Gene Expression Profiling - R2_LB:LS10_collar,1473886,2857846921,2025-06-29,"counted, main check"
+Sorghum bicolor,SRR34258141,PRJNA1275229,SAMN49011411,PACBIO_SMRT,Sequel II,,Sorghum bicolor Wray Gene Expression Profiling - R2_mid_LS11,15841711,26618150788,2025-06-29,"counted, main check"
+Papaver somniferum,SRR14332110,PRJNA725096,SAMN18869841,PACBIO_SMRT,Sequel,fineroot,Fineroot of Papaver somniferum,9014312,14954431656,2021-11-12,"counted, main check"
+Papaver somniferum,SRR14332111,PRJNA725096,SAMN18869843,PACBIO_SMRT,Sequel,taproot,Taproot of Papaver somniferum,9177811,14387754582,2021-11-12,"counted, main check"
+Papaver somniferum,SRR14332112,PRJNA725096,SAMN18869844,PACBIO_SMRT,Sequel,leaves,Leaves Papaver somniferum,7987596,11086707469,2021-11-12,"counted, main check"
+Amborella trichopoda,SRR5247251,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,670516902,2017-03-08,reference only
+Amborella trichopoda,SRR5247287,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,389630792,2017-03-08,reference only
+Amborella trichopoda,SRR5247374,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,321845401,2017-03-08,reference only
+Amborella trichopoda,SRR5247283,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,607886033,2017-03-08,reference only
+Amborella trichopoda,SRR5247284,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,497147328,2017-03-08,reference only
+Amborella trichopoda,SRR5247285,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,841059110,2017-03-08,reference only
+Amborella trichopoda,SRR5246807,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,586926076,2017-03-08,reference only
+Amborella trichopoda,SRR5247248,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,838574163,2017-03-08,reference only
+Amborella trichopoda,SRR5247282,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,737200078,2017-03-08,reference only
+Amborella trichopoda,SRR5247376,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,346245044,2017-03-08,reference only
+Amborella trichopoda,SRR5246532,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,505376045,2017-03-08,reference only
+Amborella trichopoda,SRR5247286,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,393807583,2017-03-08,reference only
+Amborella trichopoda,SRR5247391,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,1316762763,2017-03-08,reference only
+Amborella trichopoda,SRR5247392,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,550079483,2017-03-08,reference only
+Amborella trichopoda,SRR5247393,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,574875805,2017-03-08,reference only
+Amborella trichopoda,SRR5247250,PRJNA374048,SAMN06320627,PACBIO_SMRT,PacBio RS II,Leaves,Plant sample from Amborella trichopoda,163482,721215921,2017-03-08,reference only
+Amborella trichopoda,SRR5247373,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,1080039946,2017-03-08,reference only
+Amborella trichopoda,SRR5247375,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,341194163,2017-03-08,reference only
+Amborella trichopoda,SRR5247394,PRJNA374048,SAMN06320628,PACBIO_SMRT,PacBio RS II,Female flowers,Plant sample from Amborella trichopoda,163482,535854664,2017-03-08,reference only
+Cricetulus griseus,DRR568659,PRJDB17021,SAMD00731274,PACBIO_SMRT,Sequel IIe,cell,Total RNA of CHL-YN cells,4242214,12390801978,2024-06-04,"counted, main check"
+Cricetulus griseus,DRR568657,PRJDB17021,SAMD00731272,PACBIO_SMRT,Sequel IIe,cell,Total RNA of CHO-S cells,2093880,5608270891,2024-06-04,"counted, main check"
+Cricetulus griseus,DRR568658,PRJDB17021,SAMD00731273,PACBIO_SMRT,Sequel IIe,cell,Total RNA of CHO-K1 cells,2181821,6292784748,2024-06-04,"counted, main check"
+Cricetulus griseus,DRR568660,PRJDB17021,SAMD00731275,PACBIO_SMRT,Sequel IIe,cell,Total RNA of CHK-Q cells,4113999,11936961515,2024-06-04,"counted, main check"
+Xenopus tropicalis,SRR6666823,PRJNA432702,SAMN08457500,PACBIO_SMRT,PacBio RS,Embryos,Embryo-Isoseq,104557,120149103,2020-02-21,"counted, main check"
+Xenopus tropicalis,DRR659834,PRJDB17814,SAMD00896648,OXFORD_NANOPORE,PromethION,whole embryo,NA_st8,3313492,5298541226,2025-05-04,"counted, main check"
+Xenopus tropicalis,DRR659837,PRJDB17814,SAMD00896651,OXFORD_NANOPORE,PromethION,whole embryo,NA_st12,3786917,5574925126,2025-05-04,"counted, main check"
+Xenopus tropicalis,SRR24756885,PRJNA977127,SAMN35453276,OXFORD_NANOPORE,MinION,whole organism,Xtropicalis_st06_BP07,1615386,1668097914,2024-08-02,"counted, main check"
+Xenopus tropicalis,SRR24756895,PRJNA977127,SAMN35453279,OXFORD_NANOPORE,MinION,whole organism,Xtropicalis_st20_BP10,2435888,2039104468,2024-08-02,"counted, main check"
+Xenopus tropicalis,SRR24756894,PRJNA977127,SAMN35453280,OXFORD_NANOPORE,MinION,whole organism,Xtropicalis_st28_BP11,1871477,1250315847,2024-08-25,"counted, main check"
+Xenopus tropicalis,DRR659833,PRJDB17814,SAMD00896647,OXFORD_NANOPORE,PromethION,whole embryo,NA_egg,3186883,5852909650,2025-05-04,"counted, main check"
+Xenopus tropicalis,DRR659835,PRJDB17814,SAMD00896649,OXFORD_NANOPORE,PromethION,whole embryo,NA_st9,3188639,5125409647,2025-05-04,"counted, main check"
+Xenopus tropicalis,DRR659836,PRJDB17814,SAMD00896650,OXFORD_NANOPORE,PromethION,whole embryo,NA_st10,3886347,5584623346,2025-05-04,"counted, main check"
+Xenopus tropicalis,SRR6666824,PRJNA432702,SAMN08457499,PACBIO_SMRT,PacBio RS,Whole body,Adult-Isoseq,264963,277825704,2020-02-21,"counted, main check"
+Xenopus tropicalis,SRR24756893,PRJNA977127,SAMN35453281,OXFORD_NANOPORE,MinION,whole organism,Xtropicalis_st35_BP12,2506733,1298256599,2024-08-25,"counted, main check"
+Mizuhopecten yessoensis,SRR33482072,PRJNA798888,SAMN25132763,PACBIO_SMRT,Sequel II,adult,RNA-Seq data of invertebrates,28279842,82103669939,2026-06-28,excluded: 1.7% of reads match scallop transcripts (sea urchin title)
+Pomacea canaliculata,SRR24800525,PRJNA951867,SAMN35563237,PACBIO_SMRT,Sequel,Foot,Pomacea canaliculata,9684636,18179554254,2023-10-29,"counted, main check"
+Tupaia belangeri chinensis,SRR16148488,PRJNA767811,SAMN21953640,OXFORD_NANOPORE,MinION,,7 day rep3,3714580,2319148842,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148489,PRJNA767811,SAMN21953639,OXFORD_NANOPORE,MinION,,7 day rep2,3957196,2522438473,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148499,PRJNA767811,SAMN21953642,OXFORD_NANOPORE,MinION,,14 day rep2,4143350,2571569744,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148490,PRJNA767811,SAMN21953638,OXFORD_NANOPORE,MinION,,7 day rep1,4137357,2511239081,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148496,PRJNA767811,SAMN21953645,OXFORD_NANOPORE,MinION,,28 day rep2,3164996,1728681546,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148494,PRJNA767811,SAMN21953634,OXFORD_NANOPORE,MinION,,0 day rep3,3700972,2636666953,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148495,PRJNA767811,SAMN21953646,OXFORD_NANOPORE,MinION,,28 day rep3,4647040,3030418837,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148497,PRJNA767811,SAMN21953644,OXFORD_NANOPORE,MinION,,28 day rep1,3215151,2259768140,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148498,PRJNA767811,SAMN21953643,OXFORD_NANOPORE,MinION,,14 day rep3,3205176,2116137383,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148487,PRJNA767811,SAMN21953641,OXFORD_NANOPORE,MinION,,14 day rep1,3133225,1989353574,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148491,PRJNA767811,SAMN21953637,OXFORD_NANOPORE,MinION,,3 day rep3,3183754,2284734594,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148492,PRJNA767811,SAMN21953636,OXFORD_NANOPORE,MinION,,3 day rep2,3151869,2181502550,2021-10-07,"counted, main check"
+Tupaia belangeri chinensis,SRR16148493,PRJNA767811,SAMN21953635,OXFORD_NANOPORE,MinION,,3 day rep1,2865753,2001988260,2021-10-07,"counted, main check"

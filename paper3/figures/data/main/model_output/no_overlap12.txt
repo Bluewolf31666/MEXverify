@@ -1,0 +1,39 @@
+Loading required package: Matrix
+Amborella trichopoda           plant   3/ 11  27.3% (9.7-56.6)
+Caretta caretta                animal  19/ 28  67.9% (49.3-82.1)
+Cricetulus griseus             animal  53/ 73  72.6% (61.4-81.5)
+Cucumis sativus                plant   4/  6  66.7% (30.0-90.3)
+Daucus carota subsp. sativus   plant  38/ 41  92.7% (80.6-97.5)
+Hermetia illucens              animal   4/ 16  25.0% (10.2-49.5)
+Homarus americanus             animal  31/ 88  35.2% (26.1-45.6)
+Juglans regia                  plant   0/  2   0.0% (0.0-65.8)
+Lactuca serriola               plant   5/  5 100.0% (56.6-100.0)
+Mizuhopecten yessoensis        animal  16/ 70  22.9% (14.6-34.0)
+Papaver somniferum             plant  13/ 16  81.2% (57.0-93.4)
+Perca fluviatilis              animal  28/ 79  35.4% (25.8-46.4)
+Photinus pyralis               animal   4/ 21  19.0% (7.7-40.0)
+Pomacea canaliculata           animal  55/ 88  62.5% (52.1-71.9)
+Prunus persica                 plant   4/  6  66.7% (30.0-90.3)
+Raphanus sativus               plant  14/ 14 100.0% (78.5-100.0)
+Silurus meridionalis           animal  22/ 80  27.5% (18.9-38.1)
+Sorghum bicolor                plant  11/ 17  64.7% (41.3-82.7)
+Struthio camelus               animal  34/ 88  38.6% (29.1-49.1)
+Tupaia belangeri chinensis     animal  72/ 92  78.3% (68.8-85.5)
+Xenopus tropicalis             animal  14/ 19  73.7% (51.2-88.2)
+Zingiber officinale            plant  14/ 16  87.5% (64.0-96.5)
+
+PRIMARY ( bobyqa )
+ Groups  Name        Std.Dev.
+ species (Intercept) 0.76588 
+ lineage (Intercept) 0.57766 
+   log_odds          OR       OR_lo       OR_hi           t          df 
+ 1.31858080  3.73811247  1.03684228 13.47696274  2.32597844  9.00000000 
+          p 
+ 0.04504276 
+difference, percentage points: 29.5  95% bootstrap interval: 6.1 51 
+
+KEY SECONDARY ( bobyqa )
+   log_odds          OR       OR_lo       OR_hi           t          df 
+ 1.54562776  4.69091548  1.03797067 21.19972051  2.13750200 20.00000000 
+          p 
+ 0.04509195 

@@ -1,0 +1,25 @@
+species,group,stratum,order,refseq_assembly,genbank_assembly,submitter,submitter_annotation_date,refseq_annotation_date,submitter_models_identical_to_refseq_pct,rna_runs_10M_reads,rna_studies,runs_by_organ_keyword,genome_size
+Glycine max,plant,rosid,Fabales,GCF_000004515.6,GCA_000004515.5,US DOE Joint Genome Institute (JGI-PGF),2021-03-10,2025-01-28,62.7,4510,741,root1226 leaf1343 flower116 stem228 seed991 fruit66,978386919.0
+Vitis vinifera,plant,rosid,Vitales,GCF_030704535.1,GCA_030704535.1,"Agricultural Genomics Institute at Shenzhen, Chinese Academy of Agricultural Sciences",2023-08-09,2023-09-14,60.9,4493,344,root293 leaf1134 flower201 stem98 seed184 fruit1549,494873210.0
+Cucumis sativus,plant,rosid,Cucurbitales,GCF_000004075.3,GCA_000004075.3,The Cucumber Genome Initiative,2019-11-15,2019-12-10,76.0,3516,271,root497 leaf1336 flower53 stem193 seed69 fruit363,224801081.0
+Prunus persica,plant,rosid,Rosales,GCF_000346465.2,GCA_000346465.2,PGF,2017-02-02,2017-03-07,53.5,3375,170,root317 leaf851 flower47 stem174 seed3 fruit1044,227411381.0
+Raphanus sativus,plant,rosid,Brassicales,GCF_000801105.2,GCA_000801105.3,Myongji University,2023-02-09,2023-06-01,56.7,766,79,root262 leaf110 flower24 stem153 seed49 fruit1,433430583.0
+Juglans regia,plant,rosid,Fagales,GCF_001411555.2,GCA_001411555.2,Johns Hopkins University,2020-07-08,2020-07-27,67.1,863,53,root8 leaf299 flower34 stem40 seed197 fruit51,572786133.0
+Daucus carota subsp. sativus,plant,asterid,Apiales,GCF_001625215.2,GCA_001625215.2,USDA ARS,2023-10-20,2024-03-08,55.0,271,26,root86 leaf85 flower7 stem18 seed1,440713325.0
+Sorghum bicolor,plant,monocot,Poales,GCF_000003195.3,GCA_000003195.3,Sorghum Consortium,2017-04-07,2017-06-02,59.8,4072,1679,root322 leaf694 flower43 stem277 seed154,708735318.0
+Zingiber officinale,plant,monocot,Zingiberales,GCF_018446385.1,GCA_018446385.1,Ori-Gene Co. Ltd.,2021-05-21,2021-07-15,22.3,188,24,root7 leaf33 flower1 stem11,3090266393.0
+Papaver somniferum,plant,early angiosperm,Ranunculales,GCF_003573695.1,GCA_003573695.1,Xi'an Jiaotong University,2020-03-19,2018-09-24,37.1,104,12,root5 leaf45 flower6 stem12 seed7 fruit9,2715377404.0
+Amborella trichopoda,plant,early angiosperm,Amborellales,GCF_054954075.1,GCA_054954075.1,Joint Genome Institute,2026-02-09,2026-09-10,50.7,103,7,root1 leaf5 flower21 stem2 seed4 fruit1,700343102.0
+Cricetulus griseus,vertebrate_mammalian,mammal,Rodentia,GCF_000223135.1,GCA_000223135.1,Beijing Genomics Institute,2016-07-25,2020-06-25,28.5,1183,74,brain11 muscle1 heart1 gonad413 liver1 kidney2,2399770464.0
+Tupaia belangeri chinensis,vertebrate_mammalian,mammal,Scandentia,GCF_000334495.1,GCA_000334495.1,BGI,2015-03-19,2026-06-29,11.5,317,33,brain43 muscle10 heart5 gonad3 liver50 kidney32,2846580235.0
+Caretta caretta,vertebrate_other,sauropsid,Testudines,GCF_965140235.1,GCA_965140235.1,Vertebrate Genomes Project,2025-02-13,2025-07-09,68.1,36,10,brain7 heart2 gonad6,2217236305.0
+Xenopus tropicalis,vertebrate_other,amphibian,Anura,GCF_000004195.4,GCA_000004195.4,"University of California, Berkeley",2019-11-14,2026-09-22,40.2,1540,73,brain62 muscle13 heart24 gonad40 liver45 head2 kidney25,1451283599.0
+Perca fluviatilis,vertebrate_other,fish,Perciformes,GCF_010015445.1,GCA_010015445.1,SEX'PERCH,2020-01-30,2021-02-23,57.7,341,19,brain15 muscle26 heart15 gonad9 liver71 head7 kidney97,951345774.0
+Homarus americanus,invertebrate,arthropod,Decapoda,GCF_018991925.1,GCA_018991925.1,"Gloucester Marine Genomics Institute, Inc.",2021-06-23,2021-07-08,13.7,282,17,brain23 heart12 gonad12 liver59,2292059586.0
+Hermetia illucens,invertebrate,arthropod,Diptera,GCF_905115235.1,GCA_905115235.1,CAM,2020-11-19,2020-12-08,53.9,599,35,liver63 head22 kidney6,1004932590.0
+Photinus pyralis,invertebrate,arthropod,Coleoptera,GCF_008802855.1,GCA_008802855.1,Photinus pyralis genome working group,2019-10-02,2019-10-15,70.9,39,8,muscle1 liver2 head12,471511253.0
+Mizuhopecten yessoensis,invertebrate,mollusc,Pectinida,GCF_002113885.1,GCA_002113885.2,Novogene,2020-04-06,2017-06-15,59.2,551,39,brain1 muscle88 heart6 gonad53 liver11 kidney159,987568220.0
+Pomacea canaliculata,invertebrate,mollusc,Architaenioglossa,GCF_003073045.1,GCA_003073045.1,"Agricultural Genomics Institute at Shenzhen, Chinese Academy of Agricultural Sciences",2018-05-11,2018-06-01,15.6,343,21,brain1 heart1 gonad20 liver63 kidney24,440143917.0
+Silurus meridionalis,vertebrate_other,fish,Siluriformes,GCF_014805685.1,GCA_014805685.1,Southwest University,2020-10-02,2022-02-16,61.4,26,3,brain1 muscle7 heart1 gonad2 liver1 head1 kidney4,742579920.0
+Struthio camelus,vertebrate_other,sauropsid,Struthioniformes,GCF_000698965.1,GCA_000698965.1,BGI,,2014-06-06,9.2,61,10,brain2 gonad1 liver1 kidney12,
+Lactuca serriola,plant,asterid,Asterales,GCF_051521515.1,GCA_051521515.1,UC Davis Genome Center,2025-07-23,2026-02-06,73.1,103,10,root20 leaf48 flower2 stem2,2552029383.0

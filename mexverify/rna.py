@@ -29,6 +29,8 @@ import math
 import os
 import sys
 
+from . import multiqc
+
 NOTE = "cultivar differs from reference genome; same-species evidence only"
 TOL = 3  # nt tolerance on the inclusion junction position
 
@@ -164,7 +166,7 @@ def run(missing, manifest, out, min_reads=10, hi=0.9, lo=0.1, multi=False):
     for s in samples:
         if not _is_bam(s["junctions"]):
             tables[s["sample"]] = load_table(s["junctions"], multi)
-    rows = []
+    rows, per_sample = [], {s["sample"]: collections.Counter() for s in samples}
     for c in calls:
         ms, me = int(c["g_start"]), int(c["g_end"])
         per = []
@@ -177,6 +179,11 @@ def run(missing, manifest, out, min_reads=10, hi=0.9, lo=0.1, multi=False):
                 t = tables[s["sample"]]
                 junc = t.get(c["chrom"]) or t.get(_alias(c["chrom"]), [])
             per.append((s["sample"], count(junc, ms, me), s["cultivar_match"]))
+        for name, (rl, rr, sk), _ in per:
+            n = 2 * min(rl, rr) + sk
+            p = 2 * min(rl, rr) / n if n else 0
+            per_sample[name]["no_reads" if not (rl or rr or sk) else "few_reads" if not n or n < min_reads else
+                             "included" if p >= hi else "skipped" if p <= lo else "partly"] += 1
         cls, best, q = classify(per, min_reads, hi, lo)
         detail = []
         for name, (rl, rr, sk), _ in per:
@@ -204,6 +211,7 @@ def run(missing, manifest, out, min_reads=10, hi=0.9, lo=0.1, multi=False):
                 "psi_95ci_low\tpsi_95ci_high\tqualifying_samples\tper_sample\tflag\tcultivar_note\n")
         for r in rows:
             f.write("\t".join(map(str, r)) + "\n")
+    multiqc.rna(os.path.splitext(out)[0] + "_mqc.tsv", list(per_sample.items()))
     cnt = collections.Counter(r[7] for r in rows)
     print(f"[mexverify rna] {len(rows)} calls: " + ", ".join(f"{k} {v}" for k, v in sorted(cnt.items())), file=sys.stderr)
     return rows

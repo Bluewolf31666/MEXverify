@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mexverify"
-version = "1.0.2"
-description = "Genome-level detection of missing microexons in gene-family annotations"
+version = "2.0.0"
+description = "Genome-level detection of missing short exons in gene annotations, for gene families or all genes of plants and animals"
 readme = "README.md"
 authors = [{name = "Hyeon Ho Choi"}]
 license = "AGPL-3.0-only"
@@ -14,6 +14,7 @@ requires-python = ">=3.9"
 dependencies = []
 
 [project.optional-dependencies]
+fast = ["numpy", "numba", "isal"]  # compiled aligner (--aligner numba) and faster gzip; same results
 parasail = ["parasail"]  # optional SIMD aligner (--aligner parasail); not the reference default
 
 [project.scripts]

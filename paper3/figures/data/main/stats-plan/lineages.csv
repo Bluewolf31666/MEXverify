@@ -1,0 +1,25 @@
+"species","kingdom","lineage","candidates"
+"Glycine max","plant","rosid",7
+"Vitis vinifera","plant","rosid",10
+"Cucumis sativus","plant","rosid",9
+"Prunus persica","plant","rosid",10
+"Raphanus sativus","plant","rosid",31
+"Juglans regia","plant","rosid",4
+"Daucus carota subsp. sativus","plant","asterid",65
+"Sorghum bicolor","plant","monocot",22
+"Zingiber officinale","plant","monocot",23
+"Papaver somniferum","plant","Ranunculales",30
+"Amborella trichopoda","plant","Amborellales",17
+"Cricetulus griseus","animal","mammal",100
+"Tupaia belangeri chinensis","animal","mammal",100
+"Caretta caretta","animal","sauropsid",44
+"Xenopus tropicalis","animal","amphibian",27
+"Perca fluviatilis","animal","ray-finned fish",100
+"Homarus americanus","animal","arthropod",100
+"Hermetia illucens","animal","arthropod",25
+"Photinus pyralis","animal","arthropod",22
+"Mizuhopecten yessoensis","animal","mollusc",100
+"Pomacea canaliculata","animal","mollusc",100
+"Silurus meridionalis","animal","ray-finned fish",100
+"Struthio camelus","animal","sauropsid",100
+"Lactuca serriola","plant","asterid",12

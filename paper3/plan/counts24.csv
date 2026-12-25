@@ -1,0 +1,25 @@
+species,group,le15,16_30,31_51,lineage,organs,n
+Glycine max,plant,3,0,4,rosid,8,7
+Vitis vinifera,plant,3,1,6,rosid,7,10
+Cucumis sativus,plant,2,1,6,rosid,7,9
+Prunus persica,plant,6,1,3,rosid,7,10
+Raphanus sativus,plant,10,7,14,rosid,7,31
+Juglans regia,plant,0,2,2,rosid,7,4
+Daucus carota subsp. sativus,plant,6,18,41,asterid,6,65
+Sorghum bicolor,plant,8,4,10,monocot,7,22
+Zingiber officinale,plant,6,5,12,monocot,5,23
+Papaver somniferum,plant,1,7,22,Ranunculales,5,30
+Amborella trichopoda,plant,3,4,10,Amborellales,5,17
+Cricetulus griseus,animal,14,28,58,mammal,7,100
+Tupaia belangeri chinensis,animal,10,22,68,mammal,10,100
+Caretta caretta,animal,21,8,15,sauropsid,6,44
+Xenopus tropicalis,animal,6,11,10,amphibian,10,27
+Perca fluviatilis,animal,35,33,32,ray-finned fish,10,100
+Homarus americanus,animal,22,34,44,arthropod,5,100
+Hermetia illucens,animal,6,10,9,arthropod,5,25
+Photinus pyralis,animal,4,7,11,arthropod,4,22
+Mizuhopecten yessoensis,animal,29,36,35,mollusc,10,100
+Pomacea canaliculata,animal,23,25,52,mollusc,10,100
+Silurus meridionalis,animal,32,29,39,ray-finned fish,10,100
+Struthio camelus,animal,37,26,37,sauropsid,6,100
+Lactuca serriola,plant,3,3,6,asterid,4,12

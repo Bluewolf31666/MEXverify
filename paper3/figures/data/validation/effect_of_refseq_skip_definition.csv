@@ -1,0 +1,6 @@
+analysis,plant,animal,OR,OR_lo,OR_hi,p,diff_pp,diff_lo,diff_hi
+primary (reproduced),109/144,352/742,2.99,0.82,10.83,0.087,25.4,-0.6,47.4
+without 14 exons whose flanks a RefSeq transcript joins,109/135,352/737,4.18,1.05,16.62,0.044,31.2,4.8,52.7
+without all exons spanned by any RefSeq intron of the gene,107/132,340/715,4.08,0.98,16.93,0.052,30.7,2.8,53.4
+without the 14 and without four high-loss plants,,,2.7,0.55,13.34,0.19,23.1,,
+"without the 14, flanking intron length added",,,2.05,0.43,9.65,0.323,16.9,,

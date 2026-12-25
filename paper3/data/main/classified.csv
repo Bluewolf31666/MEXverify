@@ -1,0 +1,887 @@
+species,exon_nt,class,id,samples
+Glycine max,32,low,cs37,4
+Glycine max,51,alternative,cs30,10
+Glycine max,47,error,cs32,6
+Glycine max,9,low,cs34,1
+Vitis vinifera,9,error,cs46,1
+Vitis vinifera,36,error,cs43,10
+Vitis vinifera,9,alternative,cs45,2
+Vitis vinifera,36,low,cs49,1
+Vitis vinifera,46,low,cs41,2
+Vitis vinifera,2,low,cs40,10
+Cucumis sativus,43,error,cs40,5
+Cucumis sativus,41,error,cs36,7
+Cucumis sativus,46,alternative,cs43,6
+Cucumis sativus,45,alternative,cs41,5
+Cucumis sativus,9,error,cs39,1
+Cucumis sativus,25,error,cs44,3
+Prunus persica,3,error,cs49,9
+Prunus persica,5,error,cs53,9
+Prunus persica,51,alternative,cs51,8
+Prunus persica,12,error,cs52,7
+Prunus persica,15,error,cs57,9
+Prunus persica,51,alternative,cs56,3
+Raphanus sativus,12,error,cs255,6
+Raphanus sativus,50,error,cs201,1
+Raphanus sativus,9,error,cs225,5
+Raphanus sativus,24,error,cs195,1
+Raphanus sativus,48,error,cs235,1
+Raphanus sativus,36,error,cs207,3
+Raphanus sativus,51,error,cs259,8
+Raphanus sativus,48,error,cs237,1
+Raphanus sativus,43,error,cs231,2
+Raphanus sativus,3,error,cs199,9
+Raphanus sativus,33,error,cs244,1
+Raphanus sativus,42,error,cs230,5
+Raphanus sativus,9,error,cs198,1
+Raphanus sativus,48,error,cs236,1
+Juglans regia,39,alternative,cs27,9
+Juglans regia,48,low,cs30,1
+Daucus carota subsp. sativus,39,error,cs213,10
+Daucus carota subsp. sativus,42,error,cs243,7
+Daucus carota subsp. sativus,39,error,cs248,10
+Daucus carota subsp. sativus,51,error,cs210,10
+Daucus carota subsp. sativus,33,alternative,cs216,10
+Daucus carota subsp. sativus,42,error,cs234,10
+Daucus carota subsp. sativus,12,error,cs241,1
+Daucus carota subsp. sativus,24,error,cs215,10
+Daucus carota subsp. sativus,42,error,cs251,3
+Daucus carota subsp. sativus,42,error,cs198,9
+Daucus carota subsp. sativus,33,error,cs217,3
+Daucus carota subsp. sativus,42,error,cs264,10
+Daucus carota subsp. sativus,48,error,cs253,1
+Daucus carota subsp. sativus,39,error,cs206,7
+Daucus carota subsp. sativus,12,error,cs204,10
+Daucus carota subsp. sativus,33,error,cs226,10
+Daucus carota subsp. sativus,42,error,cs252,7
+Daucus carota subsp. sativus,39,error,cs254,6
+Daucus carota subsp. sativus,27,error,cs195,10
+Daucus carota subsp. sativus,27,error,cs199,9
+Daucus carota subsp. sativus,24,error,cs250,1
+Daucus carota subsp. sativus,42,error,cs249,5
+Daucus carota subsp. sativus,33,error,cs266,5
+Daucus carota subsp. sativus,9,error,cs270,1
+Daucus carota subsp. sativus,51,alternative,cs276,9
+Daucus carota subsp. sativus,36,error,cs271,6
+Daucus carota subsp. sativus,48,error,cs238,10
+Daucus carota subsp. sativus,42,error,cs239,5
+Daucus carota subsp. sativus,12,low,cs267,1
+Daucus carota subsp. sativus,34,error,cs237,1
+Daucus carota subsp. sativus,36,error,cs269,1
+Daucus carota subsp. sativus,51,error,cs230,8
+Daucus carota subsp. sativus,42,error,cs257,10
+Daucus carota subsp. sativus,9,error,cs227,10
+Daucus carota subsp. sativus,45,error,cs263,10
+Daucus carota subsp. sativus,33,error,cs255,10
+Daucus carota subsp. sativus,18,error,cs211,10
+Daucus carota subsp. sativus,42,error,cs232,9
+Daucus carota subsp. sativus,33,error,cs245,6
+Daucus carota subsp. sativus,24,error,cs194,9
+Daucus carota subsp. sativus,51,error,cs225,10
+Sorghum bicolor,33,error,cs64,2
+Sorghum bicolor,51,low,cs60,9
+Sorghum bicolor,33,error,cs70,9
+Sorghum bicolor,3,error,cs61,2
+Sorghum bicolor,24,alternative,cs75,3
+Sorghum bicolor,27,error,cs68,10
+Sorghum bicolor,46,alternative,cs66,4
+Sorghum bicolor,12,error,cs74,2
+Sorghum bicolor,18,low,cs59,1
+Sorghum bicolor,15,error,cs52,10
+Sorghum bicolor,9,error,cs55,1
+Sorghum bicolor,9,error,cs67,6
+Sorghum bicolor,39,error,cs56,6
+Sorghum bicolor,17,alternative,cs54,8
+Sorghum bicolor,9,error,cs63,2
+Sorghum bicolor,9,alternative,cs72,3
+Sorghum bicolor,44,error,cs53,5
+Zingiber officinale,51,error,cs1884,10
+Zingiber officinale,6,error,cs1725,10
+Zingiber officinale,14,error,cs1647,10
+Zingiber officinale,45,error,cs1658,9
+Zingiber officinale,15,low,cs1874,10
+Zingiber officinale,45,error,cs1819,9
+Zingiber officinale,51,alternative,cs1877,3
+Zingiber officinale,45,error,cs1735,10
+Zingiber officinale,22,error,cs1627,10
+Zingiber officinale,39,error,cs1630,3
+Zingiber officinale,9,error,cs1719,7
+Zingiber officinale,43,error,cs1636,10
+Zingiber officinale,45,error,cs1838,10
+Zingiber officinale,42,error,cs1824,10
+Zingiber officinale,46,error,cs1818,9
+Zingiber officinale,21,error,cs1801,7
+Papaver somniferum,45,error,cs654,8
+Papaver somniferum,36,error,cs727,1
+Papaver somniferum,50,alternative,cs643,2
+Papaver somniferum,42,alternative,cs685,9
+Papaver somniferum,42,error,cs723,8
+Papaver somniferum,38,error,cs736,7
+Papaver somniferum,21,error,cs668,2
+Papaver somniferum,33,error,cs637,8
+Papaver somniferum,45,error,cs703,10
+Papaver somniferum,48,error,cs748,4
+Papaver somniferum,51,error,cs717,7
+Papaver somniferum,33,error,cs640,2
+Papaver somniferum,46,error,cs659,1
+Papaver somniferum,27,error,cs710,7
+Papaver somniferum,45,error,cs747,10
+Papaver somniferum,45,alternative,cs708,4
+Amborella trichopoda,36,alternative,cs57,4
+Amborella trichopoda,19,alternative,cs49,1
+Amborella trichopoda,48,low,cs50,6
+Amborella trichopoda,47,alternative,cs40,4
+Amborella trichopoda,39,alternative,cs54,6
+Amborella trichopoda,15,error,cs39,6
+Amborella trichopoda,41,alternative,cs43,2
+Amborella trichopoda,45,low,cs53,8
+Amborella trichopoda,45,low,cs41,1
+Amborella trichopoda,42,error,cs45,4
+Amborella trichopoda,4,error,cs51,8
+Cricetulus griseus,18,error,cs2108,9
+Cricetulus griseus,39,error,cs2215,5
+Cricetulus griseus,34,low,cs2226,2
+Cricetulus griseus,27,error,cs2021,9
+Cricetulus griseus,48,alternative,cs2163,9
+Cricetulus griseus,15,error,cs2055,2
+Cricetulus griseus,36,error,cs2005,9
+Cricetulus griseus,42,error,cs1977,8
+Cricetulus griseus,33,error,cs2242,3
+Cricetulus griseus,30,error,cs2057,3
+Cricetulus griseus,21,error,cs2054,6
+Cricetulus griseus,36,alternative,cs2133,7
+Cricetulus griseus,42,low,cs2135,6
+Cricetulus griseus,45,error,cs1979,2
+Cricetulus griseus,51,error,cs2110,6
+Cricetulus griseus,30,error,cs2141,3
+Cricetulus griseus,51,error,cs1935,9
+Cricetulus griseus,48,error,cs1969,8
+Cricetulus griseus,27,error,cs2019,3
+Cricetulus griseus,45,error,cs2129,2
+Cricetulus griseus,24,alternative,cs2024,9
+Cricetulus griseus,48,error,cs1967,9
+Cricetulus griseus,33,alternative,cs2196,10
+Cricetulus griseus,39,error,cs2012,3
+Cricetulus griseus,48,error,cs1976,7
+Cricetulus griseus,30,error,cs2238,1
+Cricetulus griseus,39,error,cs2177,1
+Cricetulus griseus,48,error,cs2091,6
+Cricetulus griseus,12,alternative,cs2210,7
+Cricetulus griseus,36,error,cs2231,2
+Cricetulus griseus,51,error,cs2099,9
+Cricetulus griseus,39,alternative,cs2200,5
+Cricetulus griseus,30,error,cs2125,3
+Cricetulus griseus,45,error,cs2008,4
+Cricetulus griseus,33,error,cs2023,9
+Cricetulus griseus,51,alternative,cs2103,7
+Cricetulus griseus,18,alternative,cs2080,7
+Cricetulus griseus,45,error,cs2183,10
+Cricetulus griseus,3,alternative,cs1982,8
+Cricetulus griseus,36,error,cs2036,4
+Cricetulus griseus,30,error,cs2130,1
+Cricetulus griseus,36,error,cs2195,8
+Cricetulus griseus,12,alternative,cs2009,9
+Cricetulus griseus,30,error,cs1999,3
+Cricetulus griseus,24,error,cs2048,3
+Cricetulus griseus,27,error,cs2212,3
+Cricetulus griseus,45,error,cs2223,2
+Cricetulus griseus,51,error,cs1975,9
+Cricetulus griseus,33,alternative,cs1959,2
+Cricetulus griseus,45,error,cs1946,1
+Cricetulus griseus,51,error,cs2041,5
+Cricetulus griseus,24,alternative,cs2060,5
+Cricetulus griseus,48,error,cs2117,5
+Cricetulus griseus,42,error,cs2187,9
+Cricetulus griseus,27,alternative,cs2173,3
+Cricetulus griseus,30,error,cs2128,4
+Cricetulus griseus,45,error,cs2003,2
+Cricetulus griseus,21,error,cs2073,4
+Cricetulus griseus,13,low,cs2205,3
+Cricetulus griseus,36,error,cs2047,6
+Cricetulus griseus,30,alternative,cs2249,10
+Cricetulus griseus,33,error,cs2124,2
+Cricetulus griseus,51,alternative,cs1991,8
+Cricetulus griseus,18,error,cs2001,4
+Cricetulus griseus,36,error,cs2147,8
+Cricetulus griseus,51,error,cs2066,8
+Cricetulus griseus,48,error,cs1934,4
+Cricetulus griseus,30,error,cs2232,3
+Cricetulus griseus,39,error,cs2193,6
+Cricetulus griseus,6,low,cs2151,2
+Cricetulus griseus,12,error,cs2250,6
+Cricetulus griseus,12,error,cs2085,5
+Cricetulus griseus,47,alternative,cs1961,3
+Tupaia belangeri chinensis,39,error,cs2926,2
+Tupaia belangeri chinensis,24,error,cs3024,2
+Tupaia belangeri chinensis,24,alternative,cs3090,2
+Tupaia belangeri chinensis,45,error,cs3053,8
+Tupaia belangeri chinensis,9,alternative,cs3011,9
+Tupaia belangeri chinensis,36,alternative,cs2850,6
+Tupaia belangeri chinensis,51,error,cs2970,1
+Tupaia belangeri chinensis,33,error,cs3027,3
+Tupaia belangeri chinensis,36,error,cs3125,8
+Tupaia belangeri chinensis,42,error,cs2825,1
+Tupaia belangeri chinensis,42,error,cs3136,1
+Tupaia belangeri chinensis,42,error,cs3300,4
+Tupaia belangeri chinensis,27,error,cs3181,7
+Tupaia belangeri chinensis,51,error,cs2856,9
+Tupaia belangeri chinensis,21,error,cs3150,3
+Tupaia belangeri chinensis,39,error,cs3000,10
+Tupaia belangeri chinensis,39,error,cs3044,7
+Tupaia belangeri chinensis,51,error,cs2867,7
+Tupaia belangeri chinensis,42,error,cs3106,9
+Tupaia belangeri chinensis,45,error,cs2804,6
+Tupaia belangeri chinensis,39,error,cs2774,4
+Tupaia belangeri chinensis,9,alternative,cs3058,5
+Tupaia belangeri chinensis,48,error,cs3036,10
+Tupaia belangeri chinensis,21,error,cs3156,10
+Tupaia belangeri chinensis,39,error,cs2958,9
+Tupaia belangeri chinensis,12,error,cs3169,9
+Tupaia belangeri chinensis,51,alternative,cs2964,10
+Tupaia belangeri chinensis,24,alternative,cs2960,1
+Tupaia belangeri chinensis,9,error,cs3232,3
+Tupaia belangeri chinensis,45,error,cs2833,10
+Tupaia belangeri chinensis,21,error,cs3257,5
+Tupaia belangeri chinensis,33,alternative,cs2798,8
+Tupaia belangeri chinensis,51,error,cs2864,5
+Tupaia belangeri chinensis,45,error,cs3022,10
+Tupaia belangeri chinensis,15,alternative,cs2785,3
+Tupaia belangeri chinensis,33,error,cs3042,6
+Tupaia belangeri chinensis,48,error,cs3278,5
+Tupaia belangeri chinensis,42,error,cs3174,10
+Tupaia belangeri chinensis,27,alternative,cs2866,3
+Tupaia belangeri chinensis,45,error,cs2882,2
+Tupaia belangeri chinensis,21,error,cs3146,2
+Tupaia belangeri chinensis,27,error,cs2881,10
+Tupaia belangeri chinensis,39,error,cs3071,1
+Tupaia belangeri chinensis,45,error,cs2799,1
+Tupaia belangeri chinensis,12,error,cs2959,10
+Tupaia belangeri chinensis,42,error,cs3013,3
+Tupaia belangeri chinensis,42,error,cs3066,2
+Tupaia belangeri chinensis,42,error,cs2918,10
+Tupaia belangeri chinensis,39,error,cs2966,5
+Tupaia belangeri chinensis,15,alternative,cs2778,10
+Tupaia belangeri chinensis,48,error,cs3001,9
+Tupaia belangeri chinensis,15,alternative,cs3301,8
+Tupaia belangeri chinensis,39,error,cs2844,4
+Tupaia belangeri chinensis,48,error,cs2889,1
+Tupaia belangeri chinensis,51,error,cs3076,2
+Tupaia belangeri chinensis,18,alternative,cs2885,9
+Tupaia belangeri chinensis,51,error,cs3049,8
+Tupaia belangeri chinensis,15,alternative,cs3112,9
+Tupaia belangeri chinensis,48,error,cs2896,10
+Tupaia belangeri chinensis,42,alternative,cs3282,7
+Tupaia belangeri chinensis,3,error,cs3276,4
+Tupaia belangeri chinensis,48,error,cs2792,2
+Tupaia belangeri chinensis,45,error,cs3304,3
+Tupaia belangeri chinensis,30,error,cs2781,9
+Tupaia belangeri chinensis,42,alternative,cs3216,10
+Tupaia belangeri chinensis,42,error,cs2986,9
+Tupaia belangeri chinensis,24,alternative,cs3038,9
+Tupaia belangeri chinensis,45,error,cs2943,6
+Tupaia belangeri chinensis,50,error,cs3154,5
+Tupaia belangeri chinensis,21,alternative,cs3245,8
+Tupaia belangeri chinensis,36,error,cs2800,9
+Tupaia belangeri chinensis,36,error,cs2835,9
+Tupaia belangeri chinensis,30,error,cs2975,1
+Tupaia belangeri chinensis,42,error,cs3255,8
+Tupaia belangeri chinensis,51,error,cs3130,1
+Tupaia belangeri chinensis,24,error,cs3161,2
+Tupaia belangeri chinensis,45,error,cs3193,8
+Tupaia belangeri chinensis,48,error,cs3004,10
+Tupaia belangeri chinensis,45,error,cs3056,1
+Tupaia belangeri chinensis,18,alternative,cs3079,3
+Tupaia belangeri chinensis,48,error,cs3070,9
+Tupaia belangeri chinensis,51,alternative,cs2999,10
+Tupaia belangeri chinensis,18,alternative,cs3274,7
+Tupaia belangeri chinensis,39,error,cs3061,6
+Tupaia belangeri chinensis,39,error,cs3213,10
+Tupaia belangeri chinensis,34,error,cs2780,10
+Tupaia belangeri chinensis,22,error,cs2997,8
+Tupaia belangeri chinensis,45,error,cs2839,1
+Tupaia belangeri chinensis,39,error,cs3264,3
+Tupaia belangeri chinensis,42,error,cs2906,4
+Tupaia belangeri chinensis,33,error,cs2965,7
+Tupaia belangeri chinensis,43,error,cs2902,4
+Caretta caretta,6,error,cs79,3
+Caretta caretta,6,error,cs126,3
+Caretta caretta,9,error,cs122,9
+Caretta caretta,45,error,cs119,8
+Caretta caretta,6,error,cs94,4
+Caretta caretta,15,alternative,cs102,3
+Caretta caretta,42,error,cs87,1
+Caretta caretta,6,error,cs81,8
+Caretta caretta,6,error,cs105,6
+Caretta caretta,42,alternative,cs84,9
+Caretta caretta,21,error,cs77,9
+Caretta caretta,36,error,cs125,2
+Caretta caretta,51,alternative,cs117,8
+Caretta caretta,3,error,cs74,3
+Caretta caretta,37,alternative,cs95,4
+Caretta caretta,27,alternative,cs91,9
+Caretta caretta,12,error,cs121,9
+Caretta caretta,9,error,cs92,7
+Caretta caretta,21,error,cs93,2
+Caretta caretta,18,error,cs78,7
+Caretta caretta,33,alternative,cs103,8
+Caretta caretta,27,alternative,cs104,9
+Caretta caretta,12,error,cs89,4
+Caretta caretta,36,alternative,cs85,7
+Caretta caretta,9,error,cs98,10
+Caretta caretta,3,alternative,cs127,4
+Caretta caretta,12,error,cs82,4
+Caretta caretta,45,error,cs118,1
+Xenopus tropicalis,17,alternative,cs102,6
+Xenopus tropicalis,39,error,cs72,2
+Xenopus tropicalis,12,alternative,cs92,1
+Xenopus tropicalis,51,low,cs98,5
+Xenopus tropicalis,9,error,cs82,2
+Xenopus tropicalis,49,error,cs70,10
+Xenopus tropicalis,12,error,cs89,2
+Xenopus tropicalis,27,error,cs87,3
+Xenopus tropicalis,48,error,cs100,3
+Xenopus tropicalis,21,error,cs94,9
+Xenopus tropicalis,30,error,cs73,6
+Xenopus tropicalis,27,error,cs91,1
+Xenopus tropicalis,27,error,cs97,1
+Xenopus tropicalis,51,error,cs83,1
+Xenopus tropicalis,18,alternative,cs99,4
+Xenopus tropicalis,30,error,cs88,1
+Xenopus tropicalis,45,error,cs78,1
+Xenopus tropicalis,12,alternative,cs74,1
+Xenopus tropicalis,36,error,cs95,4
+Perca fluviatilis,33,error,cs344,1
+Perca fluviatilis,21,error,cs341,1
+Perca fluviatilis,21,alternative,cs311,8
+Perca fluviatilis,12,low,cs193,1
+Perca fluviatilis,51,error,cs165,1
+Perca fluviatilis,9,error,cs201,1
+Perca fluviatilis,9,error,cs244,7
+Perca fluviatilis,24,alternative,cs268,8
+Perca fluviatilis,3,alternative,cs305,1
+Perca fluviatilis,15,alternative,cs286,6
+Perca fluviatilis,51,alternative,cs265,4
+Perca fluviatilis,27,alternative,cs174,9
+Perca fluviatilis,30,error,cs278,1
+Perca fluviatilis,27,low,cs177,1
+Perca fluviatilis,10,error,cs173,1
+Perca fluviatilis,11,error,cs217,3
+Perca fluviatilis,18,alternative,cs226,9
+Perca fluviatilis,36,alternative,cs196,4
+Perca fluviatilis,3,error,cs187,3
+Perca fluviatilis,6,error,cs285,2
+Perca fluviatilis,21,alternative,cs325,5
+Perca fluviatilis,33,error,cs258,1
+Perca fluviatilis,47,error,cs333,1
+Perca fluviatilis,48,alternative,cs192,8
+Perca fluviatilis,12,error,cs319,4
+Perca fluviatilis,6,error,cs260,1
+Perca fluviatilis,12,alternative,cs220,4
+Perca fluviatilis,30,error,cs183,1
+Perca fluviatilis,51,error,cs180,1
+Perca fluviatilis,15,alternative,cs314,3
+Perca fluviatilis,33,alternative,cs170,3
+Perca fluviatilis,12,alternative,cs199,2
+Perca fluviatilis,3,error,cs223,1
+Perca fluviatilis,24,error,cs194,1
+Perca fluviatilis,3,error,cs324,8
+Perca fluviatilis,9,alternative,cs234,3
+Perca fluviatilis,15,alternative,cs163,7
+Perca fluviatilis,39,alternative,cs191,3
+Perca fluviatilis,18,alternative,cs242,2
+Perca fluviatilis,24,error,cs245,1
+Perca fluviatilis,12,alternative,cs206,6
+Perca fluviatilis,9,alternative,cs339,4
+Perca fluviatilis,6,error,cs202,3
+Perca fluviatilis,6,error,cs161,1
+Perca fluviatilis,39,alternative,cs337,3
+Perca fluviatilis,27,alternative,cs225,2
+Perca fluviatilis,24,alternative,cs213,2
+Perca fluviatilis,24,alternative,cs340,6
+Perca fluviatilis,27,error,cs273,1
+Perca fluviatilis,3,error,cs252,5
+Perca fluviatilis,9,error,cs310,3
+Perca fluviatilis,24,alternative,cs254,6
+Perca fluviatilis,18,error,cs270,7
+Perca fluviatilis,47,alternative,cs182,6
+Perca fluviatilis,9,alternative,cs262,7
+Perca fluviatilis,39,alternative,cs214,1
+Perca fluviatilis,24,alternative,cs327,2
+Perca fluviatilis,15,alternative,cs287,2
+Perca fluviatilis,42,alternative,cs335,9
+Perca fluviatilis,39,alternative,cs243,6
+Perca fluviatilis,24,alternative,cs312,5
+Perca fluviatilis,12,error,cs204,1
+Perca fluviatilis,12,alternative,cs295,5
+Perca fluviatilis,24,alternative,cs281,3
+Perca fluviatilis,21,low,cs200,2
+Perca fluviatilis,45,low,cs307,2
+Perca fluviatilis,18,alternative,cs322,3
+Perca fluviatilis,18,alternative,cs306,2
+Perca fluviatilis,36,alternative,cs253,2
+Perca fluviatilis,45,alternative,cs289,5
+Perca fluviatilis,48,alternative,cs293,4
+Perca fluviatilis,21,alternative,cs164,4
+Perca fluviatilis,21,alternative,cs301,2
+Perca fluviatilis,45,alternative,cs271,3
+Perca fluviatilis,51,alternative,cs167,1
+Perca fluviatilis,36,alternative,cs205,1
+Perca fluviatilis,42,alternative,cs269,6
+Perca fluviatilis,3,alternative,cs338,3
+Perca fluviatilis,12,error,cs156,4
+Homarus americanus,30,alternative,cs1193,2
+Homarus americanus,30,error,cs1314,1
+Homarus americanus,42,error,cs1297,6
+Homarus americanus,30,alternative,cs1237,4
+Homarus americanus,18,alternative,cs1206,2
+Homarus americanus,21,error,cs1311,3
+Homarus americanus,42,alternative,cs1316,6
+Homarus americanus,16,low,cs1196,2
+Homarus americanus,33,error,cs1245,4
+Homarus americanus,42,alternative,cs1249,3
+Homarus americanus,17,low,cs1273,7
+Homarus americanus,45,low,cs1250,9
+Homarus americanus,15,error,cs1232,5
+Homarus americanus,42,alternative,cs1279,7
+Homarus americanus,9,alternative,cs1212,9
+Homarus americanus,39,low,cs1230,6
+Homarus americanus,30,error,cs1207,2
+Homarus americanus,30,error,cs1256,3
+Homarus americanus,12,alternative,cs1257,1
+Homarus americanus,51,error,cs1244,9
+Homarus americanus,30,alternative,cs1183,9
+Homarus americanus,33,alternative,cs1187,1
+Homarus americanus,51,error,cs1291,9
+Homarus americanus,33,error,cs1234,1
+Homarus americanus,42,error,cs1299,1
+Homarus americanus,27,low,cs1286,2
+Homarus americanus,24,alternative,cs1214,3
+Homarus americanus,21,alternative,cs1180,6
+Homarus americanus,30,low,cs1307,2
+Homarus americanus,9,alternative,cs1197,3
+Homarus americanus,51,alternative,cs1278,3
+Homarus americanus,45,error,cs1195,4
+Homarus americanus,33,alternative,cs1253,4
+Homarus americanus,27,error,cs1292,1
+Homarus americanus,42,error,cs1287,10
+Homarus americanus,33,alternative,cs1204,6
+Homarus americanus,27,error,cs1228,7
+Homarus americanus,12,alternative,cs1248,5
+Homarus americanus,48,alternative,cs1220,9
+Homarus americanus,42,error,cs1181,2
+Homarus americanus,48,low,cs1233,2
+Homarus americanus,39,alternative,cs1268,1
+Homarus americanus,36,error,cs1247,1
+Homarus americanus,6,alternative,cs1317,5
+Homarus americanus,42,low,cs1293,2
+Homarus americanus,15,alternative,cs1274,2
+Homarus americanus,21,alternative,cs1298,2
+Homarus americanus,15,alternative,cs1283,9
+Homarus americanus,46,error,cs1284,1
+Homarus americanus,48,error,cs1219,10
+Homarus americanus,24,alternative,cs1227,9
+Homarus americanus,42,alternative,cs1189,4
+Homarus americanus,9,alternative,cs1294,6
+Homarus americanus,24,error,cs1272,1
+Homarus americanus,12,error,cs1275,1
+Homarus americanus,3,alternative,cs1305,8
+Homarus americanus,15,alternative,cs1282,2
+Homarus americanus,49,error,cs1289,6
+Homarus americanus,18,alternative,cs1280,7
+Homarus americanus,39,alternative,cs1185,10
+Homarus americanus,48,alternative,cs1210,4
+Homarus americanus,24,alternative,cs1191,5
+Homarus americanus,30,alternative,cs1223,2
+Homarus americanus,33,error,cs1201,1
+Homarus americanus,42,error,cs1243,5
+Homarus americanus,39,alternative,cs1252,9
+Homarus americanus,51,error,cs1315,1
+Homarus americanus,15,alternative,cs1263,4
+Homarus americanus,51,error,cs1312,3
+Homarus americanus,45,error,cs1295,3
+Homarus americanus,39,error,cs1310,1
+Homarus americanus,45,error,cs1267,10
+Homarus americanus,3,alternative,cs1222,10
+Homarus americanus,27,alternative,cs1270,9
+Homarus americanus,21,error,cs1269,1
+Homarus americanus,12,alternative,cs1215,10
+Homarus americanus,33,alternative,cs1254,9
+Homarus americanus,26,low,cs1186,5
+Homarus americanus,12,alternative,cs1309,7
+Homarus americanus,12,alternative,cs1296,10
+Homarus americanus,18,low,cs1304,2
+Homarus americanus,6,alternative,cs1303,3
+Homarus americanus,24,alternative,cs1208,9
+Homarus americanus,48,error,cs1182,10
+Homarus americanus,42,alternative,cs1226,1
+Homarus americanus,24,alternative,cs1203,6
+Homarus americanus,18,alternative,cs1276,3
+Homarus americanus,30,alternative,cs1241,10
+Hermetia illucens,48,error,cs58,1
+Hermetia illucens,36,alternative,cs65,9
+Hermetia illucens,30,alternative,cs76,7
+Hermetia illucens,18,alternative,cs74,4
+Hermetia illucens,27,alternative,cs67,10
+Hermetia illucens,45,alternative,cs59,1
+Hermetia illucens,9,error,cs60,4
+Hermetia illucens,3,alternative,cs66,2
+Hermetia illucens,24,alternative,cs77,10
+Hermetia illucens,28,alternative,cs62,8
+Hermetia illucens,15,alternative,cs81,9
+Hermetia illucens,33,alternative,cs70,2
+Hermetia illucens,27,alternative,cs63,9
+Hermetia illucens,29,low,cs61,7
+Hermetia illucens,12,error,cs80,2
+Hermetia illucens,39,error,cs79,1
+Photinus pyralis,51,alternative,cs36,6
+Photinus pyralis,36,alternative,cs44,4
+Photinus pyralis,45,error,cs57,7
+Photinus pyralis,9,error,cs51,5
+Photinus pyralis,18,alternative,cs54,9
+Photinus pyralis,33,alternative,cs41,4
+Photinus pyralis,24,alternative,cs35,5
+Photinus pyralis,35,alternative,cs39,8
+Photinus pyralis,6,alternative,cs46,5
+Photinus pyralis,21,error,cs37,1
+Photinus pyralis,33,alternative,cs53,8
+Photinus pyralis,33,alternative,cs47,5
+Photinus pyralis,21,alternative,cs50,7
+Photinus pyralis,21,low,cs61,1
+Photinus pyralis,45,alternative,cs45,9
+Photinus pyralis,15,alternative,cs64,7
+Photinus pyralis,18,alternative,cs55,9
+Photinus pyralis,21,alternative,cs65,9
+Photinus pyralis,15,alternative,cs43,9
+Photinus pyralis,37,error,cs49,3
+Photinus pyralis,45,alternative,cs40,9
+Mizuhopecten yessoensis,12,alternative,cs269,8
+Mizuhopecten yessoensis,12,alternative,cs272,7
+Mizuhopecten yessoensis,24,alternative,cs144,10
+Mizuhopecten yessoensis,31,error,cs332,7
+Mizuhopecten yessoensis,15,alternative,cs163,1
+Mizuhopecten yessoensis,39,alternative,cs297,7
+Mizuhopecten yessoensis,15,alternative,cs151,3
+Mizuhopecten yessoensis,33,low,cs240,4
+Mizuhopecten yessoensis,45,alternative,cs217,4
+Mizuhopecten yessoensis,36,alternative,cs282,1
+Mizuhopecten yessoensis,30,error,cs195,1
+Mizuhopecten yessoensis,18,alternative,cs268,1
+Mizuhopecten yessoensis,15,low,cs279,2
+Mizuhopecten yessoensis,24,alternative,cs235,1
+Mizuhopecten yessoensis,45,error,cs336,9
+Mizuhopecten yessoensis,21,error,cs298,5
+Mizuhopecten yessoensis,12,error,cs265,2
+Mizuhopecten yessoensis,12,alternative,cs285,1
+Mizuhopecten yessoensis,12,low,cs176,1
+Mizuhopecten yessoensis,15,low,cs229,2
+Mizuhopecten yessoensis,21,alternative,cs211,2
+Mizuhopecten yessoensis,12,alternative,cs330,7
+Mizuhopecten yessoensis,33,alternative,cs243,2
+Mizuhopecten yessoensis,21,low,cs201,1
+Mizuhopecten yessoensis,24,alternative,cs305,1
+Mizuhopecten yessoensis,45,low,cs171,1
+Mizuhopecten yessoensis,15,error,cs311,10
+Mizuhopecten yessoensis,9,alternative,cs277,5
+Mizuhopecten yessoensis,18,alternative,cs264,2
+Mizuhopecten yessoensis,46,low,cs245,1
+Mizuhopecten yessoensis,21,alternative,cs205,2
+Mizuhopecten yessoensis,18,alternative,cs191,1
+Mizuhopecten yessoensis,44,alternative,cs169,2
+Mizuhopecten yessoensis,42,alternative,cs185,8
+Mizuhopecten yessoensis,24,error,cs216,10
+Mizuhopecten yessoensis,6,error,cs280,10
+Mizuhopecten yessoensis,36,alternative,cs322,2
+Mizuhopecten yessoensis,12,alternative,cs329,1
+Mizuhopecten yessoensis,33,error,cs261,4
+Mizuhopecten yessoensis,12,error,cs324,9
+Mizuhopecten yessoensis,15,alternative,cs161,1
+Mizuhopecten yessoensis,30,alternative,cs249,4
+Mizuhopecten yessoensis,15,alternative,cs303,3
+Mizuhopecten yessoensis,27,alternative,cs337,2
+Mizuhopecten yessoensis,36,alternative,cs315,7
+Mizuhopecten yessoensis,33,alternative,cs262,1
+Mizuhopecten yessoensis,41,error,cs247,9
+Mizuhopecten yessoensis,15,error,cs292,10
+Mizuhopecten yessoensis,21,low,cs302,1
+Mizuhopecten yessoensis,39,alternative,cs242,2
+Mizuhopecten yessoensis,39,error,cs172,10
+Mizuhopecten yessoensis,36,error,cs327,10
+Mizuhopecten yessoensis,12,alternative,cs325,1
+Mizuhopecten yessoensis,51,error,cs157,5
+Mizuhopecten yessoensis,15,alternative,cs314,7
+Mizuhopecten yessoensis,47,alternative,cs286,7
+Mizuhopecten yessoensis,21,low,cs160,1
+Mizuhopecten yessoensis,21,alternative,cs309,1
+Mizuhopecten yessoensis,30,alternative,cs162,2
+Mizuhopecten yessoensis,24,alternative,cs196,2
+Mizuhopecten yessoensis,33,alternative,cs202,3
+Mizuhopecten yessoensis,9,alternative,cs159,2
+Mizuhopecten yessoensis,30,alternative,cs168,8
+Mizuhopecten yessoensis,24,alternative,cs193,5
+Mizuhopecten yessoensis,7,low,cs183,1
+Mizuhopecten yessoensis,27,alternative,cs153,2
+Mizuhopecten yessoensis,49,error,cs156,8
+Mizuhopecten yessoensis,27,alternative,cs146,1
+Mizuhopecten yessoensis,21,alternative,cs310,1
+Mizuhopecten yessoensis,27,alternative,cs275,5
+Pomacea canaliculata,15,error,cs1340,8
+Pomacea canaliculata,30,error,cs1524,7
+Pomacea canaliculata,38,error,cs1447,1
+Pomacea canaliculata,46,low,cs1461,9
+Pomacea canaliculata,9,error,cs1283,10
+Pomacea canaliculata,24,alternative,cs1304,10
+Pomacea canaliculata,12,alternative,cs1393,3
+Pomacea canaliculata,33,alternative,cs1491,1
+Pomacea canaliculata,23,error,cs1313,1
+Pomacea canaliculata,33,error,cs1384,8
+Pomacea canaliculata,43,error,cs1493,4
+Pomacea canaliculata,50,error,cs1280,3
+Pomacea canaliculata,39,error,cs1254,8
+Pomacea canaliculata,36,alternative,cs1394,3
+Pomacea canaliculata,27,error,cs1377,4
+Pomacea canaliculata,6,error,cs1385,10
+Pomacea canaliculata,16,error,cs1349,7
+Pomacea canaliculata,46,error,cs1476,9
+Pomacea canaliculata,24,error,cs1237,10
+Pomacea canaliculata,51,error,cs1444,10
+Pomacea canaliculata,51,error,cs1473,9
+Pomacea canaliculata,51,error,cs1507,5
+Pomacea canaliculata,33,error,cs1238,2
+Pomacea canaliculata,18,alternative,cs1439,7
+Pomacea canaliculata,33,error,cs1296,3
+Pomacea canaliculata,45,error,cs1323,1
+Pomacea canaliculata,18,alternative,cs1426,4
+Pomacea canaliculata,9,alternative,cs1490,8
+Pomacea canaliculata,27,error,cs1259,9
+Pomacea canaliculata,30,alternative,cs1347,5
+Pomacea canaliculata,48,alternative,cs1329,4
+Pomacea canaliculata,51,error,cs1327,10
+Pomacea canaliculata,6,error,cs1241,8
+Pomacea canaliculata,24,error,cs1449,5
+Pomacea canaliculata,51,error,cs1355,10
+Pomacea canaliculata,42,alternative,cs1417,3
+Pomacea canaliculata,18,alternative,cs1451,8
+Pomacea canaliculata,38,error,cs1445,2
+Pomacea canaliculata,42,error,cs1252,7
+Pomacea canaliculata,36,error,cs1246,10
+Pomacea canaliculata,45,error,cs1520,6
+Pomacea canaliculata,9,alternative,cs1454,4
+Pomacea canaliculata,12,alternative,cs1503,5
+Pomacea canaliculata,37,low,cs1249,8
+Pomacea canaliculata,12,alternative,cs1450,4
+Pomacea canaliculata,6,error,cs1239,1
+Pomacea canaliculata,42,error,cs1282,6
+Pomacea canaliculata,12,alternative,cs1285,6
+Pomacea canaliculata,36,alternative,cs1271,2
+Pomacea canaliculata,20,error,cs1365,9
+Pomacea canaliculata,51,error,cs1494,2
+Pomacea canaliculata,42,error,cs1380,5
+Pomacea canaliculata,24,alternative,cs1325,6
+Pomacea canaliculata,12,alternative,cs1468,4
+Pomacea canaliculata,32,error,cs1453,9
+Pomacea canaliculata,21,error,cs1529,1
+Pomacea canaliculata,15,error,cs1362,10
+Pomacea canaliculata,39,error,cs1386,3
+Pomacea canaliculata,45,error,cs1317,7
+Pomacea canaliculata,39,error,cs1310,10
+Pomacea canaliculata,51,error,cs1235,8
+Pomacea canaliculata,18,error,cs1434,4
+Pomacea canaliculata,12,alternative,cs1367,7
+Pomacea canaliculata,3,low,cs1458,8
+Pomacea canaliculata,38,error,cs1276,3
+Pomacea canaliculata,33,alternative,cs1309,8
+Pomacea canaliculata,42,alternative,cs1441,1
+Pomacea canaliculata,24,error,cs1427,8
+Pomacea canaliculata,15,alternative,cs1440,3
+Pomacea canaliculata,46,error,cs1359,10
+Pomacea canaliculata,30,error,cs1497,2
+Pomacea canaliculata,42,error,cs1273,3
+Pomacea canaliculata,24,alternative,cs1293,10
+Pomacea canaliculata,50,error,cs1459,10
+Pomacea canaliculata,45,error,cs1396,4
+Pomacea canaliculata,51,error,cs1443,3
+Pomacea canaliculata,15,alternative,cs1514,1
+Pomacea canaliculata,24,alternative,cs1341,7
+Pomacea canaliculata,43,error,cs1357,1
+Pomacea canaliculata,18,low,cs1489,10
+Pomacea canaliculata,38,error,cs1425,1
+Pomacea canaliculata,36,alternative,cs1251,7
+Pomacea canaliculata,21,error,cs1415,4
+Pomacea canaliculata,25,error,cs1470,6
+Pomacea canaliculata,27,alternative,cs1369,2
+Pomacea canaliculata,15,alternative,cs1262,2
+Pomacea canaliculata,39,error,cs1482,10
+Pomacea canaliculata,12,alternative,cs1334,2
+Silurus meridionalis,39,error,cs324,1
+Silurus meridionalis,50,error,cs299,7
+Silurus meridionalis,27,alternative,cs258,9
+Silurus meridionalis,27,error,cs233,5
+Silurus meridionalis,30,error,cs292,2
+Silurus meridionalis,39,alternative,cs265,8
+Silurus meridionalis,33,alternative,cs221,4
+Silurus meridionalis,45,alternative,cs274,8
+Silurus meridionalis,40,error,cs347,9
+Silurus meridionalis,24,alternative,cs330,7
+Silurus meridionalis,36,alternative,cs359,8
+Silurus meridionalis,51,error,cs272,3
+Silurus meridionalis,21,alternative,cs255,3
+Silurus meridionalis,27,alternative,cs312,6
+Silurus meridionalis,6,error,cs279,9
+Silurus meridionalis,7,low,cs361,1
+Silurus meridionalis,45,alternative,cs360,5
+Silurus meridionalis,27,alternative,cs276,8
+Silurus meridionalis,33,alternative,cs327,7
+Silurus meridionalis,30,alternative,cs289,2
+Silurus meridionalis,27,alternative,cs343,9
+Silurus meridionalis,18,error,cs236,1
+Silurus meridionalis,33,alternative,cs280,7
+Silurus meridionalis,48,alternative,cs230,10
+Silurus meridionalis,33,alternative,cs261,5
+Silurus meridionalis,27,alternative,cs321,6
+Silurus meridionalis,30,alternative,cs263,8
+Silurus meridionalis,49,low,cs281,1
+Silurus meridionalis,45,alternative,cs254,3
+Silurus meridionalis,19,alternative,cs238,1
+Silurus meridionalis,27,alternative,cs317,1
+Silurus meridionalis,6,alternative,cs338,7
+Silurus meridionalis,3,error,cs345,1
+Silurus meridionalis,18,alternative,cs234,6
+Silurus meridionalis,30,alternative,cs308,10
+Silurus meridionalis,30,alternative,cs295,4
+Silurus meridionalis,42,error,cs232,1
+Silurus meridionalis,30,alternative,cs213,4
+Silurus meridionalis,10,error,cs267,2
+Silurus meridionalis,6,alternative,cs286,2
+Silurus meridionalis,10,low,cs215,9
+Silurus meridionalis,33,alternative,cs342,4
+Silurus meridionalis,12,alternative,cs247,3
+Silurus meridionalis,45,alternative,cs334,8
+Silurus meridionalis,9,alternative,cs275,3
+Silurus meridionalis,6,error,cs362,4
+Silurus meridionalis,30,alternative,cs294,9
+Silurus meridionalis,7,low,cs225,5
+Silurus meridionalis,33,low,cs250,1
+Silurus meridionalis,27,alternative,cs243,9
+Silurus meridionalis,18,alternative,cs270,7
+Silurus meridionalis,31,alternative,cs307,4
+Silurus meridionalis,27,low,cs226,1
+Silurus meridionalis,45,alternative,cs344,9
+Silurus meridionalis,27,error,cs354,2
+Silurus meridionalis,3,error,cs253,10
+Silurus meridionalis,15,alternative,cs339,8
+Silurus meridionalis,3,alternative,cs268,9
+Silurus meridionalis,36,error,cs356,1
+Silurus meridionalis,45,alternative,cs246,6
+Silurus meridionalis,15,alternative,cs284,8
+Silurus meridionalis,3,alternative,cs223,8
+Silurus meridionalis,24,error,cs228,1
+Silurus meridionalis,36,error,cs231,2
+Silurus meridionalis,51,error,cs296,3
+Silurus meridionalis,36,alternative,cs220,6
+Silurus meridionalis,15,error,cs277,1
+Silurus meridionalis,11,alternative,cs241,10
+Silurus meridionalis,48,alternative,cs305,4
+Silurus meridionalis,21,alternative,cs235,8
+Silurus meridionalis,3,alternative,cs340,1
+Silurus meridionalis,43,error,cs252,1
+Silurus meridionalis,3,alternative,cs217,9
+Silurus meridionalis,42,error,cs350,1
+Silurus meridionalis,9,alternative,cs216,9
+Silurus meridionalis,12,error,cs301,1
+Silurus meridionalis,27,low,cs227,9
+Silurus meridionalis,33,alternative,cs310,2
+Silurus meridionalis,4,low,cs348,10
+Silurus meridionalis,36,alternative,cs229,7
+Struthio camelus,36,error,cs273,9
+Struthio camelus,33,low,cs317,1
+Struthio camelus,21,alternative,cs230,9
+Struthio camelus,12,alternative,cs249,5
+Struthio camelus,9,alternative,cs371,9
+Struthio camelus,36,error,cs348,2
+Struthio camelus,6,alternative,cs401,6
+Struthio camelus,24,alternative,cs290,5
+Struthio camelus,39,alternative,cs398,8
+Struthio camelus,45,alternative,cs364,2
+Struthio camelus,39,alternative,cs337,2
+Struthio camelus,12,alternative,cs359,7
+Struthio camelus,15,alternative,cs340,10
+Struthio camelus,48,alternative,cs396,2
+Struthio camelus,12,alternative,cs289,10
+Struthio camelus,12,alternative,cs300,2
+Struthio camelus,48,alternative,cs260,8
+Struthio camelus,9,alternative,cs345,5
+Struthio camelus,6,alternative,cs365,5
+Struthio camelus,9,error,cs387,3
+Struthio camelus,51,alternative,cs276,7
+Struthio camelus,36,alternative,cs285,10
+Struthio camelus,9,alternative,cs228,10
+Struthio camelus,33,alternative,cs303,8
+Struthio camelus,3,error,cs318,10
+Struthio camelus,6,error,cs271,2
+Struthio camelus,39,error,cs389,10
+Struthio camelus,21,alternative,cs275,1
+Struthio camelus,21,error,cs342,1
+Struthio camelus,33,alternative,cs256,10
+Struthio camelus,24,alternative,cs223,8
+Struthio camelus,39,low,cs298,3
+Struthio camelus,21,error,cs334,7
+Struthio camelus,48,alternative,cs242,10
+Struthio camelus,15,alternative,cs385,10
+Struthio camelus,30,alternative,cs305,9
+Struthio camelus,18,alternative,cs358,7
+Struthio camelus,30,alternative,cs374,2
+Struthio camelus,51,error,cs357,6
+Struthio camelus,12,alternative,cs370,8
+Struthio camelus,27,error,cs353,10
+Struthio camelus,45,error,cs336,3
+Struthio camelus,39,error,cs386,10
+Struthio camelus,21,error,cs328,8
+Struthio camelus,9,error,cs282,6
+Struthio camelus,34,low,cs310,1
+Struthio camelus,39,error,cs304,3
+Struthio camelus,27,error,cs343,3
+Struthio camelus,42,error,cs379,2
+Struthio camelus,33,alternative,cs247,9
+Struthio camelus,9,alternative,cs306,3
+Struthio camelus,45,alternative,cs313,4
+Struthio camelus,27,error,cs232,3
+Struthio camelus,3,low,cs373,6
+Struthio camelus,12,error,cs383,10
+Struthio camelus,24,error,cs377,10
+Struthio camelus,42,error,cs319,2
+Struthio camelus,12,alternative,cs390,2
+Struthio camelus,21,error,cs404,9
+Struthio camelus,45,alternative,cs332,6
+Struthio camelus,45,alternative,cs269,3
+Struthio camelus,12,error,cs280,10
+Struthio camelus,15,alternative,cs378,10
+Struthio camelus,45,alternative,cs372,9
+Struthio camelus,45,alternative,cs248,10
+Struthio camelus,12,alternative,cs296,9
+Struthio camelus,48,alternative,cs236,6
+Struthio camelus,12,alternative,cs295,5
+Struthio camelus,12,alternative,cs261,10
+Struthio camelus,9,error,cs309,7
+Struthio camelus,30,error,cs297,10
+Struthio camelus,18,alternative,cs399,10
+Struthio camelus,12,error,cs368,9
+Struthio camelus,9,error,cs246,9
+Struthio camelus,30,alternative,cs221,10
+Struthio camelus,6,alternative,cs272,4
+Struthio camelus,24,error,cs234,1
+Struthio camelus,18,error,cs314,1
+Struthio camelus,15,alternative,cs341,10
+Struthio camelus,39,alternative,cs344,10
+Struthio camelus,27,error,cs346,3
+Struthio camelus,48,error,cs281,10
+Struthio camelus,3,error,cs270,10
+Struthio camelus,36,error,cs388,9
+Struthio camelus,42,alternative,cs329,10
+Struthio camelus,36,alternative,cs360,4
+Struthio camelus,33,alternative,cs307,7
+Struthio camelus,45,error,cs288,10
+Lactuca serriola,42,error,cs36,10
+Lactuca serriola,42,error,cs28,2
+Lactuca serriola,32,error,cs31,1
+Lactuca serriola,51,error,cs26,1
+Lactuca serriola,45,error,cs32,10

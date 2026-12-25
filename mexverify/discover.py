@@ -3,31 +3,40 @@ then find family members whose models lack them and check the genome for the mis
 
 Inputs: samples TSV (species, genome FASTA, annotation GFF3) and a profile-HMM file for the family.
 Outputs (TSV): exons.tsv, clusters.tsv, missing.tsv, plus per-species proteins/domtbl."""
+import bisect
 import collections
+import hashlib
+import math
+import mmap
+import multiprocessing as mp
 import os
 import re
+import resource
 import subprocess
 import sys
+import time
+from multiprocessing.connection import wait
 
+from . import align, evidence, junctions, multiqc
 from .gff import read_cds, primary_transcripts
-from .seqio import iter_fasta, opener, read_fasta, write_fasta, translate, revcomp
+from .seqio import iter_fasta_bytes, opener, read_fasta, write_fasta, translate, revcomp
+from .splice import train_from
 
 
 def log(*a):
-    print("[mexverify]", *a, file=sys.stderr, flush=True)
+    sys.stderr.write(" ".join(map(str, ("[mexverify]",) + a)) + "\n")  # in one piece: species are read in parallel
+    sys.stderr.flush()
 
 
 class _Timer:
     """Wall time and peak memory per step -> runtime.tsv (for reporting runtime; not a result file)."""
 
     def __init__(self):
-        import time
         self._time = time.time
         self.t0 = self.last = time.time()
         self.rows = []
 
     def step(self, name):
-        import resource
         now = self._time()
         rss = max(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                   resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) / 1024  # KiB -> MiB (Linux)
@@ -53,6 +62,41 @@ class Region:
 
     def __getitem__(self, k):
         return self.s[k.start - self.off:k.stop - self.off]
+
+
+_MAPS = {}  # path -> open memory map of a regions.bin (one per process, opened on first use)
+
+
+class DiskRegion:
+    """Same as Region, with the sequence left in a file and read through a memory map when a slice is asked for.
+    Only (path, position, length) is held or sent between processes."""
+    __slots__ = ("off", "path", "pos", "n")
+
+    def __init__(self, off, path, pos, n):
+        self.off, self.path, self.pos, self.n = off, path, pos, n
+
+    def __getitem__(self, k):
+        mm = _MAPS.get(self.path)
+        if mm is None:
+            with open(self.path, "rb") as fh:
+                mm = _MAPS[self.path] = mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ)
+        i, j, _ = slice(k.start - self.off, k.stop - self.off).indices(self.n)
+        return mm[self.pos + i:self.pos + max(i, j)].decode("latin-1")
+
+
+def _write_regions(fh, path, spans, seq):
+    """Append the stretches of a chromosome that cover all spans to fh (overlapping spans are stored once).
+    spans: {transcript: (lo, hi)}, 0-based half-open, may run past the chromosome end. Returns {transcript: DiskRegion}."""
+    out, end, base = {}, -1, 0
+    for t, (lo, hi) in sorted(spans.items(), key=lambda x: x[1]):
+        hi = min(hi, len(seq))
+        if lo >= end:  # new stretch; base = file position minus genome offset
+            base, end = fh.tell() - lo, lo
+        if hi > end:
+            fh.write(memoryview(seq)[end:hi])
+            end = hi
+        out[t] = DiskRegion(lo, path, base + lo, max(0, hi - lo))
+    return out
 
 
 REGION_PAD = 1000
@@ -94,8 +138,11 @@ def _name_mismatch_message(sp, n_tx, gff_names, seen, genome, gff):
 def prepare_species(sp, genome, gff, outdir, all_isoforms=False):
     """Build proteins from genome + GFF (primary isoform per gene). Returns (structures dict, regions dict).
     The genome is streamed one chromosome at a time; for every kept transcript the genomic region it spans
-    (+/- REGION_PAD nt) is kept so that later genome checks need no second pass over the genome."""
+    (+/- REGION_PAD nt) is written to regions.bin, so that later genome checks need no second pass over the genome
+    and the sequences do not have to stay in memory."""
     os.makedirs(outdir, exist_ok=True)
+    regfile = os.path.abspath(os.path.join(outdir, "regions.bin"))
+    _MAPS.pop(regfile, None)
     cds = read_cds(gff)
     keep = set(cds) if all_isoforms else primary_transcripts(cds)
     gene_tx = collections.defaultdict(list)
@@ -106,18 +153,20 @@ def prepare_species(sp, genome, gff, outdir, all_isoforms=False):
         by_chrom[cds[t]["chrom"]].append(t)
     chroms = set(by_chrom)
     prots, regions, seen = {}, {}, set()
-    for name, seq in iter_fasta(genome, keep=chroms):
-        seen.add(name)
-        for t in by_chrom[name]:
-            r = cds[t]
-            nt = "".join(seq[s - 1:e] for s, e in sorted(r["segs"]))
-            if r["strand"] == "-":
-                nt = revcomp(nt)
-            prots[t] = translate(nt).rstrip("*")
-            lo = max(0, min(s for s, _ in r["segs"]) - 1 - REGION_PAD)
-            hi = max(e for _, e in r["segs"]) + REGION_PAD
-            regions[t] = Region(lo, seq[lo:hi])
-        del seq
+    with open(regfile, "wb") as fh:
+        for name, seq in iter_fasta_bytes(genome, keep=chroms):
+            seen.add(name)
+            spans = {}
+            for t in by_chrom[name]:
+                r = cds[t]
+                nt = b"".join(seq[s - 1:e] for s, e in sorted(r["segs"])).decode("latin-1")
+                if r["strand"] == "-":
+                    nt = revcomp(nt)
+                prots[t] = translate(nt).rstrip("*")
+                spans[t] = (max(0, min(s for s, _ in r["segs"]) - 1 - REGION_PAD),
+                            max(e for _, e in r["segs"]) + REGION_PAD)
+            regions.update(_write_regions(fh, regfile, spans, seq))
+            del seq
     missing = chroms - seen
     if missing:
         log(f"{sp}: {len(missing)} GFF sequences not in genome (e.g. {sorted(missing)[:3]})")
@@ -156,22 +205,23 @@ def read_domtbl(path):
     return hits
 
 
-def exon_table(sp, struct, hits, max_exon=51):
-    """Internal coding exons <= max_exon nt of family members, in protein coordinates."""
+def exon_table(sp, struct, hits, max_exon=51, min_exon=1, groups=None):
+    """Internal coding exons of min_exon to max_exon nt of family members, in protein coordinates.
+    groups: {transcript: group name}, used as the family instead of the HMM names in hits (all-genes mode)."""
     rows = []
     for t, h in hits.items():
         if t not in struct:
             continue
         r = struct[t]
         segs, prot = r["segs"], r["prot"]
-        fams = ",".join(sorted({x["hmm"] for x in h}))
+        fams = groups[t] if groups else ",".join(sorted({x["hmm"] for x in h}))
         pos = 0
         for i, (s, e) in enumerate(segs):
             L = e - s + 1
             a = pos // 3 + 1
             b = (pos + L - 1) // 3 + 1
             pos += L
-            if i == 0 or i == len(segs) - 1 or L > max_exon:
+            if i == 0 or i == len(segs) - 1 or not min_exon <= L <= max_exon:
                 continue
             pep = prot[a - 1:b]
             left = prot[max(0, a - 11):a - 1]
@@ -191,21 +241,25 @@ def _sim(a, b):
     return sum(x == y for x, y in zip(a, b)) / n
 
 
-def cluster_exons(rows, min_species=3, min_sim=0.55):
-    """Greedy clustering by (family set, exon length, context similarity)."""
-    clusters = []
+def cluster_exons(rows, min_species=3, min_sim=0.55, max_len_diff=0):
+    """Greedy clustering by (family set, exon length, context similarity).
+    max_len_diff: species with a similar exon of another length (see length_change) count towards min_species."""
+    clusters, bucket = [], collections.defaultdict(list)  # only clusters of the same family set and length can match
     for r in sorted(rows, key=lambda r: (r["families"], r["exon_nt"], r["species"])):
         ctx = r["left"][-6:].rjust(6, "-") + r["peptide"] + r["right"][:6].ljust(6, "-")
-        for c in clusters:
-            if c["exon_nt"] == r["exon_nt"] and c["families"] == r["families"] and _sim(c["ctx"], ctx) >= min_sim:
+        same = bucket[(r["families"], r["exon_nt"])]
+        for c in same:
+            if _sim(c["ctx"], ctx) >= min_sim:
                 c["members"].append(r)
                 break
         else:
-            clusters.append(dict(exon_nt=r["exon_nt"], families=r["families"], ctx=ctx, members=[r]))
+            c = dict(exon_nt=r["exon_nt"], families=r["families"], ctx=ctx, members=[r])
+            same.append(c)
+            clusters.append(c)
     out = []
     for c in clusters:
         spp = sorted({m["species"] for m in c["members"]})
-        if len(spp) < min_species:
+        if len(spp) < min_species and len(spp) + len(_other_length_species(c, bucket, min_sim, max_len_diff) - set(spp)) < min_species:
             continue
         c["species"] = spp
         c["consensus"] = collections.Counter(m["peptide"] for m in c["members"]).most_common(1)[0][0]
@@ -214,6 +268,18 @@ def cluster_exons(rows, min_species=3, min_sim=0.55):
     for i, c in enumerate(out, 1):
         c["id"] = f"MX{i:03d}"
     return out
+
+
+def _other_length_species(c, bucket, min_sim, max_len_diff):
+    """Species of the clusters that hold the same exon at another length."""
+    n, found = c["exon_nt"], set()
+    for d in range(3, int(n * max_len_diff * 2) + 1, 3):
+        for m in (n - d, n + d):
+            if d <= length_change(min(n, m), max_len_diff):
+                for o in bucket.get((c["families"], m), ()):
+                    if _sim_one_gap(c["ctx"], o["ctx"]) >= min_sim:
+                        found.update(x["species"] for x in o["members"])
+    return found
 
 
 # ---------------------------------------------------------------- missing exons
@@ -246,9 +312,57 @@ def find_missing(clusters, proteins_by_sp, member_tx):
     return cands
 
 
-def genome_check(cand, struct, genome, flank=20):
+CALL_SCORE = 0.5  # peptide similarity from which a candidate is called
+VERY_SHORT_NT = 15  # up to this length chance matches in long introns are common, so the splice score decides
+MIN_NT_OTHER_LENGTH = 31  # shorter exons are only searched at the partner's length
+
+
+def length_change(n, max_len_diff):
+    """Largest length difference (nt, whole codons) searched for an exon of n nt."""
+    return int(n * max_len_diff) // 3 * 3 if n >= MIN_NT_OTHER_LENGTH else 0
+
+
+def _other_lengths(intr, n, change):
+    """(start, length) of every AG-[ACGT]-GT stretch whose length differs from n by up to change nt, in codons."""
+    if not change:
+        return
+    ends = [m.start() for m in re.finditer("(?=GT)", intr)]
+    for m in re.finditer("(?=AG)", intr):
+        s = m.start() + 2
+        for e in ends[bisect.bisect_left(ends, s + n - change):bisect.bisect_right(ends, s + n + change)]:
+            if e - s != n and (e - s - n) % 3 == 0 and not intr[s:e].strip("ACGT"):
+                yield s, e - s
+
+
+def _sim_one_gap(a, b):
+    """Identity of two peptides aligned with one gap at the best place, over the longer length."""
+    if len(a) > len(b):
+        a, b = b, a
+    d = len(b) - len(a)
+    best = same = sum(x == y for x, y in zip(a, b[d:]))  # gap before the first residue
+    for i, x in enumerate(a):
+        same += (x == b[i]) - (x == b[i + d])
+        best = max(best, same)
+    return best / max(1, len(b))
+
+
+def confidence(nt, splice_score, splice):
+    """Label of a missing_exon_in_genome call: 'low' when the exon is very short and its splice sites score below
+    the species' cut-off, 'unscored' when it is very short and there is no score, else 'high'."""
+    if nt > VERY_SHORT_NT:
+        return "high"
+    if splice is None or splice_score is None:
+        return "unscored"
+    return "high" if splice_score >= splice.cutoff else "low"
+
+
+def genome_check(cand, struct, genome, flank=20, splice=None, splice_filter=False, max_len_diff=0):
     """Look in the intron at the junction nearest junction_aa for AG-[L nt]-GT that encodes a
-    peptide similar to the consensus, in the reading frame of the model."""
+    peptide similar to the consensus, in the reading frame of the model.
+    splice: optional SpliceModel; its score breaks ties between equally similar candidates and sets the confidence
+    label. splice_filter: drop candidates below its cut-off before the best one is chosen.
+    max_len_diff: when nothing is called at the partner's exon length, also try lengths that differ by up to this
+    share of it (whole codons, exons of >= 31 nt)."""
     r = struct[cand["transcript"]]
     segs, strand, seq = r["segs"], r["strand"], genome[r["chrom"]]
     L = cand["exon_nt"]
@@ -272,32 +386,47 @@ def genome_check(cand, struct, genome, flank=20):
         intr = revcomp(seq[a - 1:b])
         up = revcomp(seq[segs[i][0] - 1:segs[i][0] - 1 + (cum % 3)]) if cum % 3 else ""
         down = revcomp(seq[segs[i + 1][1] - 3:segs[i + 1][1]])
-    hits = []
-    for m in re.finditer("(?=AG([ACGT]{%d})GT)" % L, intr):
-        s = m.start() + 2
-        if s < flank or len(intr) - (s + L) < flank:
-            continue
-        nt = up + m.group(1)
-        extra = (3 - len(nt) % 3) % 3
-        aa = translate(nt + down[:extra])
-        if "*" in aa:
-            continue
-        score = _sim(aa, cand["consensus"])
-        if strand == "+":
-            gs, ge = a + s, a + s + L - 1
-        else:
-            ge = b - s
-            gs = ge - L + 1
-        hits.append((score, aa, m.group(1), gs, ge))
-    hits.sort(reverse=True)
+    def genome_pos(s, n):
+        return (a + s, a + s + n - 1) if strand == "+" else (b - s - n + 1, b - s)
+
+    def look(spans, sim):
+        """Candidates [(peptide score, splice score, aa, nt, g_start, g_end)] among intron spans (start, length)."""
+        hits = []
+        for s, n in spans:
+            if s < flank or len(intr) - (s + n) < flank:
+                continue
+            nt = up + intr[s:s + n]
+            extra = (3 - len(nt) % 3) % 3
+            aa = translate(nt + down[:extra])
+            if "*" in aa:
+                continue
+            gs, ge = genome_pos(s, n)
+            sp = None
+            if splice is not None:
+                sp = splice.score(seq, gs, ge, strand)
+                if splice_filter and (sp is None or sp < splice.cutoff):
+                    continue
+            hits.append((sim(aa, cand["consensus"]), -math.inf if sp is None else sp, aa, intr[s:s + n], gs, ge))
+        return sorted(hits, reverse=True)
+
+    hits = look(((m.start() + 2, L) for m in re.finditer("(?=AG([ACGT]{%d})GT)" % L, intr)), _sim)
+    if (not hits or hits[0][0] < CALL_SCORE) and max_len_diff:
+        other = look(_other_lengths(intr, L, length_change(L, max_len_diff)), _sim_one_gap)
+        if other and other[0][0] >= CALL_SCORE:  # another length only ever adds a call
+            hits = other
     if not hits:
         return dict(verdict="not_found", intron_len=len(intr), n_candidates=0)
-    sc, aa, nt, gs, ge = hits[0]
-    verdict = "missing_exon_in_genome" if sc >= 0.5 else ("weak_match" if sc >= 0.3 else "not_found")
+    sc, sp, aa, nt, gs, ge = hits[0]
+    verdict = "missing_exon_in_genome" if sc >= CALL_SCORE else ("weak_match" if sc >= 0.3 else "not_found")
     if verdict == "missing_exon_in_genome" and any(abs(s0 - gs) <= 3 and abs(e0 - ge) <= 3 for s0, e0 in r.get("iso_segs", [])):
         verdict = "in_other_isoform"  # another annotated isoform of this gene already has the exon
-    return dict(verdict=verdict, intron_len=len(intr), n_candidates=len(hits), score=round(sc, 2),
-                found_aa=aa, found_nt=nt, chrom=r["chrom"], g_start=gs, g_end=ge, strand=strand)
+    out = dict(verdict=verdict, intron_len=len(intr), n_candidates=len(hits), score=round(sc, 2),
+               found_aa=aa, found_nt=nt, chrom=r["chrom"], g_start=gs, g_end=ge, strand=strand)
+    if verdict == "missing_exon_in_genome":
+        out["length_diff"] = len(nt) - L
+        out["splice_score"] = "" if sp == -math.inf else round(sp, 2)
+        out["confidence"] = confidence(len(nt), None if sp == -math.inf else sp, splice)
+    return out
 
 
 # ---------------------------------------------------------------- review flag
@@ -324,7 +453,6 @@ def write_tsv(path, rows, cols):
 
 def _inputs_stamp(*paths):
     """MD5 of the hmmsearch inputs, saved beside family.domtbl so --reuse only reuses results of the same inputs."""
-    import hashlib
     out = []
     for p in paths:
         h = hashlib.md5()
@@ -335,14 +463,8 @@ def _inputs_stamp(*paths):
     return "\n".join(out) + "\n"
 
 
-def _species_job(args):
-    """prepare + hmmsearch + exon table for one species (runs in a worker process)."""
-    import resource
-    import time
-    t0 = time.time()
-    sp, genome, gff, hmm, outdir, max_exon, cpu, hmmsearch, reuse = args
-    d = os.path.join(outdir, "species", sp)
-    struct, regions = prepare_species(sp, genome, gff, d)
+def _hmm_members(sp, struct, d, hmm, max_exon, min_exon, cpu, hmmsearch, reuse):
+    """hmmsearch + exon table of one species. Returns (hits, exon rows, structures of the family members)."""
     dom = os.path.join(d, "family.domtbl")
     stamp_file = dom + ".inputs"
     stamp = _inputs_stamp(os.path.join(d, "proteins.faa"), hmm)
@@ -354,57 +476,156 @@ def _species_job(args):
         with open(stamp_file, "w") as fh:
             fh.write(stamp)
     hits = read_domtbl(dom)
-    rows = exon_table(sp, struct, hits, max_exon)
+    rows = exon_table(sp, struct, hits, max_exon, min_exon)
     log(f"{sp}: {len(hits)} family members, {len(rows)} short internal exons")
-    st = {t: struct[t] for t in hits if t in struct}
+    return hits, rows, {t: struct[t] for t in hits if t in struct}
+
+
+def _species_job(args):
+    """prepare + hmmsearch + exon table for one species (runs in a worker process)."""
+    t0 = time.time()
+    sp, genome, gff, hmm, outdir, max_exon, cpu, hmmsearch, reuse, use_splice, min_exon = args
+    d = os.path.join(outdir, "species", sp)
+    struct, regions = prepare_species(sp, genome, gff, d)
+    if hmm is None:  # all-genes mode: families are built later, from the protein search between species
+        hits, rows, st = {}, [], struct
+    else:
+        hits, rows, st = _hmm_members(sp, struct, d, hmm, max_exon, min_exon, cpu, hmmsearch, reuse)
     info = dict(step=f"species:{sp}", wall_s=round(time.time() - t0, 1),
                 peak_rss_mb=round(max(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                                     resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) / 1024))
-    return sp, rows, st, {t: regions[t] for t in st}, info
+    model = None
+    if use_splice != "off":
+        try:
+            model = train_from(((struct[t], regions[t]) for t in sorted(struct)), min(max_exon, 51))
+        except ValueError as err:
+            if use_splice == "filter":
+                raise InputError(f"{sp}: --splice filter cannot be used: {err}")
+            log(f"{sp}: no splice-site scores: {err}")
+    return sp, rows, st, {t: regions[t] for t in st}, info, model
 
 
-def _pool(n, maxtasksperchild=None):
+def _can_fork():
+    return "fork" in mp.get_all_start_methods()
+
+
+def _pool(n):
     """Process pool (fork start method, so large read-only globals are shared), or None to run serially."""
-    import multiprocessing as mp
-    if n <= 1 or "fork" not in mp.get_all_start_methods():
-        return None
-    return mp.get_context("fork").Pool(n, maxtasksperchild=maxtasksperchild)
+    return mp.get_context("fork").Pool(n) if n > 1 and _can_fork() else None
+
+
+def _send_result(conn, func, arg):
+    try:
+        conn.send((None, func(arg)))
+    except Exception as err:  # raised again in the main process
+        conn.send((err, None))
+    conn.close()
+
+
+def _map_fresh(func, args, jobs, progress=None):
+    """func(arg) for each arg, in the order of args, each in its own process (its memory is returned at the end),
+    up to jobs at a time. Processes are only forked from here, the main thread: multiprocessing.Pool with
+    maxtasksperchild forks from a helper thread, and a lock held by another thread at that moment stays locked in
+    the new process for ever. A process that dies without a result is reported instead of being waited for.
+    progress(arg, k): called when arg is the k-th to finish."""
+    progress = progress or (lambda arg, k: None)
+    if jobs <= 1 or not _can_fork():
+        for k, arg in enumerate(args, 1):
+            res = func(arg)
+            progress(arg, k)
+            yield res
+        return
+    ctx, todo, running, done, nxt, n_done = mp.get_context("fork"), list(enumerate(args)), {}, {}, 0, 0
+    total = len(todo)
+    todo.reverse()
+    try:
+        while nxt < total:
+            while todo and len(running) < jobs:
+                i, arg = todo.pop()
+                recv, send = ctx.Pipe(duplex=False)
+                p = ctx.Process(target=_send_result, args=(send, func, arg))
+                p.start()
+                send.close()  # so that recv ends when the process does
+                running[recv] = (i, p)
+            for conn in wait(list(running)):
+                i, p = running.pop(conn)
+                try:
+                    err, done[i] = conn.recv()
+                except EOFError:
+                    p.join()
+                    raise InputError(f"{args[i][0]}: the worker process ended without a result (exit code {p.exitcode}; "
+                                     f"-9 usually means that memory ran out: lower --jobs)")
+                finally:
+                    conn.close()
+                p.join()
+                if err is not None:
+                    raise err
+                n_done += 1
+                progress(args[i], n_done)
+            while nxt in done:
+                yield done.pop(nxt)
+                nxt += 1
+    finally:
+        for conn, (_, p) in running.items():
+            p.terminate()
+            p.join()
+            conn.close()
 
 
 def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmmsearch",
-        diamond="diamond", mode="ortholog", reuse=False, jobs=None, aligner="python"):
+        diamond="diamond", mode="ortholog", reuse=False, jobs=None, aligner="python", splice="label",
+        min_exon=1, search="per-species", max_len_diff=0, protein_effect=False, relatives=None,
+        junction_formats=(), incremental=False):
     """jobs: species processed in parallel (default: min(cpu, number of species)); hmmsearch threads per
-    species = cpu // jobs. Outputs do not depend on cpu/jobs."""
+    species = cpu // jobs. Outputs do not depend on cpu/jobs.
+    hmm None: all-genes mode, with gene groups from reciprocal best hits in place of HMM families.
+    search: "per-species" (one DIAMOND search per target species) or "pooled" (one search of all species, as in
+    1.0.2; not available in all-genes mode).
+    protein_effect, relatives (evidence.read_relatives()): extra columns at the end of missing.tsv.
+    junction_formats: any of junctions.FORMATS; lists of the introns beside the proposed exons, one per species.
+    incremental: search every pair of species on its own and keep the results (best_hits_per_pair)."""
     os.makedirs(outdir, exist_ok=True)
     timer = _Timer()
+
+    def search_species(members):
+        if incremental:
+            return best_hits_per_pair(members, outdir, cpu=cpu, diamond=diamond)
+        return best_hits_per_species(members, outdir, cpu=cpu, diamond=diamond, reuse=reuse)
+
+    reuse = reuse or incremental
     jobs = max(1, min(jobs or cpu, len(samples)))
     hcpu = max(1, cpu // jobs)
-    tasks = [(sp, genome, gff, hmm, outdir, max_exon, hcpu, hmmsearch, reuse) for sp, genome, gff in samples]
-    pool = _pool(jobs, maxtasksperchild=1)  # fresh worker per species: memory is returned after each
-    results = pool.imap(_species_job, tasks) if pool else map(_species_job, tasks)
-    all_rows, structs, members, regions = [], {}, {}, {}
+    tasks = [(sp, genome, gff, hmm, outdir, max_exon, hcpu, hmmsearch, reuse, splice, min_exon) for sp, genome, gff in samples]
+    all_rows, structs, members, regions, models = [], {}, {}, {}, {}
     per_sp = []
     try:
-        for sp, rows, st, reg, info in results:  # sample order is kept, so outputs are identical to a serial run
+        for sp, rows, st, reg, info, model in _map_fresh(
+                _species_job, tasks, jobs, lambda task, k: log(f"{task[0]}: read ({k} of {len(tasks)} species)")):  # sample order is kept, so outputs match a serial run
             all_rows += rows
             structs[sp] = st
             members[sp] = {t: r["prot"] for t, r in st.items()}
             regions[sp] = reg
+            models[sp] = model
             per_sp.append(info)
     except InputError as e:
-        if pool:
-            pool.terminate()
-            pool.join()
         raise SystemExit(str(e))
-    if pool:
-        pool.close()
-        pool.join()
     timer.step("species_prepare_hmmsearch")
+    best = None
+    if hmm is None:
+        best = search_species(members)
+        groups = reciprocal_groups(best)
+        by_sp = collections.defaultdict(dict)
+        for (sp, t), g in groups.items():
+            by_sp[sp][t] = g
+        for sp in structs:
+            all_rows += exon_table(sp, structs[sp], dict.fromkeys(by_sp[sp], ()), max_exon, min_exon, by_sp[sp])
+        log(f"{len(set(groups.values()))} gene groups with {len(groups)} proteins, {len(all_rows)} short internal exons")
+        timer.step("diamond_and_groups")
     timer.rows += per_sp  # per-species wall time and peak memory of the worker (species run in parallel)
     ecols = ["species", "transcript", "chrom", "strand", "start", "end", "exon_nt", "exon_idx", "n_exons",
              "prot_from", "prot_to", "peptide", "left", "right", "families", "in_domain"]
     write_tsv(os.path.join(outdir, "exons.tsv"), all_rows, ecols)
-    clusters = cluster_exons(all_rows, min_species=min_species)
+    clusters = cluster_exons(all_rows, min_species=min_species, max_len_diff=max_len_diff)
     crow = []
     for c in clusters:
         dom = collections.Counter(m["in_domain"].split(":")[0] if m["in_domain"] else "-" for m in c["members"])
@@ -416,8 +637,12 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
     log(f"{len(clusters)} conserved short-exon clusters (>= {min_species} species)")
     timer.step("exon_clustering")
     if mode == "ortholog":
-        best = best_hits(members, outdir, cpu=cpu, diamond=diamond)
-        timer.step("diamond_allvsall")
+        if best is None:
+            if search == "per-species":
+                best = search_species(members)
+            else:
+                best = best_hits(members, outdir, cpu=cpu, diamond=diamond)
+            timer.step("diamond_allvsall")
         cands = find_missing_orth(clusters, members, best, jobs=cpu, aligner=aligner)
     else:
         cands = find_missing(clusters, members, None)
@@ -425,25 +650,147 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
     log(f"{len(cands)} family members lack a conserved short exon at the expected junction; checking genomes")
     for c in cands:  # gene regions were kept from the first pass: no second read of the genomes
         r = structs[c["species"]][c["transcript"]]
-        c.update(genome_check(c, structs[c["species"]], {r["chrom"]: regions[c["species"]][c["transcript"]]}))
+        c.update(genome_check(c, structs[c["species"]], {r["chrom"]: regions[c["species"]][c["transcript"]]},
+                              splice=models[c["species"]], splice_filter=splice == "filter",
+                              max_len_diff=max_len_diff))
         c["note"] = review_note(c)
     mcols = ["cluster", "species", "transcript", "exon_nt", "consensus", "partner", "local_identity", "junction_aa", "gap", "verdict", "score",
-             "found_aa", "found_nt", "chrom", "g_start", "g_end", "strand", "intron_len", "n_candidates", "note"]
+             "found_aa", "found_nt", "chrom", "g_start", "g_end", "strand", "intron_len", "n_candidates", "note",
+             "length_diff", "splice_score", "confidence"]
+    if protein_effect or relatives:
+        mcols += add_evidence(cands, structs, regions, protein_effect, relatives, diamond, cpu, outdir)
+        timer.step("evidence_columns")
     write_tsv(os.path.join(outdir, "missing.tsv"), cands, mcols)
     n = collections.Counter(c["verdict"] for c in cands)
     log("genome check:", dict(n))
-    write_repaired(cands, structs, regions, outdir)
+    repaired = write_repaired(cands, structs, regions, outdir)
+    write_species_summary(list(structs), members, all_rows, clusters, cands, repaired, outdir)
+    warn_short_gaps(clusters, cands, structs)
+    if junction_formats:
+        for sp, (n, short) in junctions.discover_lists(cands, structs, outdir, junction_formats, insert_exons,
+                                                       _without_overlaps).items():
+            log(f"{sp}: {n} junctions listed" + (f", {short} gaps < {junctions.MIN_INTRON} nt left out" if short else ""))
     timer.step("genome_check_write")
     timer.write(os.path.join(outdir, "runtime.tsv"))
     return clusters, cands
 
 
 # ---------------------------------------------------------------- ortholog-aware missing exons
+def best_hits_per_species(proteins_by_sp, workdir, cpu=4, diamond="diamond", reuse=False):
+    """best_hits with one DIAMOND search per target species that keeps the single best subject. The number of
+    subjects kept is then no limit on the species that are seen, however many similar proteins there are.
+    reuse: take the saved hits of a target species when its proteins and the queries are unchanged."""
+    best = {}
+    for k, (tsp, prots) in enumerate(proteins_by_sp.items(), 1):
+        q, db, out = (os.path.join(workdir, x) for x in ("search_query.faa", "search_target", f"search_{tsp}.tsv"))
+        write_fasta(db + ".faa", list(prots.items()))
+        write_fasta(q, [(f"{sp}|{t}", p) for sp, d in proteins_by_sp.items() if sp != tsp for t, p in d.items()])
+        stamp = _inputs_stamp(q, db + ".faa")
+        if not (reuse and os.path.exists(out) and os.path.exists(out + ".inputs")
+                and open(out + ".inputs").read() == stamp):
+            subprocess.run([diamond, "makedb", "--in", db + ".faa", "-d", db, "--quiet"], check=True)
+            subprocess.run([diamond, "blastp", "-q", q, "-d", db, "-o", out, "--quiet", "--threads", str(cpu),
+                            "--more-sensitive", "--max-target-seqs", "1", "--max-hsps", "1", "--evalue", "1e-5",
+                            "--outfmt", "6", "qseqid", "sseqid", "qstart", "sstart", "bitscore"], check=True)
+            os.remove(db + ".dmnd")
+            with open(out + ".inputs", "w") as fh:
+                fh.write(stamp)
+            log(f"DIAMOND against {tsp}: done ({k} of {len(proteins_by_sp)} species)")
+        else:
+            log(f"DIAMOND against {tsp}: taken from an earlier run ({k} of {len(proteins_by_sp)} species)")
+        with open(out) as fh:
+            for l in fh:
+                name, st, qs, ss, bits = l.rstrip("\n").split("\t")
+                key = tuple(name.split("|", 1))
+                best.setdefault(key, {})[tsp] = (tsp, st, float(bits), int(qs), int(ss))
+        os.remove(q)
+        os.remove(db + ".faa")
+    order = ((sp, t) for sp, prots in proteins_by_sp.items() for t in prots)  # row order of the pooled search
+    return {k: best[k] for k in order if k in best}
+
+
+def best_hits_per_pair(proteins_by_sp, workdir, cpu=4, diamond="diamond"):
+    """best_hits_per_species with every ordered pair of species searched on its own (--incremental). The result of a
+    pair depends on its two species only, so it is kept in <workdir>/search_pairs/<target>/<query>.tsv and taken
+    again while both protein sets and the DIAMOND version stay the same: a species that is added later costs only
+    the pairs it is part of, and the outcome is that of a run from scratch with this option."""
+    version = subprocess.run([diamond, "version"], capture_output=True, text=True, check=True).stdout.strip()
+    d = os.path.join(workdir, "search_pairs")
+    os.makedirs(d, exist_ok=True)
+    faa, md5 = {}, {}
+    for sp, prots in proteins_by_sp.items():
+        faa[sp] = os.path.join(d, f"{sp}.faa")
+        write_fasta(faa[sp], [(f"{sp}|{t}", p) for t, p in prots.items()])
+        md5[sp] = _inputs_stamp(faa[sp])
+    best, done, kept = {}, 0, 0
+    for k, tsp in enumerate(proteins_by_sp, 1):
+        before = done
+        os.makedirs(os.path.join(d, tsp), exist_ok=True)
+        db = os.path.join(d, "target")
+        have_db = False
+        for sp in proteins_by_sp:
+            if sp == tsp:
+                continue
+            out = os.path.join(d, tsp, f"{sp}.tsv")
+            stamp = f"{version}\n{md5[sp]}{md5[tsp]}"
+            if os.path.exists(out) and os.path.exists(out + ".inputs") and open(out + ".inputs").read() == stamp:
+                kept += 1
+            else:
+                if os.path.exists(out + ".inputs"):
+                    os.remove(out + ".inputs")
+                if not have_db:
+                    subprocess.run([diamond, "makedb", "--in", faa[tsp], "-d", db, "--quiet"], check=True)
+                    have_db = True
+                subprocess.run([diamond, "blastp", "-q", faa[sp], "-d", db, "-o", out, "--quiet", "--threads", str(cpu),
+                                "--more-sensitive", "--max-target-seqs", "1", "--max-hsps", "1", "--evalue", "1e-5",
+                                "--outfmt", "6", "qseqid", "sseqid", "qstart", "sstart", "bitscore"], check=True)
+                with open(out + ".inputs", "w") as fh:
+                    fh.write(stamp)
+                done += 1
+            with open(out) as fh:
+                for l in fh:
+                    name, target, qs, ss, bits = l.rstrip("\n").split("\t")
+                    st = target.split("|", 1)[1]
+                    best.setdefault(tuple(name.split("|", 1)), {})[tsp] = (tsp, st, float(bits), int(qs), int(ss))
+        if have_db:
+            os.remove(db + ".dmnd")
+        log(f"DIAMOND against {tsp}: done ({k} of {len(proteins_by_sp)} species; {done - before} of "
+            f"{len(proteins_by_sp) - 1} searches run, the others taken from an earlier run)")
+    for f in faa.values():
+        os.remove(f)
+    log(f"DIAMOND: {done} pairs of species searched, {kept} taken from an earlier run")
+    order = ((sp, t) for sp, prots in proteins_by_sp.items() for t in prots)  # row order of the pooled search
+    return {k: best[k] for k in order if k in best}
+
+
+def reciprocal_groups(best):
+    """Gene groups for all-genes mode: connected components of reciprocal best hits between species.
+    Returns {(sp, tx): group name}; proteins without a reciprocal best hit are left out."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for q, hits in best.items():
+        for h in hits.values():
+            back = best.get((h[0], h[1]), {}).get(q[0])
+            if back and back[1] == q[1]:
+                a, b = sorted((find(q), find((h[0], h[1]))))
+                parent[b] = a
+    names, out = {}, {}
+    for k in sorted(parent):
+        out[k] = names.setdefault(find(k), f"G{len(names) + 1:06d}")
+    return out
+
+
 def best_hits(proteins_by_sp, workdir, cpu=4, diamond="diamond"):
     """All-vs-all DIAMOND within the family. Returns {(sp,tx): {target_sp: (sp2,tx2,bits,qs,ss)}}.
     No limit on targets per query (--max-target-seqs 0): with a limit, same-species paralogs of a large family
     could push every hit of another species out of the reported list without a warning."""
-    from .seqio import write_fasta
     faa = os.path.join(workdir, "family_all.faa")
     recs = [(f"{sp}|{t}", p) for sp, d in proteins_by_sp.items() for t, p in d.items()]
     write_fasta(faa, recs)
@@ -474,7 +821,7 @@ def _locate_gap(pprot, cwin, c0, a0, b0, w0, sw=None):
     residues there (no deletion) or the flanks do not align. Tries one alignment over the whole window first,
     then the two flanks aligned separately (a deletion can stop a single local alignment at the exon)."""
     if sw is None:
-        from .align import sw
+        sw = align.sw
     gmax = max(1, (b0 - a0 + 1) // 3)
     pwin = pprot[w0:b0 + 41]
     _, pairs = sw(pwin, cwin)
@@ -506,7 +853,6 @@ _ORTH = {}  # read-only data shared with forked workers of find_missing_orth
 
 def _orth_cluster(ci):
     """Candidates for one cluster (identical logic to the serial loop; clusters are independent)."""
-    from . import align
     sw = align.get_aligner(_ORTH["aligner"])
     c = _ORTH["clusters"][ci]
     proteins_by_sp, best, idx, rank = _ORTH["proteins"], _ORTH["best"], _ORTH["idx"], _ORTH["rank"]
@@ -575,9 +921,9 @@ def find_missing_orth(clusters, proteins_by_sp, best, min_local_id=0.55, jobs=1,
 
 
 # ---------------------------------------------------------------- repaired models
-def repair_model(r, region, exons):
-    """Insert genome-confirmed exons [(g_start, g_end), ...] into model r. Returns (segs, cds_nt, protein)."""
-    segs = list(r["segs"])
+def insert_exons(segs, exons):
+    """Coding segments with the exons [(g_start, g_end), ...] added inside introns; None if one does not fit."""
+    segs = list(segs)
     for gs, ge in exons:
         lo_hi = [(min(a, b), max(a, b)) for a, b in zip(segs, segs[1:])]
         for i, (x, y) in enumerate(lo_hi):  # x, y: the two exons around an intron (genomic order inside each)
@@ -587,10 +933,75 @@ def repair_model(r, region, exons):
                 break
         else:
             return None
+    return segs
+
+
+def repair_model(r, region, exons):
+    """Insert genome-confirmed exons [(g_start, g_end), ...] into model r. Returns (segs, cds_nt, protein)."""
+    segs = insert_exons(r["segs"], exons)
+    if segs is None:
+        return None
     nt = "".join(region[s - 1:e] for s, e in sorted(segs))
     if r["strand"] == "-":
         nt = revcomp(nt)
     return segs, nt, translate(nt)
+
+
+def _without_overlaps(calls):
+    """Calls of one transcript without those that overlap a better call at other coordinates (two clusters can
+    propose different exons for the same place; only one can be inserted)."""
+    kept = []
+    for c in sorted(calls, key=lambda c: (-c.get("score", 0), abs(c.get("length_diff", 0)))):
+        if all((c["g_start"], c["g_end"]) == (k["g_start"], k["g_end"]) or c["g_end"] < k["g_start"]
+               or k["g_end"] < c["g_start"] for k in kept):
+            kept.append(c)
+    return [c for c in calls if any(c is k for k in kept)]
+
+
+def add_evidence(cands, structs, regions, protein_effect, relatives, diamond, cpu, outdir):
+    """Evidence columns for every missing_exon_in_genome call. The model with the exon also holds the other exons
+    inserted into the same transcript, as in the repaired models. Returns the column names."""
+    calls = collections.OrderedDict()
+    for c in cands:
+        if c.get("verdict") == "missing_exon_in_genome":
+            calls.setdefault((c["species"], c["transcript"]), []).append(c)
+    items = []
+    for (sp, t), cs in calls.items():
+        r, region = structs[sp][t], regions[sp][t]
+        kept = {(c["g_start"], c["g_end"]) for c in _without_overlaps(cs)}
+        for c in cs:
+            exon = (c["g_start"], c["g_end"])
+            res = repair_model(r, region, sorted(kept) if exon in kept else [exon])
+            full = evidence.Model(res[0], r["strand"]) if res else None
+            items.append((c, sp, full, evidence.Model(r["segs"], r["strand"]) if res else None, exon, region, True))
+    both = sorted({x[0] for x in relatives or ()} & set(structs))
+    if both:
+        log(f"--relatives: {', '.join(both)} also in --samples: calls start from exons shared by the samples, so "
+            "for these the conservation columns are not independent evidence")
+    return evidence.annotate(items, protein_effect, relatives, diamond, cpu, outdir)
+
+
+def warn_short_gaps(clusters, cands, structs):
+    """Warn about conserved exons that border a gap too short to be an intron (an annotation artefact), and name the
+    calls that rest on such an exon."""
+    bad = collections.defaultdict(set)  # cluster -> members beside a short gap
+    exons = set()
+    for c in clusters:
+        for m in c["members"]:
+            x = (m["start"], m["end"])
+            if x in junctions.short_gap_exons(structs[m["species"]][m["transcript"]]["segs"]):
+                bad[c["id"]].add(f"{m['species']}|{m['transcript']}")
+                exons.add((m["species"], m["transcript"]) + x)
+    if not exons:
+        return
+    log(f"warning: {len(exons)} annotated exons used for comparison border a gap < {junctions.MIN_INTRON} nt, which "
+        "is not an intron (often a genome-error correction in the annotation)")
+    calls = [c for c in cands if c.get("verdict") == "missing_exon_in_genome" and c["partner"] in bad[c["cluster"]]]
+    for c in calls:
+        log(f"warning: check by hand: {c['cluster']} {c['species']} {c['transcript']} rests on such an exon "
+            f"of {c['partner']}")
+    if not calls:
+        log("no missing_exon_in_genome call rests on one of them")
 
 
 def write_repaired(cands, structs, regions, outdir):
@@ -603,6 +1014,7 @@ def write_repaired(cands, structs, regions, outdir):
     rows, cds_recs, prot_recs, models = [], [], [], []
     for (sp, t), cs in todo.items():
         r = structs[sp][t]
+        cs = _without_overlaps(cs)
         exons = sorted({(c["g_start"], c["g_end"]) for c in cs})
         res = repair_model(r, regions[sp][t], exons)
         rid = f"{t}.mexv"  # one ID for repaired.faa, repaired.cds.fa, repaired.gff3 and repaired.tsv
@@ -659,3 +1071,31 @@ def write_repaired(cands, structs, regions, outdir):
               ["species", "transcript", "repaired_id", "clusters", "inserted_exons", "inserted_aa", "old_aa", "new_aa",
                "status"])
     log(f"repaired models: {sum(r['status'] == 'ok' for r in rows)} ok of {len(rows)}")
+    return rows
+
+
+def write_species_summary(species, members, exons, clusters, cands, repaired, outdir):
+    """species_summary.tsv: one row per species, counted from the other tables; the main columns are also logged."""
+    count = collections.Counter
+    n_exons = count(r["species"] for r in exons)
+    conserved = count(sp for c in clusters for sp in {m["species"] for m in c["members"]})
+    verdicts = count((c["species"], c["verdict"]) for c in cands)
+    calls = [c for c in cands if c["verdict"] == "missing_exon_in_genome"]
+    low = count(c["species"] for c in calls if c["confidence"] != "high")
+    models = count(sp for sp, _ in {(c["species"], c["transcript"]) for c in calls})
+    status = count((r["species"], r["status"]) for r in repaired)
+    rows = []
+    for sp in species:
+        ok, total = status[sp, "ok"], sum(n for (s, _), n in status.items() if s == sp)
+        rows.append(dict(species=sp, models=len(members[sp]), short_exons=n_exons[sp], clusters_with_exon=conserved[sp],
+                         missing_exons=verdicts[sp, "missing_exon_in_genome"], missing_exons_not_high=low[sp],
+                         models_with_missing_exons=models[sp], repaired_ok=ok, repaired_not_ok=total - ok,
+                         **{v: verdicts[sp, v] for v in ("in_other_isoform", "weak_match", "not_found",
+                                                         "no_intron_at_junction")}))
+    write_tsv(os.path.join(outdir, "species_summary.tsv"), rows, list(rows[0]))
+    multiqc.species(os.path.join(outdir, "mexverify_"), rows)
+    head = ["species", "models", "missing_exons", "models_with_missing_exons", "repaired_ok"]
+    width = max(len(head[0]), *(len(sp) for sp in species))
+    log("summary by species (all columns in species_summary.tsv):")
+    for r in [dict(zip(head, head))] + rows:
+        log("  " + str(r[head[0]]).ljust(width) + "".join(str(r[h]).rjust(len(h) + 2) for h in head[1:]))

@@ -1,0 +1,73 @@
+kingdom,species,type,annotated,rna_tested,classified,refseq_form_only,both_forms,other_form_only,undetermined,real_difference,refseq_has_both_forms,refseq_gap_correction,other_reasons,countable,refseq_form_only_pct
+plant,Glycine max,clean skip (paper candidates),11,7,4,1,1,2,3,,,,,,25.0
+plant,Glycine max,"skipped, flanks differ",90,19,5,0,0,5,14,48,24,14,4,20,0.0
+plant,Glycine max,replaced by exon with other ends,309,25,8,1,2,5,17,65,167,62,15,25,12.5
+plant,Vitis vinifera,clean skip (paper candidates),22,10,6,2,1,3,4,,,,,,33.3
+plant,Vitis vinifera,"skipped, flanks differ",99,35,16,12,1,3,19,63,7,27,2,36,75.0
+plant,Vitis vinifera,replaced by exon with other ends,239,36,28,12,7,9,8,69,113,53,4,37,42.9
+plant,Cucumis sativus,clean skip (paper candidates),13,9,6,4,2,0,3,,,,,,66.7
+plant,Cucumis sativus,"skipped, flanks differ",96,22,17,14,2,1,5,47,6,39,4,25,82.4
+plant,Cucumis sativus,replaced by exon with other ends,317,40,33,13,16,4,7,58,133,120,6,42,39.4
+plant,Prunus persica,clean skip (paper candidates),11,10,6,4,2,0,4,,,,,,66.7
+plant,Prunus persica,"skipped, flanks differ",81,35,10,7,0,3,25,49,9,22,1,39,70.0
+plant,Prunus persica,replaced by exon with other ends,161,32,15,7,3,5,17,49,82,24,6,34,46.7
+plant,Raphanus sativus,clean skip (paper candidates),91,31,14,14,0,0,17,,,,,,100.0
+plant,Raphanus sativus,"skipped, flanks differ",351,54,16,14,0,2,38,197,20,85,49,58,87.5
+plant,Raphanus sativus,replaced by exon with other ends,862,65,34,24,4,6,31,201,223,412,26,70,70.6
+plant,Juglans regia,clean skip (paper candidates),6,4,2,0,1,1,2,,,,,,0.0
+plant,Juglans regia,"skipped, flanks differ",85,12,4,3,0,1,8,51,13,2,19,14,75.0
+plant,Juglans regia,replaced by exon with other ends,168,24,13,10,2,1,11,48,88,25,7,25,76.9
+plant,Daucus carota subsp. sativus,clean skip (paper candidates),83,65,41,38,2,1,24,,,,,,92.7
+plant,Daucus carota subsp. sativus,"skipped, flanks differ",323,100,71,67,2,2,29,301,8,12,2,260,94.4
+plant,Daucus carota subsp. sativus,replaced by exon with other ends,384,100,77,66,8,3,23,200,145,27,12,147,85.7
+plant,Sorghum bicolor,clean skip (paper candidates),26,22,17,11,4,2,5,,,,,,64.7
+plant,Sorghum bicolor,"skipped, flanks differ",62,37,17,14,2,1,20,49,6,6,1,43,82.4
+plant,Sorghum bicolor,replaced by exon with other ends,210,41,24,8,9,7,17,65,107,29,9,43,33.3
+plant,Zingiber officinale,clean skip (paper candidates),322,23,16,14,1,1,7,,,,,,87.5
+plant,Zingiber officinale,"skipped, flanks differ",915,100,19,16,2,1,81,881,28,3,3,131,84.2
+plant,Zingiber officinale,replaced by exon with other ends,1709,58,21,17,3,1,37,1269,413,3,24,60,81.0
+plant,Papaver somniferum,clean skip (paper candidates),167,30,16,13,3,0,14,,,,,,81.2
+plant,Papaver somniferum,"skipped, flanks differ",359,100,22,19,2,1,78,329,27,1,2,113,86.4
+plant,Papaver somniferum,replaced by exon with other ends,792,91,50,36,8,6,41,500,265,6,21,91,72.0
+plant,Amborella trichopoda,clean skip (paper candidates),20,17,11,3,5,3,6,,,,,,27.3
+plant,Amborella trichopoda,"skipped, flanks differ",65,21,4,2,0,2,17,29,29,7,0,22,50.0
+plant,Amborella trichopoda,replaced by exon with other ends,237,27,21,7,11,3,6,42,167,17,11,27,33.3
+animal,Cricetulus griseus,clean skip (paper candidates),329,100,73,53,16,4,27,,,,,,72.6
+animal,Cricetulus griseus,"skipped, flanks differ",1465,100,57,50,3,4,43,1278,56,111,20,1175,87.7
+animal,Cricetulus griseus,replaced by exon with other ends,432,100,63,40,17,6,37,186,102,85,59,146,63.5
+animal,Tupaia belangeri chinensis,clean skip (paper candidates),544,100,92,72,20,0,8,,,,,,78.3
+animal,Tupaia belangeri chinensis,"skipped, flanks differ",2420,100,75,66,8,1,25,2144,61,185,30,1825,88.0
+animal,Tupaia belangeri chinensis,replaced by exon with other ends,667,100,73,54,16,3,27,382,95,162,28,256,74.0
+animal,Caretta caretta,clean skip (paper candidates),54,44,28,19,9,0,16,,,,,,67.9
+animal,Caretta caretta,"skipped, flanks differ",265,76,38,23,6,9,38,158,64,22,21,99,60.5
+animal,Caretta caretta,replaced by exon with other ends,337,56,35,25,7,3,21,97,158,67,15,65,71.4
+animal,Xenopus tropicalis,clean skip (paper candidates),33,27,19,14,4,1,8,,,,,,73.7
+animal,Xenopus tropicalis,"skipped, flanks differ",370,51,32,23,7,2,19,229,51,54,36,98,71.9
+animal,Xenopus tropicalis,replaced by exon with other ends,250,36,23,12,8,3,13,59,113,56,22,37,52.2
+animal,Perca fluviatilis,clean skip (paper candidates),190,100,79,28,47,4,21,,,,,,35.4
+animal,Perca fluviatilis,"skipped, flanks differ",434,100,22,9,6,7,78,288,89,45,12,228,40.9
+animal,Perca fluviatilis,replaced by exon with other ends,767,100,43,25,9,9,57,258,254,215,40,184,58.1
+animal,Homarus americanus,clean skip (paper candidates),140,100,88,31,47,10,12,,,,,,35.2
+animal,Homarus americanus,"skipped, flanks differ",267,100,58,38,11,9,42,192,15,54,6,158,65.5
+animal,Homarus americanus,replaced by exon with other ends,287,89,67,38,21,8,22,110,43,119,15,91,56.7
+animal,Hermetia illucens,clean skip (paper candidates),28,25,16,4,11,1,9,,,,,,25.0
+animal,Hermetia illucens,"skipped, flanks differ",57,32,13,7,4,2,19,40,14,3,0,40,53.8
+animal,Hermetia illucens,replaced by exon with other ends,140,40,19,14,2,3,21,47,49,35,9,41,73.7
+animal,Photinus pyralis,clean skip (paper candidates),35,22,21,4,16,1,1,,,,,,19.0
+animal,Photinus pyralis,"skipped, flanks differ",146,14,11,4,7,0,3,97,26,3,20,56,36.4
+animal,Photinus pyralis,replaced by exon with other ends,147,24,18,6,8,4,6,42,80,12,13,28,33.3
+animal,Mizuhopecten yessoensis,clean skip (paper candidates),199,100,70,16,44,10,30,,,,,,22.9
+animal,Mizuhopecten yessoensis,"skipped, flanks differ",462,100,62,32,20,10,38,345,100,1,16,235,51.6
+animal,Mizuhopecten yessoensis,replaced by exon with other ends,205,62,42,25,9,8,20,89,98,5,13,65,59.5
+animal,Pomacea canaliculata,clean skip (paper candidates),300,100,88,55,29,4,12,,,,,,62.5
+animal,Pomacea canaliculata,"skipped, flanks differ",1501,100,65,50,10,5,35,975,28,474,24,860,76.9
+animal,Pomacea canaliculata,replaced by exon with other ends,1050,100,78,51,14,13,22,256,70,695,29,223,65.4
+animal,Silurus meridionalis,clean skip (paper candidates),150,100,80,22,50,8,20,,,,,,27.5
+animal,Silurus meridionalis,"skipped, flanks differ",1080,100,52,35,11,6,48,628,100,244,108,397,67.3
+animal,Silurus meridionalis,replaced by exon with other ends,967,100,67,42,18,7,33,142,244,548,33,109,62.7
+animal,Struthio camelus,clean skip (paper candidates),185,100,88,34,50,4,12,,,,,,38.6
+animal,Struthio camelus,"skipped, flanks differ",508,100,48,38,8,2,52,459,32,16,1,435,79.2
+animal,Struthio camelus,replaced by exon with other ends,387,100,70,50,16,4,30,258,49,37,43,230,71.4
+plant,Lactuca serriola,clean skip (paper candidates),16,12,5,5,0,0,7,,,,,,100.0
+plant,Lactuca serriola,"skipped, flanks differ",54,30,7,6,0,1,23,48,4,2,0,32,85.7
+plant,Lactuca serriola,replaced by exon with other ends,214,50,24,12,9,3,26,93,113,4,4,52,50.0

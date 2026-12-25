@@ -1,0 +1,81 @@
+species,id,kind,run,L,R,S
+Daucus carota subsp. sativus,cs230,candidate,SRR11243945,6,7,0
+Daucus carota subsp. sativus,cs249,candidate,SRR11243945,5,5,0
+Daucus carota subsp. sativus,cs230,candidate,DRR763145,10,7,0
+Daucus carota subsp. sativus,cs249,candidate,DRR763145,0,0,0
+Daucus carota subsp. sativus,cs230,candidate,SRR2148980,24,37,0
+Daucus carota subsp. sativus,cs249,candidate,SRR2148980,7,22,0
+Daucus carota subsp. sativus,cs230,candidate,SRR10201888,9,3,0
+Daucus carota subsp. sativus,cs249,candidate,SRR10201888,7,14,0
+Daucus carota subsp. sativus,cs230,candidate,SRR2148999,20,32,0
+Daucus carota subsp. sativus,cs249,candidate,SRR2148999,1,2,0
+Daucus carota subsp. sativus,cs230,candidate,SRR2148979,26,31,0
+Daucus carota subsp. sativus,cs249,candidate,SRR2148979,28,41,1
+Daucus carota subsp. sativus,cs230,candidate,SRR15096351,7,7,0
+Daucus carota subsp. sativus,cs249,candidate,SRR15096351,0,0,0
+Daucus carota subsp. sativus,cs230,candidate,SRR13799083,4,4,0
+Daucus carota subsp. sativus,cs249,candidate,SRR13799083,0,0,0
+Daucus carota subsp. sativus,cs230,candidate,SRR28714733,30,15,0
+Daucus carota subsp. sativus,cs249,candidate,SRR28714733,25,26,0
+Daucus carota subsp. sativus,cs230,candidate,SRR12848058,9,6,0
+Daucus carota subsp. sativus,cs249,candidate,SRR12848058,0,0,0
+Zingiber officinale,cs1824,candidate,SRR22201559,54,48,0
+Zingiber officinale,cs1824,candidate,SRR12329088,97,86,0
+Zingiber officinale,cs1824,candidate,SRR30017109,79,60,0
+Zingiber officinale,cs1824,candidate,SRR12329089,169,118,0
+Zingiber officinale,cs1824,candidate,SRR15235142,80,52,0
+Zingiber officinale,cs1824,candidate,SRR22201560,114,94,0
+Zingiber officinale,cs1824,candidate,SRR12489540,155,129,0
+Zingiber officinale,cs1824,candidate,SRR7591095,78,63,0
+Zingiber officinale,cs1824,candidate,SRR15376060,47,43,0
+Zingiber officinale,cs1824,candidate,SRR22201561,57,51,0
+Tupaia belangeri chinensis,cs2876,candidate,DRR775104,53,49,24
+Tupaia belangeri chinensis,cs3179,candidate,DRR775104,49,45,0
+Tupaia belangeri chinensis,cs2876,candidate,SRR17617340,1,1,4
+Tupaia belangeri chinensis,cs3179,candidate,SRR17617340,19,20,0
+Tupaia belangeri chinensis,cs2876,candidate,SRR518933,0,0,12
+Tupaia belangeri chinensis,cs3179,candidate,SRR518933,614,321,1
+Tupaia belangeri chinensis,cs2876,candidate,SRR24143946,0,0,0
+Tupaia belangeri chinensis,cs3179,candidate,SRR24143946,11,12,0
+Tupaia belangeri chinensis,cs2876,candidate,SRR22799270,0,0,9
+Tupaia belangeri chinensis,cs3179,candidate,SRR22799270,129,122,0
+Tupaia belangeri chinensis,cs2876,candidate,SRR24143950,0,0,5
+Tupaia belangeri chinensis,cs3179,candidate,SRR24143950,40,29,0
+Tupaia belangeri chinensis,cs2876,candidate,ERR1331707,0,0,0
+Tupaia belangeri chinensis,cs3179,candidate,ERR1331707,7,4,0
+Tupaia belangeri chinensis,cs2876,candidate,SRR6261042,0,0,5
+Tupaia belangeri chinensis,cs3179,candidate,SRR6261042,120,123,0
+Tupaia belangeri chinensis,cs2876,candidate,SRR24143945,0,0,5
+Tupaia belangeri chinensis,cs3179,candidate,SRR24143945,63,68,1
+Tupaia belangeri chinensis,cs2876,candidate,SRR29516995,3,3,49
+Tupaia belangeri chinensis,cs3179,candidate,SRR29516995,51,60,0
+Hermetia illucens,cs62,candidate,DRR502190,16,14,6
+Hermetia illucens,cs62,candidate,DRR426824,0,0,0
+Hermetia illucens,cs62,candidate,DRR502200,0,0,27
+Hermetia illucens,cs62,candidate,DRR468819,0,0,49
+Hermetia illucens,cs62,candidate,DRR667134,0,0,9
+Hermetia illucens,cs62,candidate,SRR10233312,27,22,35
+Hermetia illucens,cs62,candidate,SRR29823054,0,0,13
+Hermetia illucens,cs62,candidate,DRR502201,0,0,25
+Hermetia illucens,cs62,candidate,ERR4326440,0,0,27
+Hermetia illucens,cs62,candidate,SRR10158821,0,0,174
+Struthio camelus,cs263,candidate,SRR1619445,132,146,65
+Struthio camelus,cs263,candidate,SRR6820422,48,52,29
+Struthio camelus,cs263,candidate,SRR1619459,0,0,10
+Struthio camelus,cs263,candidate,SRR504696,0,0,6
+Struthio camelus,cs263,candidate,SRR9031295,0,0,13
+Struthio camelus,cs263,candidate,SRR33406616,0,0,4
+Struthio camelus,cs263,candidate,SRR488565,193,194,52
+Struthio camelus,cs263,candidate,SRR507781,0,0,12
+Struthio camelus,cs263,candidate,SRR9176619,0,0,10
+Struthio camelus,cs263,candidate,SRR33406622,0,0,5
+Lactuca serriola,cs36,candidate,SRR26800529,182,171,5
+Lactuca serriola,cs36,candidate,SRR30764661,62,48,1
+Lactuca serriola,cs36,candidate,SRR30764663,66,68,4
+Lactuca serriola,cs36,candidate,SRR30764659,114,106,2
+Lactuca serriola,cs36,candidate,SRR26800530,267,220,1
+Lactuca serriola,cs36,candidate,SRR32708007,311,260,8
+Lactuca serriola,cs36,candidate,SRR30764667,21,14,0
+Lactuca serriola,cs36,candidate,SRR30764664,52,46,0
+Lactuca serriola,cs36,candidate,SRR26800531,492,476,1
+Lactuca serriola,cs36,candidate,SRR5855928,41,37,0

@@ -1,0 +1,19 @@
+analysis,exons,classified,error,alternative,low,undetermined,no_rna,error_pct,lo,hi
+A: main (both alleles pooled),92,83,77,5,1,5,4,92.8,85.1,96.6
+A: reference-set windows only,92,83,78,4,1,5,4,94.0,86.7,97.4
+A: overlap with the other set ignored,97,87,82,4,1,6,4,94.3,87.2,97.5
+A: >=3 informative samples,74,74,69,4,1,0,0,93.2,85.1,97.1
+A: exon found in both sets,82,76,72,4,0,3,3,94.7,87.2,97.9
+A: <=30 nt,28,25,23,1,1,2,1,92.0,75.0,97.8
+A: 31-51 nt,64,58,54,4,0,3,3,93.1,83.6,97.3
+"A: control, refseq_skips",113,103,24,68,11,10,0,23.3,16.2,32.3
+"A: control, shared",274,256,252,4,0,12,6,98.4,96.1,99.4
+B: main (both alleles pooled),82,73,71,1,1,4,5,97.3,90.5,99.2
+B: reference-set windows only,82,73,71,1,1,4,5,97.3,90.5,99.2
+B: overlap with the other set ignored,91,81,78,2,1,4,6,96.3,89.7,98.7
+B: >=3 informative samples,61,61,60,1,0,0,0,98.4,91.3,99.7
+B: exon found in both sets,73,66,64,1,1,2,5,97.0,89.6,99.2
+B: <=30 nt,21,16,14,1,1,2,3,87.5,64.0,96.5
+B: 31-51 nt,61,57,57,0,0,2,2,100.0,93.7,100.0
+"B: control, refseq_skips",118,106,21,68,17,12,0,19.8,13.3,28.4
+"B: control, shared",271,257,250,7,0,10,4,97.3,94.5,98.7

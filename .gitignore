@@ -1,3 +1,5 @@
 __pycache__/
 *.egg-info/
 build/
+paper3/output/
+paper3/figures/output/

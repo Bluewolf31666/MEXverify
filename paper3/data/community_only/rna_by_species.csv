@@ -1,0 +1,49 @@
+kingdom,species,set,tested,classified,always,sometimes,skipped,always_n,always_pct,always_lo,always_hi,confirmed_n,confirmed_pct,confirmed_lo,confirmed_hi,confirmed_of_tested
+plant,Amborella trichopoda,A,7,4,1,0,3,1,25.0,4.6,69.9,1,25.0,4.6,69.9,1
+animal,Caretta caretta,A,100,73,0,12,61,0,0.0,-0.0,5.0,9,12.3,6.6,21.8,9
+animal,Cricetulus griseus,A,16,9,3,3,3,3,33.3,12.1,64.6,6,66.7,35.4,87.9,6
+plant,Cucumis sativus,A,14,10,0,1,9,0,0.0,0.0,27.8,1,10.0,1.8,40.4,1
+plant,Daucus carota subsp. sativus,A,20,15,0,1,14,0,0.0,0.0,20.4,0,0.0,0.0,20.4,0
+plant,Glycine max,A,7,4,0,0,4,0,0.0,0.0,49.0,0,0.0,0.0,49.0,0
+animal,Hermetia illucens,A,17,14,0,1,13,0,0.0,0.0,21.5,1,7.1,1.3,31.5,1
+animal,Homarus americanus,A,38,29,0,1,28,0,0.0,-0.0,11.7,0,0.0,-0.0,11.7,0
+plant,Juglans regia,A,3,1,0,0,1,0,0.0,0.0,79.3,0,0.0,0.0,79.3,0
+plant,Lactuca serriola,A,60,29,0,2,27,0,0.0,-0.0,11.7,0,0.0,-0.0,11.7,0
+animal,Mizuhopecten yessoensis,A,46,32,0,5,27,0,0.0,0.0,10.7,4,12.5,5.0,28.1,4
+plant,Papaver somniferum,A,63,48,0,0,48,0,0.0,-0.0,7.4,1,2.1,0.4,10.9,1
+animal,Perca fluviatilis,A,70,55,1,23,31,1,1.8,0.3,9.6,20,36.4,24.9,49.6,20
+animal,Photinus pyralis,A,2,2,0,1,1,0,0.0,0.0,65.8,1,50.0,9.5,90.5,1
+animal,Pomacea canaliculata,A,100,70,3,2,65,3,4.3,1.5,11.9,5,7.1,3.1,15.7,5
+plant,Prunus persica,A,7,3,0,0,3,0,0.0,-0.0,56.1,1,33.3,6.1,79.2,1
+plant,Raphanus sativus,A,16,6,0,0,6,0,0.0,-0.0,39.0,0,0.0,-0.0,39.0,0
+animal,Silurus meridionalis,A,35,26,5,17,4,5,19.2,8.5,37.9,14,53.8,35.5,71.2,14
+plant,Sorghum bicolor,A,3,3,0,1,2,0,0.0,-0.0,56.1,0,0.0,-0.0,56.1,0
+animal,Struthio camelus,A,29,25,1,11,13,1,4.0,0.7,19.5,5,20.0,8.9,39.1,5
+animal,Tupaia belangeri chinensis,A,83,72,0,8,64,0,0.0,-0.0,5.1,8,11.1,5.7,20.4,8
+plant,Vitis vinifera,A,5,4,2,0,2,2,50.0,15.0,85.0,2,50.0,15.0,85.0,2
+animal,Xenopus tropicalis,A,12,10,1,8,1,1,10.0,1.8,40.4,6,60.0,31.3,83.2,6
+plant,Zingiber officinale,A,100,75,0,0,75,0,0.0,0.0,4.9,0,0.0,0.0,4.9,0
+plant,Amborella trichopoda,B,47,35,2,1,32,2,5.7,1.6,18.6,3,8.6,3.0,22.4,3
+animal,Caretta caretta,B,100,50,1,0,49,1,2.0,0.4,10.5,1,2.0,0.4,10.5,1
+animal,Cricetulus griseus,B,100,59,0,0,59,0,0.0,0.0,6.1,0,0.0,0.0,6.1,0
+plant,Cucumis sativus,B,27,19,1,0,18,1,5.3,0.9,24.6,1,5.3,0.9,24.6,1
+plant,Daucus carota subsp. sativus,B,100,78,2,1,75,2,2.6,0.7,8.9,3,3.8,1.3,10.7,4
+plant,Glycine max,B,20,3,0,1,2,0,0.0,-0.0,56.1,1,33.3,6.1,79.2,1
+animal,Hermetia illucens,B,43,29,0,1,28,0,0.0,-0.0,11.7,1,3.4,0.6,17.2,1
+animal,Homarus americanus,B,100,84,0,0,84,0,0.0,0.0,4.4,0,0.0,0.0,4.4,0
+plant,Juglans regia,B,28,22,0,0,22,0,0.0,0.0,14.9,0,0.0,0.0,14.9,0
+plant,Lactuca serriola,B,100,33,0,0,33,0,0.0,0.0,10.4,0,0.0,0.0,10.4,0
+animal,Mizuhopecten yessoensis,B,73,39,2,8,29,2,5.1,1.4,16.9,9,23.1,12.6,38.3,9
+plant,Papaver somniferum,B,100,59,1,0,58,1,1.7,0.3,9.0,1,1.7,0.3,9.0,1
+animal,Perca fluviatilis,B,77,29,1,11,17,1,3.4,0.6,17.2,9,31.0,17.3,49.2,10
+animal,Photinus pyralis,B,11,6,0,1,5,0,0.0,-0.0,39.0,1,16.7,3.0,56.4,1
+animal,Pomacea canaliculata,B,100,78,0,0,78,0,0.0,0.0,4.7,0,0.0,0.0,4.7,0
+plant,Prunus persica,B,19,6,0,0,6,0,0.0,-0.0,39.0,0,0.0,-0.0,39.0,0
+plant,Raphanus sativus,B,39,13,1,0,12,1,7.7,1.4,33.3,1,7.7,1.4,33.3,1
+animal,Silurus meridionalis,B,72,39,6,9,24,6,15.4,7.2,29.7,10,25.6,14.6,41.1,10
+plant,Sorghum bicolor,B,25,12,2,1,9,2,16.7,4.7,44.8,3,25.0,8.9,53.2,3
+animal,Struthio camelus,B,100,66,1,0,65,1,1.5,0.3,8.1,1,1.5,0.3,8.1,1
+animal,Tupaia belangeri chinensis,B,100,84,0,1,83,0,0.0,0.0,4.4,1,1.2,0.2,6.4,1
+plant,Vitis vinifera,B,23,11,1,1,9,1,9.1,1.6,37.7,2,18.2,5.1,47.7,2
+animal,Xenopus tropicalis,B,34,22,3,5,14,3,13.6,4.7,33.3,2,9.1,2.5,27.8,2
+plant,Zingiber officinale,B,100,62,0,0,62,0,0.0,0.0,5.8,0,0.0,0.0,5.8,0

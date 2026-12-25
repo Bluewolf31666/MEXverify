@@ -1,0 +1,181 @@
+data_set,species,study_accession,tissue,biological_replicate,run_accession
+panel,Homo sapiens,PRJEB4337,brain,SAMEA2157437,ERR315477
+panel,Homo sapiens,PRJEB4337,brain,SAMEA2145743,ERR315455
+panel,Homo sapiens,PRJEB4337,brain,SAMEA2154665,ERR315432
+panel,Homo sapiens,PRJEB4337,heart,SAMEA2155550,ERR315356
+panel,Homo sapiens,PRJEB4337,heart,SAMEA2155550,ERR315430
+panel,Homo sapiens,PRJEB4337,heart,SAMEA2151741,ERR315384
+panel,Homo sapiens,PRJEB4337,heart,SAMEA2151741,ERR315413
+panel,Homo sapiens,PRJEB4337,heart,SAMEA2159607,ERR315367
+panel,Homo sapiens,PRJEB4337,heart,SAMEA2159607,ERR315331
+panel,Homo sapiens,PRJEB4337,kidney,SAMEA2159080,ERR315443
+panel,Homo sapiens,PRJEB4337,kidney,SAMEA1970526,ERR315383
+panel,Homo sapiens,PRJEB4337,kidney,SAMEA2162328,ERR315494
+panel,Homo sapiens,PRJEB4337,liver,SAMEA2155590,ERR315414
+panel,Homo sapiens,PRJEB4337,liver,SAMEA2162895,ERR315463
+panel,Homo sapiens,PRJEB4337,liver,SAMEA2162895,ERR315451
+panel,Homo sapiens,PRJEB4337,liver,SAMEA2145122,ERR315327
+panel,Homo sapiens,PRJEB4337,liver,SAMEA2145122,ERR315394
+panel,Homo sapiens,PRJEB4337,lung,SAMEA2144333,ERR315341
+panel,Homo sapiens,PRJEB4337,lung,SAMEA2158569,ERR315346
+panel,Homo sapiens,PRJEB4337,lung,SAMEA2147920,ERR315487
+panel,Homo sapiens,PRJEB4337,lung,SAMEA2147920,ERR315353
+panel,Homo sapiens,PRJEB4337,testis,SAMEA1968968,ERR315492
+panel,Homo sapiens,PRJEB4337,testis,SAMEA2148874,ERR315415
+panel,Homo sapiens,PRJEB4337,testis,SAMEA2148093,ERR315391
+panel,Gallus gallus,PRJNA562117,cerebral cortex,SAMN12674587,SRR10143504
+panel,Gallus gallus,PRJNA562117,cerebral cortex,SAMN12674575,SRR10143517
+panel,Gallus gallus,PRJNA562117,cerebral cortex,SAMN12674564,SRR10143529
+panel,Gallus gallus,PRJNA562117,heart,SAMN12674581,SRR10143510
+panel,Gallus gallus,PRJNA562117,heart,SAMN12674569,SRR10143523
+panel,Gallus gallus,PRJNA562117,heart,SAMN12674558,SRR10143536
+panel,Gallus gallus,PRJNA562117,kidney,SAMN12674562,SRR10143531
+panel,Gallus gallus,PRJNA562117,kidney,SAMN12674585,SRR10143506
+panel,Gallus gallus,PRJNA562117,kidney,SAMN12674573,SRR10143519
+panel,Gallus gallus,PRJNA562117,liver,SAMN12674582,SRR10143509
+panel,Gallus gallus,PRJNA562117,liver,SAMN12674570,SRR10143522
+panel,Gallus gallus,PRJNA562117,liver,SAMN12674559,SRR10143534
+panel,Gallus gallus,PRJNA562117,lung,SAMN12674572,SRR10143520
+panel,Gallus gallus,PRJNA562117,lung,SAMN12674584,SRR10143507
+panel,Gallus gallus,PRJNA562117,lung,SAMN12674561,SRR10143532
+panel,Gallus gallus,PRJNA562117,muscle,SAMN12674563,SRR10143530
+panel,Gallus gallus,PRJNA562117,muscle,SAMN12674586,SRR10143505
+panel,Gallus gallus,PRJNA562117,muscle,SAMN12674574,SRR10143518
+panel,Danio rerio,PRJNA721381,brain,SAMN18715711,SRR14213379
+panel,Danio rerio,PRJNA721381,brain,SAMN18715637,SRR14213378
+panel,Danio rerio,PRJNA721381,brain,SAMN18715710,SRR14213380
+panel,Danio rerio,PRJNA721381,heart,SAMN18715709,SRR14213381
+panel,Danio rerio,PRJNA721381,heart,SAMN18715708,SRR14213382
+panel,Danio rerio,PRJNA721381,heart,SAMN18715707,SRR14213383
+panel,Danio rerio,PRJNA721381,intestine,SAMN18715705,SRR14213385
+panel,Danio rerio,PRJNA721381,intestine,SAMN18715706,SRR14213384
+panel,Danio rerio,PRJNA721381,intestine,SAMN18715704,SRR14213386
+panel,Danio rerio,PRJNA721381,liver,SAMN18715702,SRR14213388
+panel,Danio rerio,PRJNA721381,liver,SAMN18715701,SRR14213389
+panel,Danio rerio,PRJNA721381,liver,SAMN18715703,SRR14213387
+panel,Danio rerio,PRJNA721381,muscle,SAMN18715700,SRR14213390
+panel,Danio rerio,PRJNA721381,muscle,SAMN18715698,SRR14213392
+panel,Danio rerio,PRJNA721381,muscle,SAMN18715699,SRR14213391
+panel,Danio rerio,PRJNA721381,testis,SAMN18715719,SRR14213377
+panel,Danio rerio,PRJNA721381,testis,SAMN18715720,SRR14213376
+panel,Danio rerio,PRJNA721381,testis,SAMN18715721,SRR14213375
+panel,Drosophila melanogaster,PRJEB22205,brain,SAMEA104379890,ERR2196033
+panel,Drosophila melanogaster,PRJEB22205,brain,SAMEA104379888,ERR2196031
+panel,Drosophila melanogaster,PRJEB22205,brain,SAMEA104379889,ERR2196032
+panel,Drosophila melanogaster,PRJEB22205,accessory glands,SAMEA104389394,ERR2196291
+panel,Drosophila melanogaster,PRJEB22205,accessory glands,SAMEA104389392,ERR2196289
+panel,Drosophila melanogaster,PRJEB22205,accessory glands,SAMEA104389393,ERR2196290
+panel,Drosophila melanogaster,PRJEB22205,anal pad,SAMEA104389395,ERR2196292
+panel,Drosophila melanogaster,PRJEB22205,anal pad,SAMEA104389396,ERR2196293
+panel,Drosophila melanogaster,PRJEB22205,anal pad,SAMEA104389397,ERR2196294
+panel,Drosophila melanogaster,PRJEB22205,hindgut,SAMEA104226661,ERR2105047
+panel,Drosophila melanogaster,PRJEB22205,hindgut,SAMEA104226660,ERR2105046
+panel,Drosophila melanogaster,PRJEB22205,hindgut,SAMEA104226662,ERR2105048
+panel,Drosophila melanogaster,PRJEB22205,testis,SAMEA104226668,ERR2105062
+panel,Drosophila melanogaster,PRJEB22205,testis,SAMEA104226669,ERR2105063
+panel,Drosophila melanogaster,PRJEB22205,testis,SAMEA104226667,ERR2105061
+panel,Drosophila melanogaster,PRJEB22205,tubule,SAMEA104227030,ERR2105065
+panel,Drosophila melanogaster,PRJEB22205,tubule,SAMEA104227029,ERR2105064
+panel,Drosophila melanogaster,PRJEB22205,tubule,SAMEA104227031,ERR2105066
+panel,Arabidopsis thaliana,PRJNA1154945,root,SRR30508982,SRR30508982
+panel,Arabidopsis thaliana,PRJNA1154945,root,SRR30508870,SRR30508870
+panel,Arabidopsis thaliana,PRJNA1154945,root,SRR30508971,SRR30508971
+panel,Arabidopsis thaliana,PRJNA1154945,leaf,SRR30509124,SRR30509124
+panel,Arabidopsis thaliana,PRJNA1154945,leaf,SRR30509125,SRR30509125
+panel,Arabidopsis thaliana,PRJNA1154945,leaf,SRR30509000,SRR30509000
+panel,Arabidopsis thaliana,PRJNA1154945,vegetative apex,SRR30509121,SRR30509121
+panel,Arabidopsis thaliana,PRJNA1154945,vegetative apex,SRR30509120,SRR30509120
+panel,Arabidopsis thaliana,PRJNA1154945,vegetative apex,SRR30509054,SRR30509054
+panel,Arabidopsis thaliana,PRJNA1154945,flower,SRR30508888,SRR30508888
+panel,Arabidopsis thaliana,PRJNA1154945,flower,SRR30509051,SRR30509051
+panel,Arabidopsis thaliana,PRJNA1154945,flower,SRR30508887,SRR30508887
+panel,Arabidopsis thaliana,PRJNA1154945,carpel,SRR30509031,SRR30509031
+panel,Arabidopsis thaliana,PRJNA1154945,carpel,SRR30509033,SRR30509033
+panel,Arabidopsis thaliana,PRJNA1154945,carpel,SRR30509032,SRR30509032
+panel,Arabidopsis thaliana,PRJNA1154945,pollen,SRR30509036,SRR30509036
+panel,Arabidopsis thaliana,PRJNA1154945,pollen,SRR30509037,SRR30509037
+panel,Arabidopsis thaliana,PRJNA1154945,pollen,SRR30509034,SRR30509034
+panel,Medicago truncatula,PRJNA1154945,root,SRR30509070,SRR30509070
+panel,Medicago truncatula,PRJNA1154945,root,SRR30509072,SRR30509072
+panel,Medicago truncatula,PRJNA1154945,root,SRR30508935,SRR30508935
+panel,Medicago truncatula,PRJNA1154945,leaf,SRR30509002,SRR30509002
+panel,Medicago truncatula,PRJNA1154945,leaf,SRR30509001,SRR30509001
+panel,Medicago truncatula,PRJNA1154945,leaf,SRR30509004,SRR30509004
+panel,Medicago truncatula,PRJNA1154945,vegetative apex,SRR30508999,SRR30508999
+panel,Medicago truncatula,PRJNA1154945,vegetative apex,SRR30508998,SRR30508998
+panel,Medicago truncatula,PRJNA1154945,vegetative apex,SRR30508996,SRR30508996
+panel,Medicago truncatula,PRJNA1154945,flower,SRR30508990,SRR30508990
+panel,Medicago truncatula,PRJNA1154945,flower,SRR30508989,SRR30508989
+panel,Medicago truncatula,PRJNA1154945,flower,SRR30508992,SRR30508992
+panel,Medicago truncatula,PRJNA1154945,carpel,SRR30509063,SRR30509063
+panel,Medicago truncatula,PRJNA1154945,carpel,SRR30509062,SRR30509062
+panel,Medicago truncatula,PRJNA1154945,carpel,SRR30509064,SRR30509064
+panel,Medicago truncatula,PRJNA1154945,pollen,SRR30508987,SRR30508987
+panel,Medicago truncatula,PRJNA1154945,pollen,SRR30509066,SRR30509066
+panel,Medicago truncatula,PRJNA1154945,pollen,SRR30509067,SRR30509067
+panel,Brachypodium distachyon,PRJNA1154945,root,SRR30509056,SRR30509056
+panel,Brachypodium distachyon,PRJNA1154945,root,SRR30509058,SRR30509058
+panel,Brachypodium distachyon,PRJNA1154945,root,SRR30509057,SRR30509057
+panel,Brachypodium distachyon,PRJNA1154945,leaf,SRR30508925,SRR30508925
+panel,Brachypodium distachyon,PRJNA1154945,leaf,SRR30508926,SRR30508926
+panel,Brachypodium distachyon,PRJNA1154945,leaf,SRR30508927,SRR30508927
+panel,Brachypodium distachyon,PRJNA1154945,vegetative apex,SRR30508922,SRR30508922
+panel,Brachypodium distachyon,PRJNA1154945,vegetative apex,SRR30508924,SRR30508924
+panel,Brachypodium distachyon,PRJNA1154945,vegetative apex,SRR30508923,SRR30508923
+panel,Brachypodium distachyon,PRJNA1154945,flower,SRR30508916,SRR30508916
+panel,Brachypodium distachyon,PRJNA1154945,flower,SRR30508915,SRR30508915
+panel,Brachypodium distachyon,PRJNA1154945,flower,SRR30508917,SRR30508917
+panel,Brachypodium distachyon,PRJNA1154945,carpel,SRR30509138,SRR30509138
+panel,Brachypodium distachyon,PRJNA1154945,carpel,SRR30509139,SRR30509139
+panel,Brachypodium distachyon,PRJNA1154945,carpel,SRR30509137,SRR30509137
+panel,Brachypodium distachyon,PRJNA1154945,pollen,SRR30508914,SRR30508914
+panel,Brachypodium distachyon,PRJNA1154945,pollen,SRR30508911,SRR30508911
+panel,Brachypodium distachyon,PRJNA1154945,pollen,SRR30508913,SRR30508913
+panel,Oryza sativa,PRJNA954025,root,SAMN34132424,SRR24121017
+panel,Oryza sativa,PRJNA954025,root,SAMN34132425,SRR24121018
+panel,Oryza sativa,PRJNA954025,root,SAMN34132426,SRR24121019
+panel,Oryza sativa,PRJNA954025,leaf,SAMN34132409,SRR24121002
+panel,Oryza sativa,PRJNA954025,leaf,SAMN34132410,SRR24121003
+panel,Oryza sativa,PRJNA954025,leaf,SAMN34132411,SRR24121004
+panel,Oryza sativa,PRJNA954025,shoot,SAMN41151096,SRR28863208
+panel,Oryza sativa,PRJNA954025,shoot,SAMN41151095,SRR28863207
+panel,Oryza sativa,PRJNA954025,shoot,SAMN41151097,SRR28863209
+panel,Oryza sativa,PRJNA954025,spikelet,SAMN34132403,SRR24120996
+panel,Oryza sativa,PRJNA954025,spikelet,SAMN34132404,SRR24120997
+panel,Oryza sativa,PRJNA954025,spikelet,SAMN34132405,SRR24120998
+panel,Oryza sativa,PRJNA954025,pistil,SAMN34132400,SRR24120993
+panel,Oryza sativa,PRJNA954025,pistil,SAMN34132402,SRR24120995
+panel,Oryza sativa,PRJNA954025,pistil,SAMN34132401,SRR24120994
+panel,Oryza sativa,PRJNA954025,pollen,SAMN34132399,SRR24120992
+panel,Oryza sativa,PRJNA954025,pollen,SAMN34132398,SRR24120991
+panel,Oryza sativa,PRJNA954025,pollen,SAMN34132397,SRR24120990
+independent check,Drosophila melanogaster,PRJNA75285,head,520,SRR1197485
+independent check,Drosophila melanogaster,PRJNA75285,head,521,SRR1197484
+independent check,Drosophila melanogaster,PRJNA75285,ovary,531,SRR1197483
+independent check,Drosophila melanogaster,PRJNA75285,ovary,532,SRR1197482
+independent check,Drosophila melanogaster,PRJNA75285,testis,535,SRR1197297
+independent check,Drosophila melanogaster,PRJNA75285,testis,536,SRR1197301
+independent check,Drosophila melanogaster,PRJNA75285,accessory gland,538,SRR1197479
+independent check,Drosophila melanogaster,PRJNA75285,accessory gland,539,SRR1197478
+independent check,Drosophila melanogaster,PRJNA75285,digestive system,541,SRR1197476
+independent check,Drosophila melanogaster,PRJNA75285,digestive system,542,SRR1197477
+independent check,Drosophila melanogaster,PRJNA75285,carcass,544,SRR1197475
+independent check,Drosophila melanogaster,PRJNA75285,carcass,545,SRR1197292
+independent check,Drosophila melanogaster,PRJNA681417,head,RAL-208,SRR13213192
+independent check,Drosophila melanogaster,PRJNA681417,head,RAL-379,SRR13213182
+independent check,Drosophila melanogaster,PRJNA681417,head,RAL-399,SRR13213166
+independent check,Drosophila melanogaster,PRJNA681417,ovary,RAL-208,SRR13213238
+independent check,Drosophila melanogaster,PRJNA681417,ovary,RAL-379,SRR13213175
+independent check,Drosophila melanogaster,PRJNA681417,ovary,RAL-399,SRR13213160
+independent check,Drosophila melanogaster,PRJNA681417,testis,RAL-208,SRR13213188
+independent check,Drosophila melanogaster,PRJNA681417,testis,RAL-379,SRR13213173
+independent check,Drosophila melanogaster,PRJNA681417,testis,RAL-399,SRR13213193
+independent check,Drosophila melanogaster,PRJNA681417,accessory gland,RAL-208,SRR13213240
+independent check,Drosophila melanogaster,PRJNA681417,accessory gland,RAL-379,SRR13213186
+independent check,Drosophila melanogaster,PRJNA681417,accessory gland,RAL-399,SRR13213171
+independent check,Drosophila melanogaster,PRJNA681417,midgut,RAL-208,SRR13213214
+independent check,Drosophila melanogaster,PRJNA681417,midgut,RAL-379,SRR13213179
+independent check,Drosophila melanogaster,PRJNA681417,midgut,RAL-399,SRR13213164
+independent check,Drosophila melanogaster,PRJNA681417,fat body,RAL-208,SRR13213180
+independent check,Drosophila melanogaster,PRJNA681417,fat body,RAL-379,SRR13213184
+independent check,Drosophila melanogaster,PRJNA681417,fat body,RAL-399,SRR13213168

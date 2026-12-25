@@ -19,6 +19,11 @@
 
 ---
 
+> **Looking for the 1.0.x version used in the nine-species plant TF study?**
+> This branch shows **MEXverify 2.0.0** (plants and animals, all genes).
+> The original 1.0.x code, README and workflow diagram remain permanently available at tag [`v1.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.0) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.0/README.md) · Zenodo [`10.5281/zenodo.25525112`](https://doi.org/10.5281/zenodo.25525112)) and the final 1.0.x patch [`v1.0.2`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.2) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.2/README.md) · Zenodo [`10.5281/zenodo.25550441`](https://doi.org/10.5281/zenodo.25550441)).
+> In 2.0.0, use `--splice off --search pooled` to reproduce 1.0.2 results.
+
 ## Overview
 
 MEXverify finds short coding exons (≤ 51 nt by default) that are missing from gene models, in chosen gene families or

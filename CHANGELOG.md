@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (2026-12-24)
+## 2.0.0 (2026-12-25)
 Based on 1.0.2. The first major version made for all genes of plants and animals; 1.0.x stays the version of the
 nine-species plant transcription-factor study.
 - discover `--splice {label,filter,off}` (default label): splice-site score trained on each species' own annotation

@@ -495,11 +495,13 @@ Version 2.0.0 (see [CHANGELOG](CHANGELOG.md)). Not yet included: conda recipe.
 
 MEXverify generalises the AP2/ERF annotation-check pipeline of:
 
-> Choi HH (2026). Preprint. Code: [ap2-annotation-check v1.0.0](https://github.com/Bluewolf31666/ap2-annotation-check),
-> Zenodo [10.5281/zenodo.25186565](https://doi.org/10.5281/zenodo.25186565).
+> Choi HH (2026). Annotation errors masquerade as domain defects: gene-level verification of AP2/ERF classification in six Solanaceae genomes. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12112418/v1. Code: [ap2-annotation-check v1.0.0](https://github.com/Bluewolf31666/ap2-annotation-check), Zenodo [10.5281/zenodo.25186565](https://doi.org/10.5281/zenodo.25186565).
 
-To cite MEXverify itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). A paper citation
-will be added on publication.
+MEXverify is described in:
+
+> Choi HH (2026). MEXverify: genome-level detection of missing microexons in plant transcription factor annotations. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12212612/v1.
+
+To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub).
 
 ## License
 

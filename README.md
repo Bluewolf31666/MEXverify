@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/mexverify-banner.svg" alt="MEXverify: Find and verify missing microexons" width="720" />
+</p>
+
 <h1 align="center">MEXverify</h1>
 
 <p align="center">

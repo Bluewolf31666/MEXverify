@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="MEXverify banner: Find and verify missing microexons">
+  <rect width="1280" height="640" fill="#FFFFFF"/>
+  <!-- Intron/gene axis -->
+  <line x1="56" y1="354" x2="594" y2="354" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+  <!-- Splice-junction arches (microexon inclusion) -->
+  <path d="M 192 310 Q 248 212 304 324" fill="none" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 346 324 Q 402 212 458 310" fill="none" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+  <!-- Exon-skipping arc below -->
+  <path d="M 192 398 Q 325 502 458 398" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Flanking exons with centered white labels -->
+  <rect x="76" y="308" width="156" height="92" rx="16" fill="#0F2A4A"/>
+  <rect x="418" y="308" width="156" height="92" rx="16" fill="#0F2A4A"/>
+  <text x="154" y="354" text-anchor="middle" dominant-baseline="central" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Exon 1</text>
+  <text x="496" y="354" text-anchor="middle" dominant-baseline="central" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Exon 2</text>
+  <!-- Missing microexon on the gene axis -->
+  <rect x="284" y="322" width="82" height="64" rx="14" fill="#F97316"/>
+  <!-- Verification checkmark badge -->
+  <circle cx="325" cy="192" r="48" fill="#14B8A6"/>
+  <polyline points="302,193 318,209 350,174" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Title & subtitle -->
+  <text x="648" y="324" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="112" font-weight="700" fill="#0F2A4A">MEXverify</text>
+  <text x="652" y="402" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#475569">Find and verify missing microexons</text>
+</svg>

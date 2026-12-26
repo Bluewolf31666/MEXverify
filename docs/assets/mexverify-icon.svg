@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MEXverify icon">
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="#0F2A4A"/>
+  <!-- Centered inner mark (y shifted +30px so top=112, bottom=400, center=256) -->
+  <g transform="translate(0, 30)">
+    <!-- Intron/gene axis between exons -->
+    <line x1="176" y1="324" x2="336" y2="324" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+    <!-- Splice-junction arches -->
+    <path d="M 138 280 Q 186 188 234 294" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 278 294 Q 326 188 374 280" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+    <!-- Flanking exons -->
+    <rect x="58" y="278" width="124" height="92" rx="20" fill="#FFFFFF"/>
+    <rect x="330" y="278" width="124" height="92" rx="20" fill="#FFFFFF"/>
+    <!-- Missing microexon on the gene axis -->
+    <rect x="216" y="292" width="80" height="64" rx="15" fill="#F97316"/>
+    <!-- Verification checkmark badge -->
+    <circle cx="256" cy="148" r="66" fill="#14B8A6"/>
+    <polyline points="224,149 247,172 290,124" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

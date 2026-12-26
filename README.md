@@ -504,3 +504,7 @@ will be added on publication.
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
+
+For commercial or proprietary use without the obligations of AGPL-3.0 (such as integrating MEXverify into closed-source software or internal commercial services), a separate commercial license is available upon request: `chh6632@gmail.com`.
+
+Note on contributions: to preserve dual-licensing, external pull requests require prior written agreement (CLA) before merging.

@@ -838,7 +838,7 @@ blockquote.cite p { margin: 0; }
             </div>
           </div>
           <div class="mexa-stage">
-            <svg class="mexa-svg" viewBox="0 0 600 420" role="img" aria-labelledby="mexpairs-svg-title">
+            <svg class="mexa-svg" viewBox="0 0 600 440" role="img" aria-labelledby="mexpairs-svg-title">
               <title id="mexpairs-svg-title">pairs mode: two annotations of the same genome assembly. Annotation A (reference) carries a short coding exon (24 nt) that Annotation B (test) splices over. Output pairs.tsv lists the short exons of A that B skips; with --genome it adds splice-site scores.</title>
 
               <!-- Two annotations on one assembly -->
@@ -884,18 +884,19 @@ blockquote.cite p { margin: 0; }
               <text x="290" y="310" font-size="10" font-weight="700" letter-spacing="0.3" fill="#64748b">LENGTH</text>
               <text x="374" y="310" font-size="10" font-weight="700" letter-spacing="0.3" fill="#64748b">REFERENCE_ALSO_SKIPS</text>
               <line x1="24" y1="317" x2="576" y2="317" stroke="#e2e8f0"/>
-              <text x="24" y="334" class="mono" font-size="11" fill="#0f172a">AT1G01234.1 · exon 2</text>
+              <text x="24" y="334" class="mono" font-size="11" fill="#0f172a">geneA.1 · exon 2</text>
               <text x="290" y="334" class="mono" font-size="11" fill="#0f172a">24 nt</text>
               <text x="374" y="334" font-size="11.5" font-weight="700" fill="#0f766e">no</text>
               <line x1="24" y1="341" x2="576" y2="341" stroke="#e2e8f0"/>
-              <text x="24" y="357" class="mono" font-size="11" fill="#0f172a">AT2G04567.1 · exon 4</text>
+              <text x="24" y="357" class="mono" font-size="11" fill="#0f172a">geneB.1 · exon 4</text>
               <text x="290" y="357" class="mono" font-size="11" fill="#0f172a">45 nt</text>
-              <text x="374" y="357" font-size="11.5" font-weight="700" fill="#9a3412">yes · alt. spliced</text>
+              <text x="374" y="357" font-size="11.5" font-weight="700" fill="#9a3412">yes · may be alt. spliced</text>
 
               <!-- Subtle dashed optional note -->
-              <rect x="10" y="378" width="580" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <text x="24" y="392" font-size="10.5" fill="#475569">with <tspan class="mono" font-weight="700" fill="#0f766e">--genome</tspan>: adds splice-site scores · <tspan class="mono" font-weight="700" fill="#0f766e">--protein-effect</tspan> / <tspan class="mono" font-weight="700" fill="#0f766e">--relatives</tspan> add supporting columns</text>
-              <text x="24" y="406" font-size="10.5" fill="#475569"><tspan class="mono" font-weight="700" fill="#0f766e">--star-junctions</tspan> · <tspan class="mono" font-weight="700" fill="#0f766e">--hisat2-junctions</tspan> · <tspan class="mono" font-weight="700" fill="#0f766e">--bed-junctions</tspan> export flanking introns for RNA-seq aligners</text>
+              <rect x="10" y="378" width="580" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <text x="24" y="392" font-size="10.5" fill="#475569">with <tspan class="mono" font-weight="700" fill="#0f766e">--genome</tspan>: adds splice-site scores</text>
+              <text x="24" y="406" font-size="10.5" fill="#475569"><tspan class="mono" font-weight="700" fill="#0f766e">--protein-effect</tspan> / <tspan class="mono" font-weight="700" fill="#0f766e">--relatives</tspan> <tspan class="mono" font-weight="700" fill="#0f766e">(need --genome)</tspan> add supporting columns</text>
+              <text x="24" y="420" font-size="10.5" fill="#475569"><tspan class="mono" font-weight="700" fill="#0f766e">--star-junctions</tspan> · <tspan class="mono" font-weight="700" fill="#0f766e">--hisat2-junctions</tspan> · <tspan class="mono" font-weight="700" fill="#0f766e">--bed-junctions</tspan> export flanking introns for RNA-seq aligners</text>
             </svg>
           </div>
         </div><!-- /how-panel-pairs -->
@@ -984,51 +985,52 @@ blockquote.cite p { margin: 0; }
             </div>
           </div>
           <div class="mexa-stage">
-            <svg class="mexa-svg" viewBox="0 0 600 420" role="img" aria-labelledby="mexlocus-svg-title">
+            <svg class="mexa-svg" viewBox="0 0 600 440" role="img" aria-labelledby="mexlocus-svg-title">
               <title id="mexlocus-svg-title">locus mode: a separate command, independent of discover. It checks AP2/ERF genes locus by locus with the rules of Choi (2026) and the AP2 pipeline v2 engine (ap2-annotation-check v1.0.0), writing one verdict per locus to all_calls.tsv: annotation error, real degeneration, undetermined, or consistent.</title>
 
               <!-- Separate banner -->
-              <rect x="10" y="10" width="580" height="66" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+              <rect x="10" y="10" width="580" height="84" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
               <text x="24" y="32" font-size="10.5" font-weight="800" letter-spacing="0.6" fill="#9a3412">SEPARATE COMMAND · INDEPENDENT OF discover</text>
-              <text x="24" y="54" class="mono" font-size="11.5" fill="#0F2A4A">mexverify locus --engine engine --preset AP2-VYL --out out</text>
+              <text x="24" y="54" class="mono" font-size="11.5" fill="#0F2A4A">mexverify locus --engine engine --genomes &lt;prepared genomes&gt;</text>
+              <text x="49.3" y="72" class="mono" font-size="11.5" fill="#0F2A4A">--work work --out out --preset AP2-VYL</text>
 
               <!-- Engine panel -->
-              <rect x="10" y="86" width="580" height="96" rx="12" fill="#f8fafc" stroke="#dbe4ef"/>
-              <rect x="24" y="100" width="232" height="68" rx="10" fill="#ffffff" stroke="#dbe4ef"/>
-              <text x="38" y="123" font-size="13" font-weight="700" fill="#0F2A4A">AP2/ERF locus</text>
-              <text x="38" y="141" font-size="10.5" font-weight="600" fill="#64748b">rules of Choi (2026) · preset AP2-VYL</text>
-              <text x="38" y="157" font-size="10.5" font-weight="600" fill="#64748b">per locus, one gene at a time</text>
-              <line x1="256" y1="134" x2="304" y2="134" stroke="#94a3b8" stroke-width="2.2"/>
-              <polygon points="304,128 316,134 304,140" fill="#94a3b8"/>
-              <rect x="316" y="100" width="260" height="68" rx="10" fill="#ffffff" stroke="#dbe4ef"/>
-              <text x="330" y="123" font-size="13" font-weight="700" fill="#0F2A4A">AP2 pipeline v2 engine</text>
-              <text x="330" y="141" class="mono" font-size="10.5" font-weight="600" fill="#64748b">ap2-annotation-check v1.0.0</text>
-              <text x="330" y="157" font-size="10.5" font-weight="600" fill="#64748b">not bundled · supplied with --engine</text>
+              <rect x="10" y="104" width="580" height="96" rx="12" fill="#f8fafc" stroke="#dbe4ef"/>
+              <rect x="24" y="118" width="232" height="68" rx="10" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="38" y="141" font-size="13" font-weight="700" fill="#0F2A4A">AP2/ERF locus</text>
+              <text x="38" y="159" font-size="10.5" font-weight="600" fill="#64748b">rules of Choi (2026) · preset AP2-VYL</text>
+              <text x="38" y="175" font-size="10.5" font-weight="600" fill="#64748b">per locus, one gene at a time</text>
+              <line x1="256" y1="152" x2="304" y2="152" stroke="#94a3b8" stroke-width="2.2"/>
+              <polygon points="304,146 316,152 304,158" fill="#94a3b8"/>
+              <rect x="316" y="118" width="260" height="68" rx="10" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="330" y="141" font-size="13" font-weight="700" fill="#0F2A4A">AP2 pipeline v2 engine</text>
+              <text x="330" y="159" class="mono" font-size="10.5" font-weight="600" fill="#64748b">ap2-annotation-check v1.0.0</text>
+              <text x="330" y="175" font-size="10.5" font-weight="600" fill="#64748b">not bundled · supplied with --engine</text>
 
               <!-- Arrow to verdicts -->
-              <path d="M300 184 L300 206 M291 197 L300 207 L309 197" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="316" y="201" font-size="11.5" font-weight="700" fill="#0f766e">one verdict per locus</text>
+              <path d="M300 202 L300 224 M291 215 L300 225 L309 215" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="316" y="219" font-size="11.5" font-weight="700" fill="#0f766e">one verdict per locus</text>
 
               <!-- Output verdicts -->
-              <rect x="10" y="214" width="580" height="200" rx="12" fill="#ffffff" stroke="#dbe4ef"/>
-              <text x="24" y="238" class="mono" font-size="12.5" font-weight="700" fill="#0F2A4A">all_calls.tsv</text>
-              <text x="576" y="238" text-anchor="end" font-size="10.5" font-weight="600" fill="#64748b">AP2/ERF locus verdicts · AP2 ruleset (Choi 2026)</text>
+              <rect x="10" y="232" width="580" height="200" rx="12" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="24" y="256" class="mono" font-size="12.5" font-weight="700" fill="#0F2A4A">all_calls.tsv</text>
+              <text x="576" y="256" text-anchor="end" font-size="10.5" font-weight="600" fill="#64748b">AP2/ERF locus verdicts · AP2 ruleset (Choi 2026)</text>
 
-              <rect x="24" y="250" width="552" height="34" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
-              <circle cx="44" cy="267" r="5" fill="#f97316"/>
-              <text x="60" y="267" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#9a3412">annotation error</text>
+              <rect x="24" y="268" width="552" height="34" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+              <circle cx="44" cy="285" r="5" fill="#f97316"/>
+              <text x="60" y="285" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#9a3412">annotation error</text>
 
-              <rect x="24" y="290" width="552" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
-              <circle cx="44" cy="307" r="5" fill="#0F2A4A"/>
-              <text x="60" y="307" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F2A4A">real degeneration</text>
+              <rect x="24" y="308" width="552" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <circle cx="44" cy="325" r="5" fill="#0F2A4A"/>
+              <text x="60" y="325" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F2A4A">real degeneration</text>
 
-              <rect x="24" y="330" width="552" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-              <circle cx="44" cy="347" r="5" fill="#94a3b8"/>
-              <text x="60" y="347" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#475569">undetermined</text>
+              <rect x="24" y="348" width="552" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+              <circle cx="44" cy="365" r="5" fill="#94a3b8"/>
+              <text x="60" y="365" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#475569">undetermined</text>
 
-              <rect x="24" y="370" width="552" height="34" rx="10" fill="#ecfdfa" stroke="#99f6e4"/>
-              <circle cx="44" cy="387" r="5" fill="#14b8a6"/>
-              <text x="60" y="387" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0f766e">consistent</text>
+              <rect x="24" y="388" width="552" height="34" rx="10" fill="#ecfdfa" stroke="#99f6e4"/>
+              <circle cx="44" cy="405" r="5" fill="#14b8a6"/>
+              <text x="60" y="405" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0f766e">consistent</text>
             </svg>
           </div>
         </div><!-- /how-panel-locus -->

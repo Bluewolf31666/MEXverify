@@ -356,7 +356,7 @@ blockquote.cite p { margin: 0; }
 .mexa-tab {
   display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
   border: 1px solid transparent; background: transparent; color: var(--slate);
-  font: 700 .88rem/1 var(--mono); padding: 9px 12px; border-radius: 9px; cursor: pointer;
+  font: 700 .88rem/1 var(--mono); padding: 0 12px; min-height: 38px; border-radius: 9px; cursor: pointer;
   white-space: nowrap; transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .mexa-tab:hover { color: var(--navy); background: rgba(255, 255, 255, .72); }
@@ -424,7 +424,7 @@ blockquote.cite p { margin: 0; }
 @media (max-width: 640px) {
   .mexa-card { margin-inline: -16px; border-radius: 0; border-left: 0; border-right: 0; padding: 12px 0 10px; }
   .mexa-tabs { margin-left: 14px; margin-right: 14px; }
-  .mexa-tab { padding: 9px 10px; font-size: .84rem; }
+  .mexa-tab { padding: 0 10px; font-size: .84rem; }
   .mexa-bar, .mexa-head, .mexa-track { margin-left: 14px; margin-right: 14px; }
   .mexa-pill { width: 34px; height: 34px; }
   .mexa-stage { padding: 0; border-radius: 0; border-left: 0; border-right: 0; }

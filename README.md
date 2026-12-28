@@ -76,6 +76,16 @@ The figure describes 2.0. The nine-species plant study used 1.0.x, whose figure 
 
 ## Installation
 
+With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately):
+
+```bash
+pip install mexverify
+```
+
+The conda/mamba package is not yet available: the Bioconda recipe is pending ([bioconda-recipes PR #74051](https://github.com/bioconda/bioconda-recipes/pull/74051)).
+
+The profile HMMs (`presets/`), the example data (`example/`) and the helper scripts named below are in this repository. To get everything from source:
+
 ```bash
 git clone https://github.com/Bluewolf31666/MEXverify.git
 cd MEXverify
@@ -493,7 +503,7 @@ tables of all figures. MEXverify does not need this folder, and `pip install` le
 
 ## Status
 
-Version 2.0.0 (see [CHANGELOG](CHANGELOG.md)). Not yet included: conda recipe.
+Version 2.0.0 (see [CHANGELOG](CHANGELOG.md)). Not yet included: conda recipe (Bioconda PR [#74051](https://github.com/bioconda/bioconda-recipes/pull/74051) pending).
 
 ## Citation
 

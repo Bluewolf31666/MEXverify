@@ -343,6 +343,66 @@ blockquote.cite p { margin: 0; }
 .site-footer .footer-brand img { width: 26px; height: 26px; border-radius: 7px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
+/* Interactive walkthrough */
+.mexa-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 18px 14px; margin: 0 0 8px;
+}
+.mexa-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mexa-pills { display: flex; gap: 7px; }
+.mexa-pill {
+  width: 36px; height: 36px; border-radius: 999px; border: 1px solid #cbd5e1;
+  background: #fff; color: var(--slate); font: 700 .92rem/1 var(--font); cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.mexa-pill:hover { border-color: var(--teal); color: var(--teal-dark); }
+.mexa-pill[aria-current="step"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 10px rgba(15, 42, 74, .22); }
+.mexa-toggle {
+  border: 1px solid #cbd5e1; background: #fff; color: var(--navy);
+  font: 700 .86rem/1 var(--font); padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  min-width: 78px; transition: border-color .15s ease, background .15s ease;
+}
+.mexa-toggle:hover { border-color: var(--navy); background: var(--bg-soft); }
+.mexa-no { display: block; margin-top: 14px; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--teal-dark); }
+.mexa-msgs { display: grid; margin: 0 0 12px; }
+.mexa-msg { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s ease; }
+.mexa-card[data-step="1"] .mexa-msg[data-msg="1"],
+.mexa-card[data-step="2"] .mexa-msg[data-msg="2"],
+.mexa-card[data-step="3"] .mexa-msg[data-msg="3"],
+.mexa-card[data-step="4"] .mexa-msg[data-msg="4"],
+.mexa-card[data-step="5"] .mexa-msg[data-msg="5"] { opacity: 1; visibility: visible; }
+.mexa-msg h3 { margin: 3px 0 4px; font-size: 1.16rem; }
+.mexa-msg p { margin: 0; color: var(--slate); font-size: .95rem; }
+.mexa-stage { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.mexa-stage svg { display: block; width: 100%; max-width: 900px; height: auto; margin-inline: auto; }
+.mexa-track { height: 4px; margin-top: 12px; border-radius: 999px; background: var(--bg-soft-2); overflow: hidden; }
+.mexa-track span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--teal-dark)); border-radius: inherit; }
+.mexa-caption { margin: 0 0 28px; font-size: .88rem; color: var(--muted); text-align: center; }
+
+.mexa-svg text { font-family: var(--font); }
+.mexa-svg .mono { font-family: var(--mono); }
+.mexa-svg [data-on] { opacity: 0; transition: opacity .25s ease; }
+.mexa-card[data-step="1"] .mexa-svg [data-on~="1"],
+.mexa-card[data-step="2"] .mexa-svg [data-on~="2"],
+.mexa-card[data-step="3"] .mexa-svg [data-on~="3"],
+.mexa-card[data-step="4"] .mexa-svg [data-on~="4"],
+.mexa-card[data-step="5"] .mexa-svg [data-on~="5"] { opacity: 1; transition-delay: .18s; }
+@keyframes mexaBlink { 0%, 100% { stroke-opacity: .35; } 50% { stroke-opacity: 1; } }
+.mexa-card[data-step="2"] .blink { animation: mexaBlink 1.6s ease-in-out infinite; }
+.mexa-beam { transform: translateX(282px); }
+@keyframes mexaScan { from { transform: translateX(92px); } to { transform: translateX(472px); } }
+.mexa-card[data-step="3"] .mexa-beam { animation: mexaScan 2.4s ease-in-out infinite alternate; }
+.mexa-svg .mexa-scorefill { transform: scaleX(0); transform-origin: 298px 355px; transition: transform .9s ease .3s; }
+.mexa-card[data-step="4"] .mexa-scorefill { transform: scaleX(.86); }
+.mexa-mexseq { fill: #1e293b; transition: fill .4s ease; }
+.mexa-card[data-step="5"] .mexa-mexseq { fill: #fff; }
+
+@media (max-width: 640px) {
+  .mexa-card { padding: 14px 12px 12px; }
+  .mexa-pill { width: 34px; height: 34px; }
+  .mexa-stage { padding: 2px; }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 44px; }
@@ -550,6 +610,189 @@ blockquote.cite p { margin: 0; }
         <h2>From gene family to verified missing exon</h2>
         <p><code>discover</code> groups the genes, finds conserved short exons, finds gene models that lack one, and looks for the exon in the genome. <code>pairs</code> compares two annotations of one assembly. Optional steps add evidence columns, junction lists for RNA-seq aligners, and RNA-seq read checks with <code>rna</code>.</p>
       </div>
+      <!-- Interactive walkthrough animation -->
+      <div class="mexa-card" id="how" data-step="1">
+        <div class="mexa-bar">
+          <div class="mexa-pills" role="group" aria-label="Walkthrough steps">
+            <button type="button" class="mexa-pill" data-goto="1" aria-current="step" aria-label="Step 1: Compare orthologs">1</button>
+            <button type="button" class="mexa-pill" data-goto="2" aria-label="Step 2: Flag missing junction">2</button>
+            <button type="button" class="mexa-pill" data-goto="3" aria-label="Step 3: Scan raw genome">3</button>
+            <button type="button" class="mexa-pill" data-goto="4" aria-label="Step 4: Verify splice and frame">4</button>
+            <button type="button" class="mexa-pill" data-goto="5" aria-label="Step 5: Propose repaired model">5</button>
+          </div>
+          <button type="button" class="mexa-toggle" id="mexa-toggle" aria-label="Pause animation">Pause</button>
+        </div>
+        <div class="mexa-head">
+          <span class="mexa-no" id="mexa-no">Step 1 of 5</span>
+          <div class="mexa-msgs" id="mexa-live" aria-live="off">
+            <div class="mexa-msg" data-msg="1">
+              <h3>1. Compare orthologs</h3>
+              <p>Compare gene models across species to find short coding exons (≤ 51 nt) conserved in the gene family.</p>
+            </div>
+            <div class="mexa-msg" data-msg="2">
+              <h3>2. Flag missing junction</h3>
+              <p>Find gene models that lack a conserved short exon — their exon–exon junction skips it.</p>
+            </div>
+            <div class="mexa-msg" data-msg="3">
+              <h3>3. Scan raw genome</h3>
+              <p>Search the raw genome between the flanking exons for a copy of the missing exon.</p>
+            </div>
+            <div class="mexa-msg" data-msg="4">
+              <h3>4. Verify splice &amp; frame</h3>
+              <p>Check that the candidate sits between AG (acceptor) and GT (donor), keeps the reading frame, and encodes a similar peptide.</p>
+            </div>
+            <div class="mexa-msg" data-msg="5">
+              <h3>5. Propose repaired model</h3>
+              <p>Insert the recovered microexon into the target model and report the call as a proposal to check (GFF3, CDS, protein).</p>
+            </div>
+          </div>
+        </div>
+        <div class="mexa-stage">
+          <svg class="mexa-svg" viewBox="0 0 600 420" role="img" aria-labelledby="mexa-svg-title">
+            <title id="mexa-svg-title">Animated five-step diagram of MEXverify: compare orthologs, flag missing junction, scan raw genome, verify splice and frame, propose repaired model</title>
+            <defs>
+              <linearGradient id="mexaBeamGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#14b8a6" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#14b8a6" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Top: gene models -->
+            <text x="12" y="11" font-size="10.5" font-weight="600" fill="#64748b">Gene models (5′ → 3′)</text>
+            <text x="324" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">conserved · ≤ 51 nt</text>
+            <rect x="286" y="18" width="76" height="110" rx="10" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+
+            <!-- Species A -->
+            <text x="12" y="34" dominant-baseline="central" font-size="14" font-weight="600" fill="#475569">Species A</text>
+            <line x1="232" y1="34" x2="292" y2="34" stroke="#94a3b8" stroke-width="3.5"/>
+            <line x1="356" y1="34" x2="416" y2="34" stroke="#94a3b8" stroke-width="3.5"/>
+            <rect x="120" y="21" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <rect x="292" y="19" width="64" height="30" rx="6" fill="#f97316"/>
+            <rect x="416" y="21" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <text x="176" y="34" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 1</text>
+            <text x="324" y="34" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#fff">≤51 nt</text>
+            <text x="472" y="34" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 2</text>
+
+            <!-- Species B -->
+            <text x="12" y="70" dominant-baseline="central" font-size="14" font-weight="600" fill="#475569">Species B</text>
+            <line x1="232" y1="70" x2="292" y2="70" stroke="#94a3b8" stroke-width="3.5"/>
+            <line x1="356" y1="70" x2="416" y2="70" stroke="#94a3b8" stroke-width="3.5"/>
+            <rect x="120" y="57" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <rect x="292" y="55" width="64" height="30" rx="6" fill="#f97316"/>
+            <rect x="416" y="57" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <text x="176" y="70" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 1</text>
+            <text x="324" y="70" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#fff">≤51 nt</text>
+            <text x="472" y="70" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 2</text>
+
+            <!-- Species C -->
+            <text x="12" y="106" dominant-baseline="central" font-size="14" font-weight="600" fill="#475569">Species C</text>
+            <line x1="232" y1="106" x2="292" y2="106" stroke="#94a3b8" stroke-width="3.5"/>
+            <line x1="356" y1="106" x2="416" y2="106" stroke="#94a3b8" stroke-width="3.5"/>
+            <rect x="120" y="93" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <rect x="292" y="91" width="64" height="30" rx="6" fill="#f97316"/>
+            <rect x="416" y="93" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <text x="176" y="106" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 1</text>
+            <text x="324" y="106" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#fff">≤51 nt</text>
+            <text x="472" y="106" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 2</text>
+
+            <!-- Target model -->
+            <text x="12" y="168" dominant-baseline="central" font-size="14" font-weight="600" fill="#0F2A4A">Target model</text>
+            <line x1="232" y1="168" x2="416" y2="168" stroke="#94a3b8" stroke-width="3.5"/>
+            <rect x="120" y="155" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <rect x="416" y="155" width="112" height="26" rx="6" fill="#0F2A4A"/>
+            <text x="176" y="168" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 1</text>
+            <text x="472" y="168" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">Exon 2</text>
+            <rect data-on="1 2 3 4" x="292" y="153" width="64" height="30" rx="6" fill="#ffffff" stroke="#f97316" stroke-width="1.8" stroke-dasharray="5 3.5"/>
+            <text data-on="2 3 4" x="324" y="168" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="#c2410c">?</text>
+            <text data-on="1" x="324" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">missing</text>
+            <text data-on="2" x="324" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">expected splice junction</text>
+            <rect data-on="2" class="blink" x="282" y="148" width="84" height="40" rx="9" fill="none" stroke="#f97316" stroke-width="2"/>
+            <g data-on="5">
+              <rect x="292" y="153" width="64" height="30" rx="6" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
+              <text x="324" y="168" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#fff">24 nt</text>
+            </g>
+            <rect data-on="5" x="282" y="148" width="84" height="40" rx="9" fill="none" stroke="#14b8a6" stroke-width="2"/>
+
+            <!-- Target locus panel -->
+            <rect x="10" y="200" width="580" height="208" rx="12" fill="#f8fafc" stroke="#dbe4ef"/>
+            <text data-on="1 2" x="24" y="221" font-size="10.5" font-weight="800" letter-spacing="0.6" fill="#64748b">TARGET LOCUS · ANNOTATED GENE MODEL</text>
+            <text data-on="3 4 5" x="24" y="221" font-size="10.5" font-weight="800" letter-spacing="0.6" fill="#64748b">TARGET LOCUS · RAW GENOMIC DNA BETWEEN FLANKING EXONS</text>
+
+            <!-- Steps 1–2: zoomed annotated model -->
+            <g data-on="1 2">
+              <line x1="180" y1="310" x2="420" y2="310" stroke="#94a3b8" stroke-width="4"/>
+              <rect x="60" y="286" width="120" height="48" rx="10" fill="#0F2A4A"/>
+              <rect x="420" y="286" width="120" height="48" rx="10" fill="#0F2A4A"/>
+              <rect x="252" y="286" width="96" height="48" rx="10" fill="#ffffff" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5"/>
+              <text x="120" y="310" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">Exon 1</text>
+              <text x="480" y="310" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#fff">Exon 2</text>
+              <text x="300" y="310" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="#c2410c">?</text>
+            </g>
+            <text data-on="1" x="300" y="372" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">The same short exon sits in all three orthologs — but not in the target model.</text>
+            <g data-on="2">
+              <rect class="blink" x="240" y="275" width="120" height="70" rx="14" fill="none" stroke="#f97316" stroke-width="2.2"/>
+              <text x="300" y="256" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#c2410c">expected splice junction</text>
+              <polygon points="292,279 308,279 300,290" fill="#f97316"/>
+              <text x="300" y="372" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">The target model joins Exon 1 straight to Exon 2, skipping the conserved exon (?)</text>
+            </g>
+
+            <!-- Steps 3–5: raw intron DNA -->
+            <rect data-on="3 4 5" x="24" y="276" width="64" height="34" rx="6" fill="#0F2A4A"/>
+            <rect data-on="3 4 5" x="512" y="276" width="64" height="34" rx="6" fill="#0F2A4A"/>
+            <text data-on="3 4 5" x="56" y="293" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="600" fill="#fff">Exon 1</text>
+            <text data-on="3 4 5" x="544" y="293" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="600" fill="#fff">Exon 2</text>
+            <rect data-on="3 4 5" x="88" y="276" width="424" height="34" rx="6" fill="#ffffff" stroke="#dbe4ef"/>
+
+            <!-- Step 4–5 highlight rects (behind sequence letters) -->
+            <rect data-on="4" x="191.2" y="272" width="163.2" height="42" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.8"/>
+            <rect data-on="4 5" x="177.6" y="272" width="13.6" height="42" rx="2" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.5"/>
+            <rect data-on="4 5" x="354.4" y="272" width="13.6" height="42" rx="2" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.5"/>
+            <rect data-on="5" x="191.2" y="272" width="163.2" height="42" rx="4" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
+
+            <!-- Sequence letters: 5' GT (donor) ... AG (acceptor) | 24-nt microexon | GT (donor) ... AG (acceptor) 3' -->
+            <g data-on="3 4 5">
+              <text class="mono" x="96" y="293" dominant-baseline="central" font-size="10.5" fill="#475569" textLength="95.2" lengthAdjust="spacing">GTATCGTTAGCAAG</text>
+              <text class="mono mexa-mexseq" x="191.2" y="293" dominant-baseline="central" font-size="10.5" textLength="163.2" lengthAdjust="spacing">GCTGCTTCAAGTCGCATGGACTTC</text>
+              <text class="mono" x="354.4" y="293" dominant-baseline="central" font-size="10.5" fill="#475569" textLength="149.6" lengthAdjust="spacing">GTTCAGTTACGATGCATGCAAG</text>
+            </g>
+
+            <!-- Step 3 scanning beam -->
+            <rect data-on="3" class="mexa-beam" x="0" y="271" width="32" height="44" rx="5" fill="url(#mexaBeamGrad)"/>
+
+            <!-- Step 4–5 splice site labels -->
+            <g data-on="4 5">
+              <text x="184.4" y="263" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0f766e">AG <tspan font-weight="600" fill="#475569">acceptor</tspan></text>
+              <text x="361.2" y="263" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0f766e">GT <tspan font-weight="600" fill="#475569">donor</tspan></text>
+            </g>
+
+            <!-- Step 3 note -->
+            <text data-on="3" x="300" y="351" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#0f766e">Searching the raw intron for an AG–[exon]–GT copy…</text>
+
+            <!-- Step 4 badges -->
+            <g data-on="4">
+              <rect x="88" y="336" width="186" height="30" rx="15" fill="#ecfdfa" stroke="#99f6e4"/>
+              <text x="181" y="351" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0f766e">24 nt = 3n · in-frame</text>
+              <rect x="286" y="336" width="218" height="30" rx="15" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="298" y="345" font-size="9.5" font-weight="700" fill="#64748b">match score (≥ 0.5)</text>
+              <text x="492" y="345" text-anchor="end" font-size="11" font-weight="700" fill="#0f766e">0.86</text>
+              <rect x="298" y="352" width="194" height="5" rx="2.5" fill="#e2e8f0"/>
+              <rect class="mexa-scorefill" x="298" y="352" width="194" height="5" rx="2.5" fill="#14b8a6"/>
+              <line x1="395" y1="349" x2="395" y2="360" stroke="#94a3b8" stroke-width="1.2"/>
+              <text x="300" y="386" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#0f766e">AG | GT splice sites · no stop codon · similar peptide</text>
+            </g>
+
+            <!-- Step 5 badge -->
+            <g data-on="5">
+              <rect x="170" y="336" width="260" height="30" rx="15" fill="#ecfdfa" stroke="#5eead4"/>
+              <text x="300" y="351" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0f766e">✓ GFF3 · CDS · protein</text>
+              <text x="300" y="386" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#0f766e">Recovered microexon inserted into the target gene model</text>
+            </g>
+          </svg>
+        </div>
+        <div class="mexa-track" aria-hidden="true"><span></span></div>
+      </div>
+      <p class="mexa-caption">Calls are proposals to verify with RNA-seq, cDNA, or another annotation.</p>
       <div class="figures">
         <figure>
           <a href="mexverify_workflow.png" aria-label="Open full-size MEXverify 2.0 workflow figure">
@@ -728,6 +971,60 @@ bash example/check.sh example_out</code></pre>
     });
     pre.appendChild(btn);
   });
+})();
+</script>
+<script>
+(function () {
+  var card = document.getElementById("how");
+  if (!card) return;
+  var pills = card.querySelectorAll(".mexa-pill");
+  var toggle = document.getElementById("mexa-toggle");
+  var live = document.getElementById("mexa-live");
+  var noEl = document.getElementById("mexa-no");
+  var barEl = card.querySelector(".mexa-track span");
+  var total = pills.length;
+  var DUR = 3500;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var cur = 1, playing = !reduce, elapsed = 0, last = 0, raf = 0;
+
+  function render() {
+    card.setAttribute("data-step", String(cur));
+    for (var i = 0; i < total; i++) {
+      if (parseInt(pills[i].getAttribute("data-goto"), 10) === cur) pills[i].setAttribute("aria-current", "step");
+      else pills[i].removeAttribute("aria-current");
+    }
+    noEl.textContent = "Step " + cur + " of " + total;
+    barEl.style.width = Math.min(100, (elapsed / DUR) * 100) + "%";
+    live.setAttribute("aria-live", playing ? "off" : "polite");
+    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+  }
+  function frame(ts) {
+    raf = 0;
+    if (!playing) return;
+    if (!last) last = ts;
+    elapsed += Math.min(ts - last, 250);
+    last = ts;
+    if (elapsed >= DUR) { go(cur === total ? 1 : cur + 1); return; }
+    barEl.style.width = (elapsed / DUR * 100) + "%";
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (playing && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function pause() { playing = false; if (raf) cancelAnimationFrame(raf); raf = 0; render(); }
+  function go(n) {
+    cur = n; elapsed = 0; last = 0;
+    render();
+    if (playing) start();
+  }
+  for (var j = 0; j < total; j++) {
+    pills[j].addEventListener("click", function () { go(parseInt(this.getAttribute("data-goto"), 10)); });
+  }
+  toggle.addEventListener("click", function () {
+    if (playing) pause();
+    else { playing = true; last = 0; render(); start(); }
+  });
+  render();
+  if (playing) start();
 })();
 </script>
 </body>

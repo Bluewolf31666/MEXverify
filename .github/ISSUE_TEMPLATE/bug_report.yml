@@ -1,0 +1,53 @@
+name: Bug report
+description: Report a bug or unexpected result in MEXverify
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: MEXverify version
+      description: Which version are you using? (`mexverify --version`, or the version in `run_info.tsv`)
+      placeholder: "2.0.0, 1.0.2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Install method
+      description: How did you install MEXverify?
+      options:
+        - pip / PyPI
+        - conda / Bioconda
+        - Source / GitHub
+        - Docker
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: OS & Python version
+      placeholder: "Ubuntu 22.04, Python 3.11"
+    validations:
+      required: false
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command run
+      description: The exact command you ran, including the input files or options you used.
+      render: shell
+      placeholder: "mexverify discover ..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Error log or unexpected output
+      description: Paste the full error message or log, or the output that surprised you, and say what you expected instead.
+    validations:
+      required: true

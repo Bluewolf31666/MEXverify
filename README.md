@@ -515,6 +515,10 @@ MEXverify is described in:
 
 > Choi HH (2026). MEXverify: genome-level detection of missing microexons in plant transcription factor annotations. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12212612/v1.
 
+The 24-species study of short exons ([`paper3/`](paper3)) is described in:
+
+> Choi HH (2026). Short exons skipped by gene models in plants and animals: frequent annotation errors and wide variation among species. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12240112/v1.
+
 To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub).
 
 ## License

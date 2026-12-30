@@ -251,16 +251,17 @@ p { margin: 0 0 1em; }
 .notice p { margin: 0; }
 
 /* Feature cards */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .card {
+  display: flex; flex-direction: column;
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px 22px 20px; box-shadow: 0 1px 2px rgba(15, 42, 74, .04);
+  padding: 22px; box-shadow: 0 1px 2px rgba(15, 42, 74, .04);
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .card:hover { border-color: #cbd5e1; box-shadow: var(--shadow); }
-.card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.card-head code.cmd { font-family: var(--mono); font-size: .95rem; font-weight: 700; color: var(--navy); background: var(--bg-soft-2); padding: 3px 9px; border-radius: 7px; }
-.tag { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.card-head { display: flex; align-items: center; gap: 10px; row-gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-head code.cmd { display: inline-flex; align-items: center; min-height: 28px; font-family: var(--mono); font-size: .95rem; font-weight: 700; line-height: 1.2; color: var(--navy); background: var(--bg-soft-2); padding: 4px 10px; border-radius: 7px; }
+.tag { display: inline-flex; align-items: center; min-height: 28px; font-size: .72rem; font-weight: 800; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
 .tag-core { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #c6f3ec; }
 .tag-opt { background: #eef2ff; color: #3730a3; border: 1px solid #dbe1ff; }
 .tag-sep { background: var(--orange-soft); color: #9a3412; border: 1px solid #fed7aa; }
@@ -282,7 +283,7 @@ pre code { font-family: inherit; background: none; padding: 0; color: inherit; f
 }
 .copy-btn:hover { background: rgba(255, 255, 255, .18); }
 .copy-btn.copied { color: #5eead4; border-color: rgba(94, 234, 212, .6); }
-code { font-family: var(--mono); font-size: .88em; background: var(--bg-soft-2); color: var(--navy); padding: 1px 6px; border-radius: 5px; word-break: break-word; }
+code { font-family: var(--mono); font-size: .88em; line-height: 1.25; background: var(--bg-soft-2); color: var(--navy); padding: 1px 3px; border-radius: 4px; word-break: break-word; }
 pre code { word-break: normal; }
 
 /* Stats */

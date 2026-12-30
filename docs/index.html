@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEXverify — Genome-level detection of missing microexons</title>
-<meta name="description" content="Open-source Python tool for genome-level detection of missing microexons in plant and animal gene annotations. Install: pip install mexverify">
+<meta name="description" content="Open-source Python tool for genome-level detection of missing microexons in plant and animal gene annotations. Version 2.1.0 adds grade-alignments, support grades and cannot_judge.tsv. pip install mexverify">
 <meta name="author" content="Hyeon Ho Choi">
 <meta name="keywords" content="MEXverify, microexon, missing exon, genome annotation, splice junction, RNA-seq, transcription factor, plant genomics, animal genomics, bioinformatics, Python, AGPL-3.0">
 <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MEXverify">
 <meta property="og:title" content="MEXverify — Genome-level detection of missing microexons">
-<meta property="og:description" content="Find short coding exons missing from gene annotations — in gene families or all genes, in plants and animals. Version 2.0.0, pip install mexverify.">
+<meta property="og:description" content="Find short coding exons missing from gene annotations — in gene families or all genes, in plants and animals. Version 2.1.0: grade-alignments, support grades, cannot_judge.tsv. pip install mexverify.">
 <meta property="og:url" content="https://bluewolf31666.github.io/MEXverify/">
 <meta property="og:image" content="https://bluewolf31666.github.io/MEXverify/assets/mexverify-banner.png">
 <meta property="og:image:width" content="1280">
@@ -27,7 +27,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MEXverify — Genome-level detection of missing microexons">
-<meta name="twitter:description" content="Find short coding exons missing from gene annotations — in gene families or all genes, in plants and animals. Version 2.0.0, pip install mexverify.">
+<meta name="twitter:description" content="Find short coding exons missing from gene annotations — in gene families or all genes, in plants and animals. Version 2.1.0: grade-alignments, support grades, cannot_judge.tsv. pip install mexverify.">
 <meta name="twitter:image" content="https://bluewolf31666.github.io/MEXverify/assets/mexverify-banner.png">
 <meta name="twitter:image:alt" content="MEXverify banner: Find and verify missing microexons">
 
@@ -45,21 +45,22 @@
       "name": "MEXverify",
       "alternateName": "mexverify",
       "description": "Genome-level detection of missing short exons (microexons) in gene annotations, for gene families or all genes of plants and animals.",
-      "version": "2.0.0",
-      "softwareVersion": "2.0.0",
+      "version": "2.1.0",
+      "softwareVersion": "2.1.0",
       "license": "AGPL-3.0-only",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python >= 3.9",
       "operatingSystem": "Linux",
       "codeRepository": "https://github.com/Bluewolf31666/MEXverify",
-      "downloadUrl": "https://pypi.org/project/mexverify/2.0.0/",
-      "installUrl": "https://pypi.org/project/mexverify/2.0.0/",
+      "downloadUrl": "https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0",
+      "installUrl": "https://pypi.org/project/mexverify/",
       "url": "https://bluewolf31666.github.io/MEXverify/",
       "image": "https://bluewolf31666.github.io/MEXverify/assets/mexverify-banner.png",
-      "datePublished": "2026-12-25",
-      "identifier": "10.5281/zenodo.25619144",
+      "datePublished": "2026-12-30",
+      "identifier": "https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0",
       "sameAs": [
         "https://pypi.org/project/mexverify/",
+        "https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0",
         "https://doi.org/10.5281/zenodo.25619144",
         "https://doi.org/10.5281/zenodo.25525112"
       ],
@@ -80,13 +81,13 @@
       "@type": "SoftwareApplication",
       "@id": "https://bluewolf31666.github.io/MEXverify/#application",
       "name": "MEXverify",
-      "softwareVersion": "2.0.0",
+      "softwareVersion": "2.1.0",
       "description": "Open-source command-line tool that finds and verifies short coding exons missing from gene models, in plants and animals.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Bioinformatics",
       "operatingSystem": "Linux",
-      "downloadUrl": "https://pypi.org/project/mexverify/2.0.0/",
-      "installUrl": "https://pypi.org/project/mexverify/2.0.0/",
+      "downloadUrl": "https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0",
+      "installUrl": "https://pypi.org/project/mexverify/",
       "license": "AGPL-3.0-only",
       "isAccessibleForFree": true,
       "offers": {
@@ -105,7 +106,8 @@
       },
       "sameAs": [
         "https://github.com/Bluewolf31666/MEXverify",
-        "https://pypi.org/project/mexverify/2.0.0/",
+        "https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0",
+        "https://pypi.org/project/mexverify/",
         "https://doi.org/10.5281/zenodo.25619144"
       ]
     },
@@ -430,6 +432,18 @@ blockquote.cite p { margin: 0; }
   .mexa-stage { padding: 0; border-radius: 0; border-left: 0; border-right: 0; }
 }
 
+
+/* Paper 2 (v2.0.0) notice */
+.notice.paper2 { background: var(--teal-soft); border-color: #99f6e4; border-left-color: var(--teal); color: #134e4a; }
+.notice.paper2 strong { color: #0f766e; }
+.tag-new { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
+
+/* grade-alignments walkthrough (2.1.0) */
+#grade-demo .grd-fill { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1s cubic-bezier(.2,.7,.2,1) .3s; }
+#grade-demo[data-step="4"] .grd-fill,
+#grade-demo[data-step="5"] .grd-fill { transform: scaleX(1); }
+#grade-demo .grd-ring { filter: drop-shadow(0 0 5px rgba(20, 184, 166, .45)); }
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 44px; }
@@ -467,6 +481,7 @@ blockquote.cite p { margin: 0; }
     </a>
     <nav class="main-nav" aria-label="Main">
       <a href="#overview">Overview</a>
+      <a href="#whats-new">What's new in 2.1</a>
       <a href="#features">Commands</a>
       <a href="#benchmarks">Benchmarks</a>
       <a href="#install">Install</a>
@@ -482,7 +497,7 @@ blockquote.cite p { margin: 0; }
   <section class="hero" id="top">
     <div class="container hero-inner">
       <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>v2.0.0 · Plants &amp; animals · All genes</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>v2.1.0 · Plants &amp; animals · All genes · Support grades</p>
         <h1>MEXverify</h1>
         <p class="tagline">Genome-level detection of missing microexons</p>
         <p class="lead">Find short coding exons (≤ 51 nt by default) that are missing from gene models — in chosen gene families or in all genes, in plants and animals.</p>
@@ -490,6 +505,7 @@ blockquote.cite p { margin: 0; }
           <a class="btn btn-primary" href="#install">pip install mexverify</a>
           <a class="btn btn-secondary" href="https://github.com/Bluewolf31666/MEXverify" rel="noopener">GitHub repository ↗</a>
           <a class="btn btn-secondary" href="https://doi.org/10.21203/rs.3.rs-12212612/v1" rel="noopener">Preprint ↗</a>
+          <a class="btn btn-secondary" href="#whats-new">What's new in 2.1.0 ↓</a>
         </div>
         <ul class="facts">
           <li>Python ≥ 3.9</li>
@@ -504,6 +520,15 @@ blockquote.cite p { margin: 0; }
     </div>
   </section>
 
+  <!-- Paper 2 (v2.0.0) preservation notice -->
+  <div class="container">
+    <div class="notice paper2" role="note" aria-label="Paper 2 (v2.0.0) preservation notice" style="margin-top:28px">
+      <div>
+        <p><strong>📄 Looking for Paper 2 (MEXverify v2.0.0)?</strong> This page describes <strong>MEXverify 2.1.0</strong>. The exact code, figures and workflow schematic behind the MEXverify preprint (<em>MEXverify: genome-level detection of missing microexons in plant transcription factor annotations</em>) are preserved at tag <a href="https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0" rel="noopener">v2.0.0</a> — <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png" rel="noopener">v2.0.0 workflow schematic</a> · <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/README.md" rel="noopener">v2.0.0 README</a> — and archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.25619144" rel="noopener">10.5281/zenodo.25619144</a>. With the default settings, 2.1.0 <code>discover</code> gives the same calls and repaired models as 2.0.0.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Overview -->
   <section id="overview">
     <div class="container">
@@ -515,7 +540,7 @@ blockquote.cite p { margin: 0; }
 
       <div class="notice" role="note" aria-label="Version 1.0.x notice">
         <div>
-          <p><strong>Looking for the 1.0.x version used in the nine-species plant TF study?</strong> This site describes <strong>MEXverify 2.0.0</strong> (plants and animals, all genes). The original 1.0.x code, README and workflow diagram remain permanently available at tag <a href="https://github.com/Bluewolf31666/MEXverify/tree/v1.0.0" rel="noopener">v1.0.0</a> (Zenodo <a href="https://doi.org/10.5281/zenodo.25525112" rel="noopener">10.5281/zenodo.25525112</a>) and the final 1.0.x patch <a href="https://github.com/Bluewolf31666/MEXverify/tree/v1.0.2" rel="noopener">v1.0.2</a>. In 2.0.0, <code>--splice off --search pooled</code> reproduces 1.0.2 results.</p>
+          <p><strong>Looking for the 1.0.x version used in the nine-species plant TF study?</strong> This site describes <strong>MEXverify 2.1.0</strong> (plants and animals, all genes). The original 1.0.x code, README and workflow diagram remain permanently available at tag <a href="https://github.com/Bluewolf31666/MEXverify/tree/v1.0.0" rel="noopener">v1.0.0</a> (Zenodo <a href="https://doi.org/10.5281/zenodo.25525112" rel="noopener">10.5281/zenodo.25525112</a>) and the final 1.0.x patch <a href="https://github.com/Bluewolf31666/MEXverify/tree/v1.0.2" rel="noopener">v1.0.2</a>. In 2.x, <code>--splice off --search pooled</code> reproduces 1.0.2 results.</p>
         </div>
       </div>
     </div>
@@ -526,8 +551,8 @@ blockquote.cite p { margin: 0; }
     <div class="container">
       <div class="section-head">
         <p class="kicker">Commands</p>
-        <h2>Four focused commands</h2>
-        <p>Start with <code>discover</code> or <code>pairs</code>. Add RNA-seq splice-junction evidence with <code>rna</code>, or run the locus-by-locus AP2/ERF check with <code>locus</code>.</p>
+        <h2>Five focused commands</h2>
+        <p>Start with <code>discover</code> or <code>pairs</code>; in 2.1.0, <code>grade-alignments</code> grades miniprot or Spaln alignments you made yourself. Add RNA-seq splice-junction evidence with <code>rna</code>, or run the locus-by-locus AP2/ERF check with <code>locus</code>.</p>
       </div>
 
       <div class="grid-2">
@@ -557,6 +582,18 @@ blockquote.cite p { margin: 0; }
 
         <article class="card">
           <div class="card-head">
+            <code class="cmd">mexverify grade-alignments</code>
+            <span class="tag tag-new">New in 2.1</span>
+          </div>
+          <p>Reads miniprot or Spaln alignments that you made yourself (proteins of related species against the target genome) and lists the short exons missing from your annotation, graded by the number of relatives that support each one: <code>strong</code> (3+), <code>weak</code> (2), <code>single</code> (1) or <code>cannot_judge</code>. No aligner is run and nothing is downloaded.</p>
+          <pre><code>mexverify grade-alignments --species target \
+    --genome target.fa --gff target.gff3 \
+    --alignments alignments.tsv \
+    --out aligned_exons.tsv --missing out/missing.tsv</code></pre>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
             <code class="cmd">mexverify rna</code>
             <span class="tag tag-opt">Optional</span>
           </div>
@@ -576,6 +613,333 @@ blockquote.cite p { margin: 0; }
     --preset AP2-VYL --config presets/paper.env</code></pre>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- What's New in 2.1.0 -->
+  <section id="whats-new">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">New in 2.1.0 · 2026-12-30</p>
+        <h2>What's new in 2.1.0 — grade protein alignments, grade every call</h2>
+        <p>Released 2026-12-30. <strong>With the default settings, <code>discover</code> gives the same calls and the same repaired models as 2.0.0.</strong> Four columns are new, and so is one file, <code>cannot_judge.tsv</code>. There are no new dependencies, and nothing is downloaded. Paper 2 (v2.0.0) results and workflow below are unchanged and labeled v2.0.0.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <code class="cmd">mexverify grade-alignments</code>
+            <span class="tag tag-new">New in 2.1</span>
+          </div>
+          <p>Reads the user's own <strong>miniprot</strong> or <strong>Spaln</strong> alignments of related species' proteins and grades the short exons missing from an annotation by the number of relatives that support them: <code>strong</code> (3 or more), <code>weak</code> (2), <code>single</code> (1) or <code>cannot_judge</code>. No aligner is run and no exon is dropped for its grade. The table can be read by <code>rna</code>.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <code class="cmd">support_grade</code>
+            <span class="tag tag-core">2 new columns</span>
+          </div>
+          <p><code>missing.tsv</code> gains <code>n_support</code> (species with the exon, without the target) and <code>support_grade</code> (<code>strong</code> 3 or more, <code>weak</code> 2, <code>single</code> 1) for every <code>discover</code> call. They follow <code>confidence</code>; with the optional evidence columns they come before those.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <code class="cmd">cannot_judge.tsv</code>
+            <span class="tag tag-sep">new file</span>
+          </div>
+          <p>Lists transcripts with orthologues in fewer than <code>--min-species</code> species and no row in <code>missing.tsv</code> — no call there does not mean the model is complete. <code>species_summary.tsv</code> adds two columns at the end: <code>missing_exons_not_strong</code> (calls graded <code>weak</code> or <code>single</code>) and <code>cannot_judge</code>.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <code class="cmd">discover --relaxed</code>
+            <span class="tag tag-opt">off by default</span>
+          </div>
+          <p>Short for <code>--min-species 2 --max-len-diff 0.2</code>. Adds calls from exons shared by two species and exons whose length differs from the partner's by up to 20%. In seven vertebrates the added calls were 67 of 158 (42%) confirmed in structured and 94 of 191 (49%) in disordered regions, with 0 of 457 decoys. Use it when you can check calls with RNA.</p>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead>
+            <tr><th scope="col">Support grade (v2.1.0)</th><th scope="col">Rule</th><th scope="col">RNA-confirmed in 4 new species</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>strong</code></td><td>3 or more relatives support the exon</td><td>109 of 152 (72%)</td></tr>
+            <tr><td><code>weak</code></td><td>2 relatives support the exon</td><td>32 of 79 (41%)</td></tr>
+            <tr><td><code>single</code></td><td>1 relative supports the exon</td><td>49 of 219 (22%)</td></tr>
+            <tr><td><code>cannot_judge</code></td><td>1–2 relatives have it, fewer than 3 have a model across this intron</td><td>22 of 46 (48%)</td></tr>
+            <tr><td>Decoy exons</td><td>scrambled controls</td><td>0 of 314</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Cucumber, peach, a firefly and an apple snail; Spaln alignments alone, five relatives and 10 RNA-seq samples each; cut-offs fixed before the RNA result was seen. <strong>Do not use the grade as a filter</strong> — nothing is left out of the table; check <code>weak</code> and <code>single</code> calls with <code>mexverify rna</code>. <code>cannot_judge</code> does not mean wrong.</p>
+
+      <h3 style="margin-top:34px">Interactive: how <code>grade-alignments</code> and support grades work</h3>
+      <p style="color:var(--slate);margin-top:6px">Press the numbered steps, or Play/Pause / Prev / Next, to walk through the 2.1.0 flow.</p>
+
+      <div class="mexa-card" id="grade-demo" data-step="1" style="margin-top:14px">
+        <div class="mexa-bar">
+          <div class="mexa-pills" role="group" aria-label="grade-alignments walkthrough steps">
+            <button type="button" class="mexa-pill" data-goto="1" aria-current="step" aria-label="Step 1: Align relatives' proteins">1</button>
+            <button type="button" class="mexa-pill" data-goto="2" aria-label="Step 2: Run mexverify grade-alignments">2</button>
+            <button type="button" class="mexa-pill" data-goto="3" aria-label="Step 3: Exon support bars light up">3</button>
+            <button type="button" class="mexa-pill" data-goto="4" aria-label="Step 4: Support grade and RNA confirmation">4</button>
+            <button type="button" class="mexa-pill" data-goto="5" aria-label="Step 5: Grade, do not filter">5</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="mexa-toggle" id="grd-prev" aria-label="Previous step" style="min-width:64px">‹ Prev</button>
+            <button type="button" class="mexa-toggle" id="grd-toggle" aria-label="Pause animation">Pause</button>
+            <button type="button" class="mexa-toggle" id="grd-next" aria-label="Next step" style="min-width:64px">Next ›</button>
+          </div>
+        </div>
+        <div class="mexa-head">
+          <span class="mexa-no" id="grd-no">Step 1 of 5 · v2.1.0 grade-alignments</span>
+          <div class="mexa-msgs" id="grd-live" aria-live="off">
+            <div class="mexa-msg" data-msg="1">
+              <h3>1. Align relatives' proteins</h3>
+              <p>You run <code>miniprot</code> or <code>Spaln</code> once per relative — each relative's proteins against the target genome. Use at least three close relatives with good annotations.</p>
+            </div>
+            <div class="mexa-msg" data-msg="2">
+              <h3>2. Grade with <code>mexverify grade-alignments</code></h3>
+              <p>List the alignment files in <code>alignments.tsv</code>. The command lists short exons missing from your annotation, counts the relatives that support each one, and writes <code>aligned_exons.tsv</code>. It does not run an aligner, downloads nothing, and drops no exon for its grade.</p>
+            </div>
+            <div class="mexa-msg" data-msg="3">
+              <h3>3. Exon support bars light up</h3>
+              <p>Each exon shows how many relatives support it: 3 or more → <code>strong</code>, 2 → <code>weak</code>, 1 → <code>single</code>. With fewer than three models across the intron the grade is <code>cannot_judge</code>.</p>
+            </div>
+            <div class="mexa-msg" data-msg="4">
+              <h3>4. What a grade means — RNA confirmation</h3>
+              <p>Four new species (cucumber, peach, a firefly, an apple snail; Spaln, five relatives each): RNA confirmed <code>strong</code> 109/152 (72%), <code>weak</code> 32/79 (41%), <code>single</code> 49/219 (22%) and <code>cannot_judge</code> 22/46 (48%). Decoys: 0 of 314.</p>
+            </div>
+            <div class="mexa-msg" data-msg="5">
+              <h3>5. Grade — don't filter</h3>
+              <p>Nothing is discarded for its grade. Check <code>weak</code> and <code>single</code> calls with <code>mexverify rna</code>; <code>cannot_judge</code> does not mean wrong (48% confirmed). These are v2.1.0 test numbers — Paper 2 (v2.0.0) results are unchanged.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mexa-stage">
+          <svg class="mexa-svg" viewBox="0 0 600 452" role="img" aria-labelledby="grd-svg-title">
+            <title id="grd-svg-title">Animated five-step diagram of MEXverify 2.1.0 grade-alignments: align relatives' proteins with miniprot or Spaln, run mexverify grade-alignments, exon support bars light up for 3+ relatives (strong), 2 (weak), 1 (single) and under 3 orthologues (cannot_judge), then RNA confirmation 72%, 41%, 22%, 48% and a reminder to grade without filtering.</title>
+            <defs>
+              <linearGradient id="grdBeam" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#14b8a6" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#14b8a6" stop-opacity="0.5"/>
+                <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Pipeline strip -->
+            <rect x="10" y="10" width="580" height="82" rx="12" fill="#ffffff" stroke="#dbe4ef"/>
+            <rect x="20" y="20" width="116" height="62" rx="9" fill="#f8fafc" stroke="#dbe4ef"/>
+            <text x="78" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0F2A4A">RELATIVES</text>
+            <text x="78" y="55" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">proteins · 3+ close</text>
+            <text x="78" y="70" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">relatives</text>
+            <path d="M138 51 L154 51 M148 46 L155 51 L148 56" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="158" y="20" width="112" height="62" rx="9" fill="#f8fafc" stroke="#dbe4ef"/>
+            <text x="214" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0F2A4A">ALIGNER</text>
+            <text x="214" y="57" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#0f766e">miniprot / Spaln</text>
+            <text x="214" y="71" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">you run it · 1 per relative</text>
+            <path d="M272 51 L296 51 M290 46 L297 51 L290 56" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="283" y="40" text-anchor="middle" font-size="7.5" font-weight="700" fill="#64748b">rel*.gff3</text>
+
+            <rect x="300" y="20" width="162" height="62" rx="9" fill="#0F2A4A"/>
+            <text x="381" y="44" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#fff">mexverify</text>
+            <text x="381" y="60" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#5eead4">grade-alignments</text>
+            <path d="M464 51 L486 51 M480 46 L487 51 L480 56" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="490" y="20" width="90" height="62" rx="9" fill="#f8fafc" stroke="#dbe4ef"/>
+            <text x="535" y="40" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#0F2A4A">aligned_exons</text>
+            <text x="535" y="52" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#0F2A4A">.tsv</text>
+            <text x="535" y="70" text-anchor="middle" font-size="9" font-weight="600" fill="#0f766e">n_support · grade</text>
+
+            <!-- Step highlight rings on pipeline -->
+            <rect data-on="1" class="grd-ring" x="16" y="16" width="260" height="70" rx="12" fill="none" stroke="#14b8a6" stroke-width="2"/>
+            <rect data-on="2" class="grd-ring" x="296" y="16" width="170" height="70" rx="12" fill="none" stroke="#14b8a6" stroke-width="2"/>
+            <rect data-on="3 4 5" class="grd-ring" x="486" y="16" width="98" height="70" rx="12" fill="none" stroke="#14b8a6" stroke-width="2"/>
+
+            <!-- Main panel -->
+            <rect x="10" y="100" width="580" height="344" rx="12" fill="#f8fafc" stroke="#dbe4ef"/>
+
+            <!-- STEP 1 -->
+            <g data-on="1">
+              <text x="24" y="124" font-size="10.5" font-weight="800" letter-spacing=".5" fill="#64748b">STEP 1 · ALIGN EACH RELATIVE'S PROTEINS (YOU RUN THE ALIGNER)</text>
+              <rect x="24" y="138" width="186" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="36" y="158" font-size="11" font-weight="600" fill="#0F2A4A">Relative 1 · proteins (FASTA)</text>
+              <rect x="24" y="178" width="186" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="36" y="198" font-size="11" font-weight="600" fill="#0F2A4A">Relative 2 · proteins (FASTA)</text>
+              <rect x="24" y="218" width="186" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="36" y="238" font-size="11" font-weight="600" fill="#0F2A4A">Relative 3 · proteins (FASTA)</text>
+              <rect x="24" y="258" width="186" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="36" y="278" font-size="11" font-weight="600" fill="#0F2A4A">Relative 4 · proteins (FASTA)</text>
+
+              <path d="M210 154 L224 154 M218 149 L225 154 L218 159 M210 194 L224 194 M218 189 L225 194 L218 199 M210 234 L224 234 M218 229 L225 234 L218 239 M210 274 L224 274 M218 269 L225 274 L218 279" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="226" y="186" width="110" height="80" rx="10" fill="#ecfdfa" stroke="#99f6e4"/>
+              <text x="281" y="206" text-anchor="middle" font-size="9" font-weight="800" letter-spacing=".5" fill="#0f766e">ALIGNER</text>
+              <text x="281" y="224" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F2A4A">miniprot</text>
+              <text x="281" y="238" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">or</text>
+              <text x="281" y="252" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F2A4A">Spaln</text>
+
+              <path d="M336 154 L350 154 M344 149 L351 154 L344 159 M336 194 L350 194 M344 189 L351 194 L344 199 M336 234 L350 234 M344 229 L351 234 L344 239 M336 274 L350 274 M344 269 L351 274 L344 279" fill="none" stroke="#14b8a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="352" y="138" width="224" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="364" y="158" class="mono" font-size="10.5" font-weight="700" fill="#0f766e">relative1.gff3</text>
+              <rect x="352" y="178" width="224" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="364" y="198" class="mono" font-size="10.5" font-weight="700" fill="#0f766e">relative2.gff3</text>
+              <rect x="352" y="218" width="224" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="364" y="238" class="mono" font-size="10.5" font-weight="700" fill="#0f766e">relative3.gff3</text>
+              <rect x="352" y="258" width="224" height="32" rx="8" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="364" y="278" class="mono" font-size="10.5" font-weight="700" fill="#0f766e">relative4.gff3</text>
+
+              <rect x="24" y="306" width="552" height="122" rx="10" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="40" y="328" font-size="11" font-weight="800" fill="#0F2A4A">Example — one run per relative</text>
+              <text x="40" y="348" class="mono" font-size="10" fill="#0f766e">miniprot --gff target.fa relative1.faa &gt; relative1.gff3</text>
+              <text x="40" y="366" class="mono" font-size="10" fill="#0f766e">spaln -W -KP target.fa</text>
+              <text x="40" y="382" class="mono" font-size="10" fill="#0f766e">spaln -Q7 -O0 -d target relative1.faa &gt; relative1.gff3</text>
+              <text x="40" y="402" font-size="10.5" fill="#475569">Use at least three close relatives with good annotations.</text>
+              <text x="40" y="418" font-size="10.5" fill="#475569">MEXverify does not run the aligner and downloads nothing.</text>
+            </g>
+
+            <!-- STEP 2 -->
+            <g data-on="2">
+              <text x="24" y="124" font-size="10.5" font-weight="800" letter-spacing=".5" fill="#64748b">STEP 2 · GRADE THE ALIGNMENTS YOU MADE</text>
+              <rect x="24" y="136" width="552" height="92" rx="10" fill="#0b1f36" stroke="#0a1a2e"/>
+              <text x="40" y="160" class="mono" font-size="10.5" fill="#5eead4">mexverify grade-alignments --species target \</text>
+              <text x="52" y="178" class="mono" font-size="10.5" fill="#e2e8f0">--genome target.fa --gff target.gff3 \</text>
+              <text x="52" y="196" class="mono" font-size="10.5" fill="#e2e8f0">--alignments alignments.tsv --out aligned_exons.tsv \</text>
+              <text x="52" y="214" class="mono" font-size="10.5" fill="#e2e8f0">--missing out/missing.tsv</text>
+
+              <rect x="24" y="240" width="250" height="88" rx="9" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="36" y="260" class="mono" font-size="11" font-weight="700" fill="#0F2A4A">alignments.tsv</text>
+              <text x="36" y="280" class="mono" font-size="9.5" fill="#475569">relative1   relative1.gff3</text>
+              <text x="36" y="296" class="mono" font-size="9.5" fill="#475569">relative2   relative2.gff3</text>
+              <text x="36" y="312" class="mono" font-size="9.5" fill="#475569">relative3   relative3.gff3</text>
+
+              <path d="M278 284 L300 284 M294 279 L301 284 L294 289" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="304" y="240" width="272" height="88" rx="9" fill="#ffffff" stroke="#dbe4ef"/>
+              <text x="316" y="260" class="mono" font-size="11" font-weight="700" fill="#0F2A4A">aligned_exons.tsv</text>
+              <text x="316" y="277" font-size="8.5" font-weight="800" fill="#64748b">EXON</text>
+              <text x="438" y="277" font-size="8.5" font-weight="800" fill="#64748b">N_SUPPORT</text>
+              <text x="500" y="277" font-size="8.5" font-weight="800" fill="#64748b">GRADE</text>
+              <line x1="316" y1="282" x2="564" y2="282" stroke="#e2e8f0"/>
+              <text x="316" y="296" class="mono" font-size="9.5" fill="#0f172a">exon_1</text>
+              <text x="450" y="296" class="mono" font-size="9.5" fill="#0f172a">4</text>
+              <text x="500" y="296" font-size="9.5" font-weight="700" fill="#0f766e">strong</text>
+              <text x="316" y="309" class="mono" font-size="9.5" fill="#0f172a">exon_2</text>
+              <text x="450" y="309" class="mono" font-size="9.5" fill="#0f172a">2</text>
+              <text x="500" y="309" font-size="9.5" font-weight="700" fill="#0f766e">weak</text>
+              <text x="316" y="322" class="mono" font-size="9.5" fill="#0f172a">exon_3</text>
+              <text x="450" y="322" class="mono" font-size="9.5" fill="#0f172a">1</text>
+              <text x="500" y="322" font-size="9.5" font-weight="700" fill="#475569">single</text>
+              <text x="528" y="322" font-size="8" font-weight="700" fill="#9a3412">or cannot_judge</text>
+
+              <rect x="24" y="340" width="552" height="88" rx="9" fill="#ecfdfa" stroke="#99f6e4"/>
+              <text x="40" y="360" font-size="11" font-weight="800" fill="#0f766e">What it reads — and what it does not do</text>
+              <text x="40" y="379" font-size="10.5" fill="#134e4a">· Reads the alignments, target genome, GFF3 and (optional) missing.tsv · counts supporting relatives</text>
+              <text x="40" y="395" font-size="10.5" fill="#134e4a">· Does not run an aligner, does not download anything, drops no exon for its grade</text>
+              <text x="40" y="411" font-size="10.5" fill="#134e4a">· Read it with <tspan class="mono" font-weight="700">mexverify rna --missing aligned_exons.tsv</tspan></text>
+            </g>
+
+            <!-- STEPS 3-5: support bars -->
+            <g data-on="3 4 5">
+              <text data-on="3" x="24" y="122" font-size="10.5" font-weight="800" letter-spacing=".5" fill="#64748b">STEP 3 · COUNT THE RELATIVES THAT SUPPORT EACH EXON</text>
+              <text data-on="4" x="24" y="122" font-size="10.5" font-weight="800" letter-spacing=".4" fill="#64748b">STEP 4 · SUPPORT GRADE AND RNA CONFIRMATION (4 NEW SPECIES · SPALN · 5 RELATIVES)</text>
+              <text data-on="5" x="24" y="122" font-size="10.5" font-weight="800" letter-spacing=".5" fill="#64748b">STEP 5 · GRADE — DO NOT FILTER</text>
+
+              <!-- Row 1: strong -->
+              <text x="24" y="155" font-size="13" font-weight="700" fill="#0F2A4A">3+ relatives</text>
+              <text x="24" y="171" font-size="10" font-weight="600" fill="#64748b">share the exon</text>
+              <rect x="142" y="142" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="168" y="142" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="194" y="142" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="220" y="142" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <g data-on="3 4 5">
+                <rect x="142" y="142" width="20" height="18" rx="4" fill="#14b8a6"/>
+                <rect x="168" y="142" width="20" height="18" rx="4" fill="#14b8a6"/>
+                <rect x="194" y="142" width="20" height="18" rx="4" fill="#14b8a6"/>
+                <rect x="220" y="142" width="20" height="18" rx="4" fill="#14b8a6"/>
+              </g>
+              <rect x="262" y="140" width="104" height="26" rx="13" fill="#ecfdfa" stroke="#14b8a6"/>
+              <text x="314" y="153.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#0f766e">strong</text>
+              <g data-on="4 5">
+                <text x="580" y="150" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e">72% RNA-confirmed · 109/152</text>
+                <rect x="396" y="158" width="184" height="8" rx="4" fill="#e2e8f0"/>
+                <rect class="grd-fill" x="396" y="158" width="132.5" height="8" rx="4" fill="#14b8a6"/>
+              </g>
+              <line x1="24" y1="190" x2="580" y2="190" stroke="#e2e8f0"/>
+
+              <!-- Row 2: weak -->
+              <text x="24" y="221" font-size="13" font-weight="700" fill="#0F2A4A">2 relatives</text>
+              <text x="24" y="237" font-size="10" font-weight="600" fill="#64748b">share the exon</text>
+              <rect x="142" y="208" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="168" y="208" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="194" y="208" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="220" y="208" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <g data-on="3 4 5">
+                <rect x="142" y="208" width="20" height="18" rx="4" fill="#2dd4bf"/>
+                <rect x="168" y="208" width="20" height="18" rx="4" fill="#2dd4bf"/>
+              </g>
+              <rect x="262" y="206" width="104" height="26" rx="13" fill="#f0fdfa" stroke="#99f6e4"/>
+              <text x="314" y="219.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#115e59">weak</text>
+              <g data-on="4 5">
+                <text x="580" y="216" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e">41% RNA-confirmed · 32/79</text>
+                <rect x="396" y="224" width="184" height="8" rx="4" fill="#e2e8f0"/>
+                <rect class="grd-fill" x="396" y="224" width="75.4" height="8" rx="4" fill="#2dd4bf"/>
+              </g>
+              <line x1="24" y1="256" x2="580" y2="256" stroke="#e2e8f0"/>
+
+              <!-- Row 3: single -->
+              <text x="24" y="287" font-size="13" font-weight="700" fill="#0F2A4A">1 relative</text>
+              <text x="24" y="303" font-size="10" font-weight="600" fill="#64748b">has the exon</text>
+              <rect x="142" y="274" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="168" y="274" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="194" y="274" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <rect x="220" y="274" width="20" height="18" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <g data-on="3 4 5">
+                <rect x="142" y="274" width="20" height="18" rx="4" fill="#94a3b8"/>
+              </g>
+              <rect x="262" y="272" width="104" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <text x="314" y="285.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#475569">single</text>
+              <g data-on="4 5">
+                <text x="580" y="282" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e">22% RNA-confirmed · 49/219</text>
+                <rect x="396" y="290" width="184" height="8" rx="4" fill="#e2e8f0"/>
+                <rect class="grd-fill" x="396" y="290" width="40.5" height="8" rx="4" fill="#94a3b8"/>
+              </g>
+              <line x1="24" y1="322" x2="580" y2="322" stroke="#e2e8f0"/>
+
+              <!-- Row 4: cannot_judge -->
+              <text x="24" y="353" font-size="13" font-weight="700" fill="#0F2A4A">&lt;3 orthologues</text>
+              <text x="24" y="369" font-size="9.5" font-weight="600" fill="#64748b">1–2 have it · &lt;3 models across intron</text>
+              <rect x="142" y="340" width="20" height="18" rx="4" fill="#ffffff" stroke="#f97316" stroke-dasharray="3 2.5"/>
+              <rect x="168" y="340" width="20" height="18" rx="4" fill="#ffffff" stroke="#f97316" stroke-dasharray="3 2.5"/>
+              <text x="152" y="353.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#c2410c">?</text>
+              <text x="178" y="353.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#c2410c">?</text>
+              <rect x="262" y="338" width="104" height="26" rx="13" fill="#fff7ed" stroke="#fed7aa"/>
+              <text x="314" y="351.5" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#9a3412">cannot_judge</text>
+              <g data-on="4 5">
+                <text x="580" y="348" text-anchor="end" font-size="10" font-weight="700" fill="#9a3412">48% RNA-confirmed · 22/46</text>
+                <rect x="396" y="356" width="184" height="8" rx="4" fill="#e2e8f0"/>
+                <rect class="grd-fill" x="396" y="356" width="88.3" height="8" rx="4" fill="#f97316"/>
+              </g>
+
+              <!-- Caption stripe -->
+              <rect x="24" y="400" width="552" height="30" rx="15" fill="#ffffff" stroke="#dbe4ef"/>
+              <text data-on="3" x="300" y="415" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0f766e">Exon slots lit = relatives whose alignment supports the exon → more relatives, stronger grade</text>
+              <text data-on="4" x="300" y="415" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0f766e">RNA-confirmed: strong 72% · weak 41% · single 22% · cannot_judge 48% · decoys 0 of 314</text>
+              <text data-on="5" x="300" y="415" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0f766e">Do not filter by grade — nothing is dropped; check weak/single with mexverify rna</text>
+            </g>
+          </svg>
+        </div>
+        <div class="mexa-track" aria-hidden="true"><span></span></div>
+      </div>
+
+      <p class="mexa-caption" style="margin-top:10px">v2.1.0 numbers: cucumber, peach, a firefly and an apple snail; Spaln alignments alone, five relatives and 10 RNA-seq samples each.
+        <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.1.0/docs/release-notes-2.1.0.md" rel="noopener">Release notes 2.1.0 ↗</a> ·
+        <a href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">GitHub Release v2.1.0 ↗</a>
+      </p>
     </div>
   </section>
 
@@ -627,6 +991,7 @@ blockquote.cite p { margin: 0; }
       </div>
 
       <p class="table-note">All genes (new in 2.0): all genes of seven plants took about 20 minutes and all genes of four vertebrates about 7 minutes on 4 CPU cores, with 1.5 GB peak memory per process. Results and the bundled example are in the <a href="https://github.com/Bluewolf31666/MEXverify#readme" rel="noopener">README</a>.</p>
+      <p class="table-note"><strong>v2.0.0 (Paper 2) results are unchanged in 2.1.0</strong> — with default settings, <code>discover</code> gives the same calls and repaired models as 2.0.0. New 2.1.0 grade numbers are in <a href="#whats-new">What's new in 2.1.0</a>.</p>
     </div>
   </section>
 
@@ -1037,11 +1402,11 @@ blockquote.cite p { margin: 0; }
       </div>
       <p class="mexa-caption">Calls are proposals to verify with RNA-seq, cDNA, or another annotation.</p>
       <div class="figures">
-        <figure>
+        <figure id="v200-schematic">
           <a href="mexverify_workflow.png" aria-label="Open full-size MEXverify 2.0 workflow figure">
             <img src="mexverify_workflow.png" alt="MEXverify 2.0 workflow: discover groups the genes, finds conserved short exons, finds gene models that lack one, and looks for the exon in the genome; pairs compares two annotations of one assembly; optional evidence columns and junction lists; rna checks splice-junction reads; locus is a separate command." width="2160" height="2745" loading="lazy" decoding="async">
           </a>
-          <figcaption><strong>MEXverify 2.0 workflow.</strong> Solid lines: default. Dashed lines: optional, off by default. Blue: commands. <a href="mexverify_workflow.png">Open full-size figure ↗</a></figcaption>
+          <figcaption><strong>MEXverify 2.0 workflow.</strong> Solid lines: default. Dashed lines: optional, off by default. Blue: commands. <a href="mexverify_workflow.png">Open full-size figure ↗</a> This figure is the v2.0.0 (Paper 2) schematic; it is preserved unchanged at <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png" rel="noopener">tag v2.0.0 ↗</a>.</figcaption>
         </figure>
         <figure>
           <a href="multiqc_report.png" aria-label="Open full-size MultiQC report screenshot">
@@ -1059,12 +1424,16 @@ blockquote.cite p { margin: 0; }
       <div class="section-head">
         <p class="kicker">Installation</p>
         <h2>Install with pip</h2>
-        <p>MEXverify 2.0.0 is live on PyPI. The package installs MEXverify only — HMMER and DIAMOND must be installed separately and be on <code>PATH</code>.</p>
+        <p><strong>MEXverify 2.1.0</strong> is available from the <a href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">v2.1.0 GitHub Release</a> and tag. PyPI currently serves <strong>2.0.0</strong> (<code>pip install mexverify</code>); to install 2.1.0 now, install from the tag. The package installs MEXverify only — HMMER and DIAMOND must be installed separately and be on <code>PATH</code>.</p>
       </div>
 
       <div class="install-grid">
         <div>
-          <pre><code>pip install mexverify</code></pre>
+          <pre><code># PyPI (currently 2.0.0)
+pip install mexverify
+
+# 2.1.0 from the v2.1.0 tag
+pip install "git+https://github.com/Bluewolf31666/MEXverify.git@v2.1.0"</code></pre>
           <pre><code># external tools (e.g. with conda/mamba)
 mamba install -c conda-forge -c bioconda hmmer=3.4 diamond=2.2.9</code></pre>
           <pre><code># or from source
@@ -1073,7 +1442,7 @@ cd MEXverify
 pip install .</code></pre>
           <div class="notice" style="margin-top:16px">
             <div>
-              <p><strong>Conda/Bioconda package:</strong> not yet available — the Bioconda recipe is pending review (<a href="https://github.com/bioconda/bioconda-recipes/pull/74051" rel="noopener">bioconda-recipes PR #74051</a>). Use pip for now.</p>
+              <p><strong>Conda/Bioconda package:</strong> not yet available — the Bioconda recipe (for 2.0.0) is pending review (<a href="https://github.com/bioconda/bioconda-recipes/pull/74051" rel="noopener">bioconda-recipes PR #74051</a>). Use pip for now.</p>
             </div>
           </div>
         </div>
@@ -1106,19 +1475,34 @@ bash example/check.sh example_out</code></pre>
         <h2>Code, releases, archive and paper</h2>
       </div>
       <div class="link-grid">
+        <a class="link-card" href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">
+          <span class="label">Release</span>
+          <span class="name">GitHub Release — MEXverify v2.1.0</span>
+          <span class="meta">github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0</span>
+        </a>
+        <a class="link-card" href="https://github.com/Bluewolf31666/MEXverify/blob/v2.1.0/docs/release-notes-2.1.0.md" rel="noopener">
+          <span class="label">Release notes</span>
+          <span class="name">MEXverify 2.1.0 — grade-alignments, support grades</span>
+          <span class="meta">docs/release-notes-2.1.0.md</span>
+        </a>
         <a class="link-card" href="https://github.com/Bluewolf31666/MEXverify" rel="noopener">
           <span class="label">Repository</span>
           <span class="name">GitHub — Bluewolf31666/MEXverify</span>
           <span class="meta">github.com/Bluewolf31666/MEXverify</span>
         </a>
-        <a class="link-card" href="https://pypi.org/project/mexverify/2.0.0/" rel="noopener">
+        <a class="link-card" href="https://pypi.org/project/mexverify/" rel="noopener">
           <span class="label">PyPI</span>
-          <span class="name">mexverify 2.0.0</span>
-          <span class="meta">pypi.org/project/mexverify/2.0.0/</span>
+          <span class="name">mexverify on PyPI (2.0.0)</span>
+          <span class="meta">pypi.org/project/mexverify/ · 2.0.0</span>
+        </a>
+        <a class="link-card" href="https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0" rel="noopener">
+          <span class="label">Archive tag</span>
+          <span class="name">MEXverify v2.0.0 (Paper 2)</span>
+          <span class="meta">github.com/Bluewolf31666/MEXverify/tree/v2.0.0</span>
         </a>
         <a class="link-card" href="https://doi.org/10.5281/zenodo.25619144" rel="noopener">
           <span class="label">Zenodo</span>
-          <span class="name">MEXverify v2.0.0 archive</span>
+          <span class="name">MEXverify v2.0.0 archive (Paper 2)</span>
           <span class="meta">doi.org/10.5281/zenodo.25619144</span>
         </a>
         <a class="link-card" href="https://doi.org/10.5281/zenodo.25525112" rel="noopener">
@@ -1160,7 +1544,7 @@ bash example/check.sh example_out</code></pre>
       <blockquote class="cite" style="margin-top:12px">
         <p>Choi HH (2026). Short exons skipped by gene models in plants and animals: frequent annotation errors and wide variation among species. Research Square preprint. <a href="https://doi.org/10.21203/rs.3.rs-12240112/v1" rel="noopener">https://doi.org/10.21203/rs.3.rs-12240112/v1</a></p>
       </blockquote>
-      <p style="color:var(--slate);margin-top:12px">To cite the software itself, use <a href="https://github.com/Bluewolf31666/MEXverify/blob/main/CITATION.cff" rel="noopener"><code>CITATION.cff</code></a> (“Cite this repository” on GitHub). Version 2.0.0 is archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25619144" rel="noopener">10.5281/zenodo.25619144</a>.</p>
+      <p style="color:var(--slate);margin-top:12px">To cite the software itself, use <a href="https://github.com/Bluewolf31666/MEXverify/blob/main/CITATION.cff" rel="noopener"><code>CITATION.cff</code></a> (“Cite this repository” on GitHub). Version 2.0.0 (Paper 2) is archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25619144" rel="noopener">10.5281/zenodo.25619144</a>. Version 2.1.0 is available from the <a href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">v2.1.0 GitHub Release</a>.</p>
 
       <div class="author-card" style="margin-top:28px">
         <div class="panel">
@@ -1177,6 +1561,7 @@ bash example/check.sh example_out</code></pre>
           <h3>License</h3>
           <p style="margin-top:10px;color:var(--slate)"><a href="https://github.com/Bluewolf31666/MEXverify/blob/main/LICENSE" rel="noopener">GNU Affero General Public License v3.0</a> (<code>AGPL-3.0-only</code>).</p>
           <p style="color:var(--slate)"><strong>Dual licensing:</strong> for commercial or proprietary use without the obligations of AGPL-3.0 (such as integrating MEXverify into closed-source software or internal commercial services), a separate commercial license is available upon request: <a href="mailto:chh6632@gmail.com">chh6632@gmail.com</a>.</p>
+          <p style="color:var(--slate)"><strong>Patent notice:</strong> Aspects of the exon-verification workflow in MEXverify (through v2.0.0) are the subject of Korean Patent Application No. 10-2026-0278640 (filed 29 December 2026, pending). Non-commercial/open-source use remains under AGPL-3.0-only; for commercial licensing inquiries, contact <a href="mailto:chh6632@gmail.com">chh6632@gmail.com</a>.</p>
           <p style="color:var(--slate);margin-bottom:0">Contributions: to preserve dual licensing, external pull requests require prior written agreement (CLA) before merging.</p>
         </div>
       </div>
@@ -1188,13 +1573,14 @@ bash example/check.sh example_out</code></pre>
   <div class="container footer-inner">
     <span class="footer-brand">
       <img src="assets/mexverify-icon.svg" alt="" width="26" height="26">
-      MEXverify 2.0.0
+      MEXverify 2.1.0
     </span>
     <span>© 2026 Hyeon Ho Choi · Independent researcher, Incheon, Republic of Korea · AGPL-3.0-only</span>
     <span class="footer-links">
       <a href="https://github.com/Bluewolf31666/MEXverify" rel="noopener">GitHub</a>
-      <a href="https://pypi.org/project/mexverify/2.0.0/" rel="noopener">PyPI</a>
-      <a href="https://doi.org/10.5281/zenodo.25619144" rel="noopener">Zenodo</a>
+      <a href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">Release v2.1.0</a>
+      <a href="https://pypi.org/project/mexverify/" rel="noopener">PyPI</a>
+      <a href="https://doi.org/10.5281/zenodo.25619144" rel="noopener">Zenodo (v2.0.0)</a>
       <a href="https://orcid.org/0000-0003-4248-4587" rel="noopener">ORCID</a>
     </span>
   </div>
@@ -1309,6 +1695,67 @@ bash example/check.sh example_out</code></pre>
       if (next >= 0) { e.preventDefault(); setTab(tabs[next].getAttribute("data-tab"), true); }
     });
   }
+  render();
+  if (playing) start();
+})();
+</script>
+<script>
+(function () {
+  var card = document.getElementById("grade-demo");
+  if (!card) return;
+  var pills = card.querySelectorAll(".mexa-pill");
+  var toggle = document.getElementById("grd-toggle");
+  var prev = document.getElementById("grd-prev");
+  var next = document.getElementById("grd-next");
+  var live = document.getElementById("grd-live");
+  var noEl = document.getElementById("grd-no");
+  var barEl = card.querySelector(".mexa-track span");
+  var total = pills.length;
+  var DUR = 4800;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var cur = 1, playing = !reduce, elapsed = 0, last = 0, raf = 0;
+
+  function render() {
+    card.setAttribute("data-step", String(cur));
+    for (var i = 0; i < pills.length; i++) {
+      if (parseInt(pills[i].getAttribute("data-goto"), 10) === cur) pills[i].setAttribute("aria-current", "step");
+      else pills[i].removeAttribute("aria-current");
+    }
+    noEl.textContent = "Step " + cur + " of " + total + " · v2.1.0 grade-alignments";
+    if (barEl) barEl.style.width = Math.min(100, (elapsed / DUR) * 100) + "%";
+    live.setAttribute("aria-live", playing ? "off" : "polite");
+    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+  }
+  function stopTimer() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function frame(ts) {
+    raf = 0;
+    if (!playing) return;
+    if (!last) last = ts;
+    elapsed += Math.min(ts - last, 250);
+    last = ts;
+    if (elapsed >= DUR) { go(cur === total ? 1 : cur + 1); return; }
+    if (barEl) barEl.style.width = (elapsed / DUR * 100) + "%";
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (playing && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function go(n) {
+    cur = Math.max(1, Math.min(total, n));
+    elapsed = 0; last = 0;
+    render();
+    if (playing) start();
+  }
+  for (var j = 0; j < pills.length; j++) {
+    (function (pill) {
+      pill.addEventListener("click", function () { go(parseInt(pill.getAttribute("data-goto"), 10)); });
+    })(pills[j]);
+  }
+  toggle.addEventListener("click", function () {
+    if (playing) { playing = false; stopTimer(); render(); }
+    else { playing = true; last = 0; render(); start(); }
+  });
+  prev.addEventListener("click", function () { go(cur === 1 ? total : cur - 1); });
+  next.addEventListener("click", function () { go(cur === total ? 1 : cur + 1); });
   render();
   if (playing) start();
 })();

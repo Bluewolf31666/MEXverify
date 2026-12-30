@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.0 (2026-12-30)
+- New command `grade-alignments`: reads the user's own miniprot or Spaln alignments of related species' proteins and
+  grades the short exons missing from an annotation by the number of relatives that support them (`strong`, `weak`,
+  `single`, `cannot_judge`). No exon is dropped for its grade, no aligner is run and nothing is downloaded. The table
+  can be read by `rna`.
+- discover: missing.tsv has two more columns, n_support (species with the exon, without the target) and support_grade
+  (`strong` 3 or more, `weak` 2, `single` 1). They follow `confidence`; with the optional evidence columns they come
+  before those.
+- discover writes cannot_judge.tsv: transcripts with orthologues in fewer than `--min-species` species and no row in
+  missing.tsv. Finding nothing there says little. species_summary.tsv has two more columns at the end,
+  missing_exons_not_strong (calls graded `weak` or `single`) and cannot_judge.
+- discover `--relaxed` (off by default): short for `--min-species 2 --max-len-diff 0.2`.
+- With the default settings the calls and repaired models are those of 2.0.0.
+- README: how to choose species, and what a result does not say. Evidence and figures: docs/release-notes-2.1.0.md.
+
 ## 2.0.0 (2026-12-25)
 Based on 1.0.2. The first major version made for all genes of plants and animals; 1.0.x stays the version of the
 nine-species plant transcription-factor study.

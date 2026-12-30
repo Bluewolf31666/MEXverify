@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mexverify"
-version = "2.0.0"
+version = "2.1.0"
 description = "Genome-level detection of missing short exons in gene annotations, for gene families or all genes of plants and animals"
 readme = "README.md"
 authors = [{name = "Hyeon Ho Choi"}]

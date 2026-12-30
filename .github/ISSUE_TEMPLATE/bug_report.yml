@@ -8,7 +8,7 @@ body:
     attributes:
       label: MEXverify version
       description: Which version are you using? (`mexverify --version`, or the version in `run_info.tsv`)
-      placeholder: "2.0.0, 1.0.2"
+      placeholder: "2.1.0, 2.0.0"
     validations:
       required: true
 

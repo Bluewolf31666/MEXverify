@@ -87,7 +87,12 @@ def main(argv=None):
     d.add_argument("--max-exon", type=int, default=51, help="max coding exon length in nt (default 51)")
     d.add_argument("--min-exon", type=int, default=1,
                    help="min coding exon length in nt (default 1 = no lower limit, v1.0.0 results)")
-    d.add_argument("--min-species", type=int, default=3)
+    d.add_argument("--min-species", type=int, default=None,
+                   help="species that must have an exon for it to count as conserved (default 3; 2 with --relaxed)")
+    d.add_argument("--relaxed", action="store_true",
+                   help="look for more: the same as --min-species 2 --max-len-diff 0.2. The extra calls are weaker "
+                        "(about 45%% confirmed by RNA against about 65%% of the default calls in seven vertebrates); see "
+                        "support_grade in missing.tsv. Off by default")
     d.add_argument("--cpu", type=int, default=4, help="CPU cores to use (default 4); results do not depend on it")
     d.add_argument("--jobs", type=int, default=None,
                    help="species processed in parallel (default: --cpu). Lower it if memory is short")
@@ -111,9 +116,9 @@ def main(argv=None):
     d.add_argument("--splice", choices=["label", "filter", "off"], default="label",
                    help="splice-site score learned from each species' annotation: label calls of exons <= 15 nt with "
                         "a confidence and break ties (default), filter out candidates below the cut-off (loses some real exons), or off")
-    d.add_argument("--max-len-diff", type=float, default=0, metavar="SHARE",
+    d.add_argument("--max-len-diff", type=float, default=None, metavar="SHARE",
                    help="also find missing exons whose length differs from the partner's by up to this share, in "
-                        "whole codons, for exons >= 31 nt (default 0 = same length only; 0.2 suits exons to 200 nt)")
+                        "whole codons, for exons >= 31 nt (default 0 = same length only, 0.2 with --relaxed; 0.2 suits exons to 200 nt)")
 
     _evidence_options(d)
     _junction_options(d, "junctions.<species>")
@@ -151,6 +156,17 @@ def main(argv=None):
     q.add_argument("--diamond", default="diamond", help="used by --relatives")
     q.add_argument("--cpu", type=int, default=4, help="threads for --relatives (default 4)")
 
+    g = sub.add_parser("grade-alignments", help="grade missing short exons in your own miniprot or Spaln alignments by "
+                                                "the number of relatives that support them")
+    g.add_argument("--species", required=True, help="name of the target species, as in the --samples of discover and rna")
+    g.add_argument("--genome", required=True, help="target genome FASTA")
+    g.add_argument("--gff", required=True, help="target annotation, GFF3")
+    g.add_argument("--alignments", required=True, help="TSV: relative<TAB>GFF3 of its proteins aligned to the target "
+                                                       "genome (miniprot --gff or spaln -O0)")
+    g.add_argument("--out", required=True, help="output TSV; 'rna --missing' reads it")
+    g.add_argument("--missing", help="missing.tsv from discover; marks the exons it proposes too")
+    g.add_argument("--max-exon", type=int, default=51, help="max coding exon length in nt (default 51)")
+
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["verify"]:  # former name of the locus command, still accepted
         print("[mexverify] note: 'verify' is now 'locus'", file=sys.stderr)
@@ -158,6 +174,10 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.cmd == "discover":
         from .discover import run
+        if a.min_species is None:  # a value that is given wins over --relaxed
+            a.min_species = 2 if a.relaxed else 3
+        if a.max_len_diff is None:
+            a.max_len_diff = 0.2 if a.relaxed else 0
         if a.incremental and (a.search == "pooled" or a.mode != "ortholog"):
             sys.exit("--incremental needs --search per-species and --mode ortholog")
         samples = read_samples(a.samples)
@@ -200,6 +220,14 @@ def main(argv=None):
         with runinfo.Record(runinfo.path_for(a.out), argv, vars(a), [("diamond", a.diamond)] if relatives else []):
             pairs_run(a.reference, a.test, a.out, a.genome, a.seqmap, a.max_exon, a.protein_effect, relatives,
                       a.diamond, a.cpu, _junction_formats(a))
+    elif a.cmd == "grade-alignments":
+        for x in (a.genome, a.gff, a.alignments, a.missing):
+            if x and not os.path.exists(x):
+                sys.exit(f"grade-alignments: file not found: {x}")
+        from .aligned import run as grade_run
+        runinfo.note_earlier_results(a.out, a.out)
+        with runinfo.Record(runinfo.path_for(a.out), argv, vars(a)):
+            grade_run(a.species, a.genome, a.gff, a.alignments, a.out, a.missing, a.max_exon)
     elif a.cmd == "locus":
         if not a.engine or not os.path.exists(os.path.join(a.engine, "run_pipeline.sh")):
             sys.exit("locus: set --engine to the pipeline v2 folder (contains run_pipeline.sh)")

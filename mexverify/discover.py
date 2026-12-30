@@ -259,15 +259,43 @@ def cluster_exons(rows, min_species=3, min_sim=0.55, max_len_diff=0):
     out = []
     for c in clusters:
         spp = sorted({m["species"] for m in c["members"]})
-        if len(spp) < min_species and len(spp) + len(_other_length_species(c, bucket, min_sim, max_len_diff) - set(spp)) < min_species:
+        other = _other_length_species(c, bucket, min_sim, max_len_diff) - set(spp)
+        if len(spp) + len(other) < min_species:
             continue
         c["species"] = spp
+        c["support"] = set(spp) | other
         c["consensus"] = collections.Counter(m["peptide"] for m in c["members"]).most_common(1)[0][0]
         out.append(c)
     out.sort(key=lambda c: (-len(c["species"]), -len(c["members"])))
     for i, c in enumerate(out, 1):
         c["id"] = f"MX{i:03d}"
     return out
+
+
+STRONG = 3  # supporting species from which a call is graded strong
+
+
+def support_grade(n):
+    """Grade of a proposed exon by the number of other species that have it."""
+    return "strong" if n >= STRONG else "weak" if n == 2 else "single"
+
+
+def cannot_judge(members, best, groups, min_species=3, compared=()):
+    """Models with orthologues in too few species, for which finding no missing exon says little: rows of
+    cannot_judge.tsv. compared: (species, transcript) with a row in missing.tsv; those were judged and are left out.
+    groups: gene groups of all-genes mode, or None (family mode: species with a best hit)."""
+    if groups is not None:
+        inside = collections.defaultdict(set)
+        for (sp, _), g in groups.items():
+            inside[g].add(sp)
+    rows = []
+    for sp, prots in members.items():
+        for t in prots:
+            have = inside.get(groups.get((sp, t)), set()) if groups is not None else set(best.get((sp, t), ()))
+            n = len(have - {sp})
+            if n < min_species and (sp, t) not in compared:
+                rows.append(dict(species=sp, transcript=t, n_orthologue_species=n, needed=min_species))
+    return rows
 
 
 def _other_length_species(c, bucket, min_sim, max_len_diff):
@@ -610,7 +638,7 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
     except InputError as e:
         raise SystemExit(str(e))
     timer.step("species_prepare_hmmsearch")
-    best = None
+    best = groups = None
     if hmm is None:
         best = search_species(members)
         groups = reciprocal_groups(best)
@@ -648,23 +676,34 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
         cands = find_missing(clusters, members, None)
     timer.step("missing_exon_search")
     log(f"{len(cands)} family members lack a conserved short exon at the expected junction; checking genomes")
+    support = {c["id"]: c["support"] for c in clusters}
     for c in cands:  # gene regions were kept from the first pass: no second read of the genomes
         r = structs[c["species"]][c["transcript"]]
         c.update(genome_check(c, structs[c["species"]], {r["chrom"]: regions[c["species"]][c["transcript"]]},
                               splice=models[c["species"]], splice_filter=splice == "filter",
                               max_len_diff=max_len_diff))
         c["note"] = review_note(c)
+        c["n_support"] = len(support[c["cluster"]] - {c["species"]})
+        c["support_grade"] = support_grade(c["n_support"])
     mcols = ["cluster", "species", "transcript", "exon_nt", "consensus", "partner", "local_identity", "junction_aa", "gap", "verdict", "score",
              "found_aa", "found_nt", "chrom", "g_start", "g_end", "strand", "intron_len", "n_candidates", "note",
-             "length_diff", "splice_score", "confidence"]
+             "length_diff", "splice_score", "confidence", "n_support", "support_grade"]
     if protein_effect or relatives:
         mcols += add_evidence(cands, structs, regions, protein_effect, relatives, diamond, cpu, outdir)
         timer.step("evidence_columns")
     write_tsv(os.path.join(outdir, "missing.tsv"), cands, mcols)
     n = collections.Counter(c["verdict"] for c in cands)
     log("genome check:", dict(n))
+    unjudged = None
+    if mode == "ortholog":
+        unjudged = cannot_judge(members, best, groups, min_species, {(c["species"], c["transcript"]) for c in cands})
+        write_tsv(os.path.join(outdir, "cannot_judge.tsv"), unjudged,
+                  ["species", "transcript", "n_orthologue_species", "needed"])
+        total = sum(len(m) for m in members.values())
+        log(f"cannot judge: {len(unjudged)} of {total} models have orthologues in fewer than {min_species} other "
+            "species and no row in missing.tsv; that no exon is missing there is not shown (cannot_judge.tsv)")
     repaired = write_repaired(cands, structs, regions, outdir)
-    write_species_summary(list(structs), members, all_rows, clusters, cands, repaired, outdir)
+    write_species_summary(list(structs), members, all_rows, clusters, cands, repaired, outdir, unjudged)
     warn_short_gaps(clusters, cands, structs)
     if junction_formats:
         for sp, (n, short) in junctions.discover_lists(cands, structs, outdir, junction_formats, insert_exons,
@@ -1074,7 +1113,7 @@ def write_repaired(cands, structs, regions, outdir):
     return rows
 
 
-def write_species_summary(species, members, exons, clusters, cands, repaired, outdir):
+def write_species_summary(species, members, exons, clusters, cands, repaired, outdir, unjudged=None):
     """species_summary.tsv: one row per species, counted from the other tables; the main columns are also logged."""
     count = collections.Counter
     n_exons = count(r["species"] for r in exons)
@@ -1083,6 +1122,8 @@ def write_species_summary(species, members, exons, clusters, cands, repaired, ou
     calls = [c for c in cands if c["verdict"] == "missing_exon_in_genome"]
     low = count(c["species"] for c in calls if c["confidence"] != "high")
     models = count(sp for sp, _ in {(c["species"], c["transcript"]) for c in calls})
+    not_strong = count(c["species"] for c in calls if c.get("support_grade", "strong") != "strong")
+    open_ = count(r["species"] for r in unjudged or ())
     status = count((r["species"], r["status"]) for r in repaired)
     rows = []
     for sp in species:
@@ -1091,7 +1132,8 @@ def write_species_summary(species, members, exons, clusters, cands, repaired, ou
                          missing_exons=verdicts[sp, "missing_exon_in_genome"], missing_exons_not_high=low[sp],
                          models_with_missing_exons=models[sp], repaired_ok=ok, repaired_not_ok=total - ok,
                          **{v: verdicts[sp, v] for v in ("in_other_isoform", "weak_match", "not_found",
-                                                         "no_intron_at_junction")}))
+                                                         "no_intron_at_junction")},
+                         missing_exons_not_strong=not_strong[sp], cannot_judge="" if unjudged is None else open_[sp]))
     write_tsv(os.path.join(outdir, "species_summary.tsv"), rows, list(rows[0]))
     multiqc.species(os.path.join(outdir, "mexverify_"), rows)
     head = ["species", "models", "missing_exons", "models_with_missing_exons", "repaired_ok"]

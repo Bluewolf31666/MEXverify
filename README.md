@@ -55,10 +55,10 @@ Measured with 1.0.x in the nine-species plant transcription-factor study. For 2.
 ## How it works
 
 <p align="center">
-  <img src="docs/mexverify_workflow.png" alt="MEXverify 2.0 workflow. discover: group the genes, find conserved short exons, find gene models that lack one, look for the exon in the genome. pairs: compare two annotations of one assembly. Optional: --protein-effect and --relatives add columns, --star-junctions, --hisat2-junctions and --bed-junctions write junction lists for RNA-seq aligners, mexverify rna checks splice-junction reads. locus is a separate command." width="720">
+  <img src="docs/mexverify_workflow_2.1.jpg" alt="MEXverify 2.1 workflow. discover: group the genes (--hmm or --all-genes), find conserved short exons (--relaxed widens to at least 2 species), find gene models that lack one, look for the exon in the genome (--max-len-diff for exons of 31 nt or more); outputs missing.tsv with support_grade, cannot_judge.tsv and repaired models. pairs: table of skipped exons for two annotations of one assembly, with optional evidence columns (--protein-effect, --relatives) and junction lists (--star-junctions, --hisat2-junctions, --bed-junctions). rna: splice-junction reads give one class per call. grade-alignments: grades short exons missing from your annotation from your miniprot or Spaln alignments (strong, weak, single, cannot_judge). locus is a separate command." width="720">
 </p>
 
-**MEXverify 2.0.** Solid lines: default. Dashed lines: optional, off by default. Blue: commands.
+**MEXverify 2.1.** Solid lines: default. Dashed lines: optional, off by default. Blue: commands. New in 2.1: `grade-alignments`, the support grades (`support_grade`) and other new columns, `cannot_judge.tsv`, and `--relaxed`. The MEXverify 2.0 (Paper 2) workflow schematic ([docs/mexverify_workflow.png](docs/mexverify_workflow.png)) remains permanently pinned at tag [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png).
 
 - **`discover`** (1) groups the genes, either with profile HMMs (`--hmm`, hmmsearch) or for every gene from reciprocal best DIAMOND hits between species (`--all-genes`); one of the two must be given. (2) It keeps internal coding exons of up to 51 nt (`--max-exon`) that have the same length and a similar peptide in at least 3 species (`--min-species`). (3) It aligns each gene model without the exon to its best match in another species that has it, and looks for a gap where the exon should be. (4) It searches the intron at that place for a copy of the exon between AG and GT that keeps the reading frame, has no stop codon and encodes a similar peptide. A splice-site score learned from each species' own annotation labels exons of up to 15 nt `high` or `low` confidence (`unscored` when no score can be made). For exons of at least 31 nt, `--max-len-diff` also searches for copies whose length differs by whole codons.
 - **`missing.tsv`** has one verdict for each gene model and exon. Only `missing_exon_in_genome` calls go into the repaired models, get the optional columns and are checked by `rna`. Of two overlapping calls in one transcript, only the better one is inserted.
@@ -68,7 +68,7 @@ Measured with 1.0.x in the nine-species plant transcription-factor study. For 2.
 - **`rna`** is a further, optional command. It reads `missing.tsv` and splice-junction files that you already have (BAM, STAR `SJ.out.tab` or a 4-column TSV) and gives each call one class. A sample counts when it has at least 10 informative reads.
 - **`locus`** is a separate command, not part of the steps above. It checks AP2/ERF genes locus by locus with the rules of Choi (2026) and needs the pipeline of that study (ap2-annotation-check).
 
-The figure describes 2.0. The nine-species plant study used 1.0.x, whose figure is in the 1.0.2 release.
+The figure above describes 2.1. The nine-species plant study used 1.0.x, whose figure is in the 1.0.2 release.
 
 ## Modes
 
@@ -82,10 +82,12 @@ The figure describes 2.0. The nine-species plant study used 1.0.x, whose figure 
 
 ## Installation
 
-With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately):
+With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately). **MEXverify 2.1.0 is live on PyPI**:
 
 ```bash
 pip install mexverify
+# or, to upgrade an older install to 2.1.0
+pip install --upgrade mexverify
 ```
 
 The conda/mamba package is not yet available: the Bioconda recipe is pending ([bioconda-recipes PR #74051](https://github.com/bioconda/bioconda-recipes/pull/74051)).

@@ -624,7 +624,7 @@ blockquote.cite p { margin: 0; }
       <div class="section-head">
         <p class="kicker">New in 2.1.0 · 2026-12-30</p>
         <h2>What's new in 2.1.0 — grade protein alignments, grade every call</h2>
-        <p>Released 2026-12-30. <strong>With the default settings, <code>discover</code> gives the same calls and the same repaired models as 2.0.0.</strong> Four columns are new, and so is one file, <code>cannot_judge.tsv</code>. There are no new dependencies, and nothing is downloaded. Paper 2 (v2.0.0) results and workflow below are unchanged and labeled v2.0.0. Archived on Zenodo as <a href="https://doi.org/10.5281/zenodo.25791082" rel="noopener">10.5281/zenodo.25791082</a> (<a href="https://zenodo.org/records/25791082" rel="noopener">zenodo.org/records/25791082</a>).</p>
+        <p>Released 2026-12-30. <strong>With the default settings, <code>discover</code> gives the same calls and the same repaired models as 2.0.0.</strong> Four columns are new, and so is one file, <code>cannot_judge.tsv</code>. There are no new dependencies, and nothing is downloaded. Paper 2 (v2.0.0) results are unchanged and labeled v2.0.0, and the Paper 2 v2.0.0 workflow schematic remains permanently pinned at tag v2.0.0. Archived on Zenodo as <a href="https://doi.org/10.5281/zenodo.25791082" rel="noopener">10.5281/zenodo.25791082</a> (<a href="https://zenodo.org/records/25791082" rel="noopener">zenodo.org/records/25791082</a>).</p>
       </div>
 
       <div class="grid-2">
@@ -1406,12 +1406,18 @@ blockquote.cite p { margin: 0; }
         </div><!-- /how-panel-locus -->
       </div>
       <p class="mexa-caption">Calls are proposals to verify with RNA-seq, cDNA, or another annotation.</p>
+      <figure id="v210-schematic" style="margin:28px auto 12px;max-width:760px;text-align:center">
+        <a href="mexverify_workflow_2.1.jpg" aria-label="Open full-size MEXverify 2.1 workflow figure">
+          <img src="mexverify_workflow_2.1.jpg" alt="MEXverify 2.1 workflow: discover groups the genes (--hmm or --all-genes), finds conserved short exons (--relaxed), finds gene models that lack one, and looks for the exon in the genome (--max-len-diff), writing missing.tsv with support_grade, cannot_judge.tsv and repaired models; pairs lists skipped exons for two annotations of one assembly with optional evidence columns and junction lists; rna classifies splice-junction reads; grade-alignments grades short exons missing from your annotation from miniprot or Spaln alignments (strong, weak, single, cannot_judge); locus is a separate command." width="1288" height="2048" loading="lazy" decoding="async">
+        </a>
+        <figcaption><strong>MEXverify 2.1 workflow.</strong> Solid lines: default. Dashed lines: optional, off by default. Blue: commands. New in 2.1: <code>grade-alignments</code>, the support grades (<code>support_grade</code>) and other new columns, <code>cannot_judge.tsv</code>, and <code>--relaxed</code>. <a href="mexverify_workflow_2.1.jpg">Open full-size figure ↗</a> The MEXverify 2.0 (Paper 2) schematic below remains permanently pinned at <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png" rel="noopener">tag v2.0.0 ↗</a>.</figcaption>
+      </figure>
       <div class="figures">
         <figure id="v200-schematic">
           <a href="mexverify_workflow.png" aria-label="Open full-size MEXverify 2.0 workflow figure">
             <img src="mexverify_workflow.png" alt="MEXverify 2.0 workflow: discover groups the genes, finds conserved short exons, finds gene models that lack one, and looks for the exon in the genome; pairs compares two annotations of one assembly; optional evidence columns and junction lists; rna checks splice-junction reads; locus is a separate command." width="2160" height="2745" loading="lazy" decoding="async">
           </a>
-          <figcaption><strong>MEXverify 2.0 workflow.</strong> Solid lines: default. Dashed lines: optional, off by default. Blue: commands. <a href="mexverify_workflow.png">Open full-size figure ↗</a> This figure is the v2.0.0 (Paper 2) schematic; it is preserved unchanged at <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png" rel="noopener">tag v2.0.0 ↗</a>.</figcaption>
+          <figcaption><strong>MEXverify 2.0 (Paper 2) workflow — archived schematic.</strong> Solid lines: default. Dashed lines: optional, off by default. Blue: commands. <a href="mexverify_workflow.png">Open full-size figure ↗</a> This figure is the v2.0.0 (Paper 2) schematic; it is preserved unchanged at <a href="https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png" rel="noopener">tag v2.0.0 ↗</a>.</figcaption>
         </figure>
         <figure>
           <a href="multiqc_report.png" aria-label="Open full-size MultiQC report screenshot">
@@ -1429,15 +1435,17 @@ blockquote.cite p { margin: 0; }
       <div class="section-head">
         <p class="kicker">Installation</p>
         <h2>Install with pip</h2>
-        <p><strong>MEXverify 2.1.0</strong> is available from the <a href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">v2.1.0 GitHub Release</a> and tag. PyPI currently serves <strong>2.0.0</strong> (<code>pip install mexverify</code>); to install 2.1.0 now, install from the tag. The package installs MEXverify only — HMMER and DIAMOND must be installed separately and be on <code>PATH</code>.</p>
+        <p><strong>MEXverify 2.1.0 is live on PyPI.</strong> <code>pip install mexverify</code> installs <strong>2.1.0</strong> from <a href="https://pypi.org/project/mexverify/" rel="noopener">PyPI</a>; <code>pip install --upgrade mexverify</code> updates an older install to 2.1.0. The <a href="https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.1.0" rel="noopener">v2.1.0 GitHub Release</a> and tag are also available. The package installs MEXverify only — HMMER and DIAMOND must be installed separately and be on <code>PATH</code>.</p>
       </div>
 
       <div class="install-grid">
         <div>
-          <pre><code># PyPI (currently 2.0.0)
+          <pre><code># PyPI — installs MEXverify 2.1.0
 pip install mexverify
+# upgrade an older install to 2.1.0
+pip install --upgrade mexverify
 
-# 2.1.0 from the v2.1.0 tag
+# or 2.1.0 from the v2.1.0 tag
 pip install "git+https://github.com/Bluewolf31666/MEXverify.git@v2.1.0"</code></pre>
           <pre><code># external tools (e.g. with conda/mamba)
 mamba install -c conda-forge -c bioconda hmmer=3.4 diamond=2.2.9</code></pre>
@@ -1497,8 +1505,8 @@ bash example/check.sh example_out</code></pre>
         </a>
         <a class="link-card" href="https://pypi.org/project/mexverify/" rel="noopener">
           <span class="label">PyPI</span>
-          <span class="name">mexverify on PyPI (2.0.0)</span>
-          <span class="meta">pypi.org/project/mexverify/ · 2.0.0</span>
+          <span class="name">mexverify on PyPI (2.1.0)</span>
+          <span class="meta">pypi.org/project/mexverify/ · 2.1.0</span>
         </a>
         <a class="link-card" href="https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0" rel="noopener">
           <span class="label">Archive tag</span>

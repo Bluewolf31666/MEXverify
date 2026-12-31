@@ -120,6 +120,12 @@ def main(argv=None):
                    help="also find missing exons whose length differs from the partner's by up to this share, in "
                         "whole codons, for exons >= 31 nt (default 0 = same length only, 0.2 with --relaxed; 0.2 suits exons to 200 nt)")
 
+    d.add_argument("--next-partners", action="store_true",
+                   help="when the best-scoring partner does not show the gap or is too different around the exon, try "
+                        "the partners in the other species in the order of their scores. Off by default")
+    d.add_argument("--min-local-identity", type=float, default=0.55, metavar="SHARE",
+                   help="least identity with the partner within 15 residues of the expected exon (default 0.55). "
+                        "Models under it are listed in below_identity_limit.tsv. Lower values are not validated")
     _evidence_options(d)
     _junction_options(d, "junctions.<species>")
 
@@ -167,6 +173,15 @@ def main(argv=None):
     g.add_argument("--missing", help="missing.tsv from discover; marks the exons it proposes too")
     g.add_argument("--max-exon", type=int, default=51, help="max coding exon length in nt (default 51)")
 
+    n = sub.add_parser("suggest-species", help="list the nearest annotated species of a target, from NCBI files that "
+                                               "you downloaded")
+    n.add_argument("--species", required=True, help="scientific name or NCBI taxid of the target")
+    n.add_argument("--taxonomy", required=True, help="NCBI taxdump.tar.gz, or a folder with its nodes.dmp and names.dmp")
+    n.add_argument("--assemblies", required=True, nargs="+", metavar="FILE",
+                   help="NCBI assembly_summary files, RefSeq and GenBank, of the group of the target (e.g. plant)")
+    n.add_argument("--number", type=int, default=4, help="species to list (default 4, the number that was tested)")
+    n.add_argument("--out", help="also write the list as TSV")
+
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["verify"]:  # former name of the locus command, still accepted
         print("[mexverify] note: 'verify' is now 'locus'", file=sys.stderr)
@@ -180,6 +195,10 @@ def main(argv=None):
             a.max_len_diff = 0.2 if a.relaxed else 0
         if a.incremental and (a.search == "pooled" or a.mode != "ortholog"):
             sys.exit("--incremental needs --search per-species and --mode ortholog")
+        if not 0 < a.min_local_identity <= 1:
+            sys.exit("--min-local-identity must be above 0 and at most 1 (0.55 = 55%)")
+        if a.mode != "ortholog" and (a.next_partners or a.min_local_identity != 0.55):
+            sys.exit("--next-partners and --min-local-identity need --mode ortholog")
         samples = read_samples(a.samples)
         if a.all_genes and a.search == "pooled":
             sys.exit("--all-genes needs --search per-species")
@@ -202,7 +221,8 @@ def main(argv=None):
                             [a.aligner] if a.aligner != "python" else [], samples):
             run(samples, a.hmm, a.out, a.max_exon, a.min_species, a.cpu, a.hmmsearch,
                 a.diamond, a.mode, a.reuse, a.jobs, a.aligner, a.splice, a.min_exon, a.search,
-                a.max_len_diff, a.protein_effect, relatives, _junction_formats(a), a.incremental)
+                a.max_len_diff, a.protein_effect, relatives, _junction_formats(a), a.incremental,
+                a.min_local_identity, a.next_partners)
     elif a.cmd == "rna":
         from .rna import run as rna_run
         runinfo.note_earlier_results(a.out, a.out)
@@ -228,6 +248,19 @@ def main(argv=None):
         runinfo.note_earlier_results(a.out, a.out)
         with runinfo.Record(runinfo.path_for(a.out), argv, vars(a)):
             grade_run(a.species, a.genome, a.gff, a.alignments, a.out, a.missing, a.max_exon)
+    elif a.cmd == "suggest-species":
+        if a.number < 1:
+            sys.exit("suggest-species: --number must be at least 1")
+        from .suggest import HOW_TO_GET, run as suggest_run
+        for x in (a.taxonomy, *a.assemblies):
+            if not os.path.exists(x):
+                sys.exit(f"suggest-species: file not found: {x}\n{HOW_TO_GET}")
+        if a.out:
+            runinfo.note_earlier_results(a.out, a.out)
+            with runinfo.Record(runinfo.path_for(a.out), argv, vars(a)):
+                suggest_run(a.species, a.taxonomy, a.assemblies, a.number, a.out)
+        else:
+            suggest_run(a.species, a.taxonomy, a.assemblies, a.number)
     elif a.cmd == "locus":
         if not a.engine or not os.path.exists(os.path.join(a.engine, "run_pipeline.sh")):
             sys.exit("locus: set --engine to the pipeline v2 folder (contains run_pipeline.sh)")

@@ -3,7 +3,7 @@ message: "If you use MEXverify, please cite it as below."
 title: "MEXverify"
 abstract: "Genome-level detection of missing short exons in gene annotations, for gene families or all genes of plants and animals."
 type: software
-version: 2.1.0
+version: 2.2.0
 license: AGPL-3.0-only
 repository-code: "https://github.com/Bluewolf31666/MEXverify"
 authors:

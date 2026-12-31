@@ -600,10 +600,13 @@ def _map_fresh(func, args, jobs, progress=None):
             conn.close()
 
 
+MIN_LOCAL_ID = 0.55  # identity with the partner within 15 residues of the expected exon
+
+
 def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmmsearch",
         diamond="diamond", mode="ortholog", reuse=False, jobs=None, aligner="python", splice="label",
         min_exon=1, search="per-species", max_len_diff=0, protein_effect=False, relatives=None,
-        junction_formats=(), incremental=False):
+        junction_formats=(), incremental=False, min_local_id=MIN_LOCAL_ID, next_partners=False):
     """jobs: species processed in parallel (default: min(cpu, number of species)); hmmsearch threads per
     species = cpu // jobs. Outputs do not depend on cpu/jobs.
     hmm None: all-genes mode, with gene groups from reciprocal best hits in place of HMM families.
@@ -611,9 +614,11 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
     1.0.2; not available in all-genes mode).
     protein_effect, relatives (evidence.read_relatives()): extra columns at the end of missing.tsv.
     junction_formats: any of junctions.FORMATS; lists of the introns beside the proposed exons, one per species.
-    incremental: search every pair of species on its own and keep the results (best_hits_per_pair)."""
+    incremental: search every pair of species on its own and keep the results (best_hits_per_pair).
+    min_local_id, next_partners: see find_missing_orth()."""
     os.makedirs(outdir, exist_ok=True)
     timer = _Timer()
+    below = []
 
     def search_species(members):
         if incremental:
@@ -671,17 +676,20 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
             else:
                 best = best_hits(members, outdir, cpu=cpu, diamond=diamond)
             timer.step("diamond_allvsall")
-        cands = find_missing_orth(clusters, members, best, jobs=cpu, aligner=aligner)
+        cands = find_missing_orth(clusters, members, best, min_local_id, cpu, aligner, next_partners, below)
     else:
         cands = find_missing(clusters, members, None)
     timer.step("missing_exon_search")
     log(f"{len(cands)} family members lack a conserved short exon at the expected junction; checking genomes")
     support = {c["id"]: c["support"] for c in clusters}
-    for c in cands:  # gene regions were kept from the first pass: no second read of the genomes
+
+    def check(c):  # gene regions were kept from the first pass: no second read of the genomes
         r = structs[c["species"]][c["transcript"]]
-        c.update(genome_check(c, structs[c["species"]], {r["chrom"]: regions[c["species"]][c["transcript"]]},
-                              splice=models[c["species"]], splice_filter=splice == "filter",
-                              max_len_diff=max_len_diff))
+        return genome_check(c, structs[c["species"]], {r["chrom"]: regions[c["species"]][c["transcript"]]},
+                            splice=models[c["species"]], splice_filter=splice == "filter", max_len_diff=max_len_diff)
+
+    for c in cands:
+        c.update(check(c))
         c["note"] = review_note(c)
         c["n_support"] = len(support[c["cluster"]] - {c["species"]})
         c["support_grade"] = support_grade(c["n_support"])
@@ -702,6 +710,9 @@ def run(samples, hmm, outdir, max_exon=51, min_species=3, cpu=4, hmmsearch="hmms
         total = sum(len(m) for m in members.values())
         log(f"cannot judge: {len(unjudged)} of {total} models have orthologues in fewer than {min_species} other "
             "species and no row in missing.tsv; that no exon is missing there is not shown (cannot_judge.tsv)")
+        for r in below:
+            r.update(check(r))
+        write_below_limit(below, cands, min_local_id, outdir)
     repaired = write_repaired(cands, structs, regions, outdir)
     write_species_summary(list(structs), members, all_rows, clusters, cands, repaired, outdir, unjudged)
     warn_short_gaps(clusters, cands, structs)
@@ -891,61 +902,70 @@ _ORTH = {}  # read-only data shared with forked workers of find_missing_orth
 
 
 def _orth_cluster(ci):
-    """Candidates for one cluster (identical logic to the serial loop; clusters are independent)."""
+    """(candidates, below) for one cluster (identical logic to the serial loop; clusters are independent).
+    below: models whose gap was located but whose identity with the partner is under the limit."""
     sw = align.get_aligner(_ORTH["aligner"])
     c = _ORTH["clusters"][ci]
     proteins_by_sp, best, idx, rank = _ORTH["proteins"], _ORTH["best"], _ORTH["idx"], _ORTH["rank"]
     min_local_id = _ORTH["min_local_id"]
-    out = []
+    out, below = [], []
     mem = {(m["species"], m["transcript"]): m for m in c["members"]}
     L = c["exon_nt"]
-    seen = set()
     # queries whose best hit in some species is a cluster member, in the order of `best`
     qs = sorted({q for k in mem for q in idx.get(k, ())}, key=rank.__getitem__)
     for (sp, t) in qs:
-        if (sp, t) in mem or (sp, t) in seen:
+        if (sp, t) in mem:
             continue
-        hits = best[(sp, t)]
-        partners = [h for h in hits.values() if (h[0], h[1]) in mem]
-        if not partners:
-            continue
-        h = max(partners, key=lambda x: x[2])
-        m = mem[(h[0], h[1])]
-        pprot = proteins_by_sp[h[0]][h[1]]
+        partners = [h for h in best[(sp, t)].values() if (h[0], h[1]) in mem]
+        partners.sort(key=lambda x: -x[2])  # stable: the first of equal scores stays first
         cprot = proteins_by_sp[sp][t]
-        a0, b0 = m["prot_from"] - 1, m["prot_to"] - 1
-        w0 = max(0, a0 - 40)
-        pwin = pprot[w0:b0 + 41]
-        # rough position in candidate from the DIAMOND hit offsets (h[3]=qstart in candidate, h[4]=sstart in partner)
-        j = h[3] - 1 + (a0 - (h[4] - 1))
-        c0 = max(0, j - 80)
-        cwin = cprot[c0:j + 80]
-        if len(cwin) < 20:
-            continue
-        res = _locate_gap(pprot, cwin, c0, a0, b0, w0, sw)
-        if res is None:
-            continue
-        jl, jr, pairs = res
-        near = [(pi, cj) for pi, cj in pairs if a0 - 15 <= pi + w0 <= b0 + 15]
-        ident = sum(pwin[pi] == cwin[cj] for pi, cj in near) / max(1, len(near))
-        if ident < min_local_id:
-            continue
-        seen.add((sp, t))
-        out.append(dict(cluster=c["id"], species=sp, transcript=t, junction_aa=jl + 2,
-                        gap=cprot[jl + 1:jr], exon_nt=L, consensus=m["peptide"] or c["consensus"],
-                        partner=f"{h[0]}|{h[1]}", local_identity=round(ident, 2)))
-    return out
+        closest = None
+        for h in partners if _ORTH["next_partners"] else partners[:1]:
+            m = mem[(h[0], h[1])]
+            pprot = proteins_by_sp[h[0]][h[1]]
+            a0, b0 = m["prot_from"] - 1, m["prot_to"] - 1
+            w0 = max(0, a0 - 40)
+            pwin = pprot[w0:b0 + 41]
+            # rough position in candidate from the DIAMOND hit offsets (h[3]=qstart in candidate, h[4]=sstart in partner)
+            j = h[3] - 1 + (a0 - (h[4] - 1))
+            c0 = max(0, j - 80)
+            cwin = cprot[c0:j + 80]
+            if len(cwin) < 20:
+                continue
+            res = _locate_gap(pprot, cwin, c0, a0, b0, w0, sw)
+            if res is None:
+                continue
+            jl, jr, pairs = res
+            near = [(pi, cj) for pi, cj in pairs if a0 - 15 <= pi + w0 <= b0 + 15]
+            ident = sum(pwin[pi] == cwin[cj] for pi, cj in near) / max(1, len(near))
+            row = dict(cluster=c["id"], species=sp, transcript=t, junction_aa=jl + 2,
+                       gap=cprot[jl + 1:jr], exon_nt=L, consensus=m["peptide"] or c["consensus"],
+                       partner=f"{h[0]}|{h[1]}")
+            if ident >= min_local_id:
+                out.append(dict(row, local_identity=round(ident, 2)))
+                break
+            if closest is None or ident > closest[0]:
+                closest = ident, dict(row, local_identity=round(ident, 3), n_partners=len(partners))
+        else:
+            if closest:
+                below.append(closest[1])
+    return out, below
 
 
-def find_missing_orth(clusters, proteins_by_sp, best, min_local_id=0.55, jobs=1, aligner="python"):
+def find_missing_orth(clusters, proteins_by_sp, best, min_local_id=MIN_LOCAL_ID, jobs=1, aligner="python",
+                      next_partners=False, below=None):
     """Clusters are processed independently (in parallel when jobs > 1) and results concatenated in cluster
-    order, so the output is the same for any number of jobs."""
+    order, so the output is the same for any number of jobs.
+    A model is compared with its partner of the highest bit score in the cluster; next_partners: when that one
+    gives no gap or an identity under min_local_id, with the others in the order of their scores, and the first
+    that passes is used. below: a list that takes the models left out by min_local_id alone."""
     idx = collections.defaultdict(list)  # partner (sp, tx) -> queries having it as a best hit
     for q, hits in best.items():
         for h in hits.values():
             idx[(h[0], h[1])].append(q)
     _ORTH.update(clusters=clusters, proteins=proteins_by_sp, best=best, idx=idx,
-                 rank={q: i for i, q in enumerate(best)}, min_local_id=min_local_id, aligner=aligner)
+                 rank={q: i for i, q in enumerate(best)}, min_local_id=min_local_id, aligner=aligner,
+                 next_partners=next_partners)
     try:
         pool = _pool(min(jobs, len(clusters)))
         order = range(len(clusters))
@@ -956,7 +976,33 @@ def find_missing_orth(clusters, proteins_by_sp, best, min_local_id=0.55, jobs=1,
             parts = [_orth_cluster(i) for i in order]
     finally:
         _ORTH.clear()
-    return [c for part in parts for c in part]
+    if below is not None:
+        below += [r for _, part in parts for r in part]
+    return [c for part, _ in parts for c in part]
+
+
+def write_below_limit(below, cands, min_local_id, outdir):
+    """below_identity_limit.tsv: gene models left out by the identity limit, which have no row in missing.tsv for
+    this cluster. genome_check is the verdict that genome_check() gives for them, for information: it makes no call and
+    no repaired model. same_exon_in_missing: missing.tsv has a call at the same place, from another cluster."""
+    judged = {(c["species"], c["transcript"]) for c in cands}
+    place = lambda c: (c["species"], c["chrom"], c["strand"], c["g_start"], c["g_end"])  # noqa: E731
+    called = {place(c) for c in cands if c.get("verdict") == "missing_exon_in_genome"}
+    n_new = 0
+    for r in below:
+        r["limit"] = min_local_id
+        r["other_row_in_missing"] = "yes" if (r["species"], r["transcript"]) in judged else "no"
+        r["genome_check"], r["same_exon_in_missing"] = r["verdict"], ""
+        if r["verdict"] == "missing_exon_in_genome":
+            r["same_exon_in_missing"] = "yes" if place(r) in called else "no"
+            n_new += r["same_exon_in_missing"] == "no"
+    write_tsv(os.path.join(outdir, "below_identity_limit.tsv"), below,
+              ["cluster", "species", "transcript", "exon_nt", "consensus", "partner", "local_identity", "limit",
+               "n_partners", "junction_aa", "gap", "other_row_in_missing", "genome_check", "score", "found_aa",
+               "chrom", "g_start", "g_end", "strand", "confidence", "same_exon_in_missing"])
+    log(f"identity limit: {len({(r['species'], r['transcript']) for r in below})} models were left out because they "
+        f"match the partner by less than {min_local_id} around the exon; the genome holds a "
+        f"matching exon for {n_new} rows that no call covers (below_identity_limit.tsv, not counted as calls)")
 
 
 # ---------------------------------------------------------------- repaired models

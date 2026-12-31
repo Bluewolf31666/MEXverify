@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.0 (2026-12-31)
+- discover writes below_identity_limit.tsv: gene models left out because less than 55% of the residues around the expected
+  exon agree with the partner. Until now they were dropped without a record. The column genome_check says whether the genome holds
+  the exon; it makes no call.
+- discover `--next-partners` (off by default): when the best-scoring partner does not show the gap or is below the limit, the
+  partners in the other species are tried in the order of their scores.
+- discover `--min-local-identity` (default 0.55, as before): the limit as an option. Other values are not validated.
+- New command `suggest-species`: lists the nearest species with a RefSeq annotation, and equally near or nearer ones with a
+  GenBank annotation only, from NCBI taxonomy and assembly files that the user downloaded. It fetches nothing. It warns when a listed
+  annotation has more than 200,000 protein-coding genes.
+- With the default settings the calls, the repaired models and all other tables are those of 2.1.0.
+- Evidence and figures: docs/release-notes-2.2.0.md.
+
 ## 2.1.0 (2026-12-30)
 - New command `grade-alignments`: reads the user's own miniprot or Spaln alignments of related species' proteins and
   grades the short exons missing from an annotation by the number of relatives that support them (`strong`, `weak`,

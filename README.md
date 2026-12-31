@@ -12,10 +12,11 @@
   <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg">
   <img alt="Python ≥3.9" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&amp;logoColor=white">
   <img alt="Python deps: none" src="https://img.shields.io/badge/python%20deps-none-success.svg">
-  <img alt="Version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-blue.svg">
-  <a href="https://doi.org/10.5281/zenodo.25791082"><img alt="DOI: 10.5281/zenodo.25791082 (v2.1.0)" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25791082.svg"></a>
+  <img alt="Version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-blue.svg">
+  <a href="https://doi.org/10.5281/zenodo.25791082"><img alt="DOI: 10.5281/zenodo.25791082 (v2.1.0)" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25791082-1682D4.svg"></a>
   <a href="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.0_colab.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+  <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.2_colab.ipynb"><img alt="Open MEXverify 2.2 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+  <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.1_colab.ipynb"><img alt="Open MEXverify 2.1 in Colab" src="https://img.shields.io/badge/Colab-2.1-F9AB00.svg?logo=googlecolab&amp;logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -24,12 +25,12 @@
 
 ---
 
-> **📄 Looking for Paper 2 (MEXverify v2.0.0)?** This branch shows **MEXverify 2.1.0** (archived on Zenodo: [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) · [record 25791082](https://zenodo.org/records/25791082); all versions: [concept DOI `10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111)).
+> **📄 Looking for Paper 2 (MEXverify v2.0.0)?** This branch shows **MEXverify 2.2.0** (v2.1.0 is archived on Zenodo: [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) · [record 25791082](https://zenodo.org/records/25791082); all versions: [concept DOI `10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111)).
 > The exact code, figures and workflow schematic of the MEXverify preprint (Paper 2) are preserved at tag [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0) — [v2.0.0 README](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/README.md) · [v2.0.0 workflow schematic](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png) — and archived on Zenodo: [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144).
-> With the default settings, 2.1.0 `discover` gives the same calls and repaired models as 2.0.0; new in 2.1.0 are `grade-alignments`, support grades, `cannot_judge.tsv` and `--relaxed`.
+> With the default settings, 2.1.0 `discover` gives the same calls and repaired models as 2.0.0; new in 2.1.0 are `grade-alignments`, support grades, `cannot_judge.tsv` and `--relaxed`. 2.2.0 again gives the same calls and repaired models by default; new are `suggest-species`, `below_identity_limit.tsv`, `--next-partners` and `--min-local-identity`.
 
 > **Looking for the 1.0.x version used in the nine-species plant TF study?**
-> This branch shows **MEXverify 2.1.0** (plants and animals, all genes).
+> This branch shows **MEXverify 2.2.0** (plants and animals, all genes).
 > The original 1.0.x code, README and workflow diagram remain permanently available at tag [`v1.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.0) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.0/README.md) · Zenodo [`10.5281/zenodo.25525112`](https://doi.org/10.5281/zenodo.25525112)) and the final 1.0.x patch [`v1.0.2`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.2) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.2/README.md) · Zenodo [`10.5281/zenodo.25550441`](https://doi.org/10.5281/zenodo.25550441)).
 > In 2.x, use `--splice off --search pooled` to reproduce 1.0.2 results.
 
@@ -39,6 +40,19 @@ MEXverify finds short coding exons (≤ 51 nt by default) that are missing from 
 in all genes, in plants and animals. `discover` compares gene models across species, identifies short exons conserved
 among them, and checks the genome of every model that lacks one for an in-frame, splice-site-flanked copy of the exon.
 `pairs` compares two annotations of the same genome. The calls are proposals to check, for example with RNA.
+
+### What's new in 2.2.0
+
+Released 2026-12-31. **With the default settings, `discover` gives the same calls, the same repaired models and the same tables as 2.1.0.** One file is new, `below_identity_limit.tsv`; there are no new dependencies, and nothing is downloaded.
+
+| Addition | What it does |
+|---|---|
+| `below_identity_limit.tsv` | Lists the gene models that `discover` leaves out because less than 55% of the residues around the expected exon agree with the partner. Until now they were dropped without a record. The column `genome_check` says whether the genome holds the exon, but makes no call |
+| `discover --next-partners` | When the best-scoring partner does not show the gap or is below the limit, tries the partners in the other species in the order of their scores. Off by default |
+| `discover --min-local-identity` | The limit as an option. The default stays 0.55; no other value is validated |
+| `mexverify suggest-species` | Lists the nearest species with a RefSeq annotation, and beside them species at least as near that have a GenBank annotation only. Reads NCBI files that you downloaded |
+
+Evidence, figures and the limits of the tests: [docs/release-notes-2.2.0.md](docs/release-notes-2.2.0.md) · [GitHub Release v2.2.0](https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.2.0).
 
 ### Key benchmark results
 
@@ -55,12 +69,13 @@ Measured with 1.0.x in the nine-species plant transcription-factor study. For 2.
 ## How it works
 
 <p align="center">
-  <img src="docs/mexverify_workflow_2.1.jpg" alt="MEXverify 2.1 workflow. discover: group the genes (--hmm or --all-genes), find conserved short exons (--relaxed widens to at least 2 species), find gene models that lack one, look for the exon in the genome (--max-len-diff for exons of 31 nt or more); outputs missing.tsv with support_grade, cannot_judge.tsv and repaired models. pairs: table of skipped exons for two annotations of one assembly, with optional evidence columns (--protein-effect, --relatives) and junction lists (--star-junctions, --hisat2-junctions, --bed-junctions). rna: splice-junction reads give one class per call. grade-alignments: grades short exons missing from your annotation from your miniprot or Spaln alignments (strong, weak, single, cannot_judge). locus is a separate command." width="720">
+  <img src="docs/mexverify_workflow_2.2.png" alt="MEXverify 2.2 workflow. suggest-species: optional, lists the nearest annotated species from NCBI files that you downloaded. discover: group the genes (--hmm or --all-genes), find conserved short exons (--relaxed widens to at least 2 species), find gene models that lack one (at least 55% identity around the expected exon; --next-partners also tries the next-best species, --min-local-identity sets another limit), look for the exon in the genome (--max-len-diff for exons of 31 nt or more); outputs missing.tsv with support_grade, cannot_judge.tsv, below_identity_limit.tsv and repaired models. pairs: table of skipped exons for two annotations of one assembly, with optional evidence columns (--protein-effect, --relatives) and junction lists (--star-junctions, --hisat2-junctions, --bed-junctions). rna: splice-junction reads give one class per call. grade-alignments: grades short exons missing from your annotation from your miniprot or Spaln alignments (strong, weak, single, cannot_judge). locus is a separate command." width="720">
 </p>
 
-**MEXverify 2.1.** Solid lines: default. Dashed lines: optional, off by default. Blue: commands. New in 2.1: `grade-alignments`, the support grades (`support_grade`) and other new columns, `cannot_judge.tsv`, and `--relaxed`. The MEXverify 2.0 (Paper 2) workflow schematic ([docs/mexverify_workflow.png](docs/mexverify_workflow.png)) remains permanently pinned at tag [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png).
+**MEXverify 2.2.** Solid lines: default. Dashed lines: optional, off by default. Blue: commands and their steps. Green: optional columns that change no verdict. Orange: files made from the exons found (repaired models, junction lists). New in 2.2: `suggest-species`, `below_identity_limit.tsv`, `--next-partners` and `--min-local-identity`. Earlier figures: [MEXverify 2.1](docs/mexverify_workflow_2.1.jpg) and [MEXverify 2.0 (Paper 2)](docs/mexverify_workflow.png); the 2.0 figure remains permanently pinned at tag [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png).
 
-- **`discover`** (1) groups the genes, either with profile HMMs (`--hmm`, hmmsearch) or for every gene from reciprocal best DIAMOND hits between species (`--all-genes`); one of the two must be given. (2) It keeps internal coding exons of up to 51 nt (`--max-exon`) that have the same length and a similar peptide in at least 3 species (`--min-species`). (3) It aligns each gene model without the exon to its best match in another species that has it, and looks for a gap where the exon should be. (4) It searches the intron at that place for a copy of the exon between AG and GT that keeps the reading frame, has no stop codon and encodes a similar peptide. A splice-site score learned from each species' own annotation labels exons of up to 15 nt `high` or `low` confidence (`unscored` when no score can be made). For exons of at least 31 nt, `--max-len-diff` also searches for copies whose length differs by whole codons.
+- **`suggest-species`** is optional and comes before `discover`. It lists the nearest species that have an annotation, from NCBI files that you downloaded. You choose the species and download their genomes yourself (see [suggesting species](#suggesting-species-to-compare-with-new-in-22)).
+- **`discover`** (1) groups the genes, either with profile HMMs (`--hmm`, hmmsearch) or for every gene from reciprocal best DIAMOND hits between species (`--all-genes`); one of the two must be given. (2) It keeps internal coding exons of up to 51 nt (`--max-exon`) that have the same length and a similar peptide in at least 3 species (`--min-species`). (3) It aligns each gene model without the exon to its best match in another species that has it, and looks for a gap where the exon should be. At least 55% of the residues around that place must be identical; gene models under this limit are listed in `below_identity_limit.tsv` with the result of the genome search, but they are not called (see [the identity limit](#the-identity-limit-and-further-partners-new-in-22)). (4) It searches the intron at that place for a copy of the exon between AG and GT that keeps the reading frame, has no stop codon and encodes a similar peptide. A splice-site score learned from each species' own annotation labels exons of up to 15 nt `high` or `low` confidence (`unscored` when no score can be made). For exons of at least 31 nt, `--max-len-diff` also searches for copies whose length differs by whole codons.
 - **`missing.tsv`** has one verdict for each gene model and exon. Only `missing_exon_in_genome` calls go into the repaired models, get the optional columns and are checked by `rna`. Of two overlapping calls in one transcript, only the better one is inserted.
 - **`pairs`** compares two annotations of the same assembly, for example RefSeq and the one the genome authors submitted, and lists the short exons of the first that the second splices over. With `--genome` it adds splice-site scores.
 - **Optional evidence** adds columns to both tables and changes no call; `pairs` then needs `--genome`. `--protein-effect`: does the protein lose only the residues of the exon, or does the reading frame change, and how many residues are affected? `--relatives`: do proteins of related species, which you supply, have the exon? This is supporting information only.
@@ -68,7 +83,7 @@ Measured with 1.0.x in the nine-species plant transcription-factor study. For 2.
 - **`rna`** is a further, optional command. It reads `missing.tsv` and splice-junction files that you already have (BAM, STAR `SJ.out.tab` or a 4-column TSV) and gives each call one class. A sample counts when it has at least 10 informative reads.
 - **`locus`** is a separate command, not part of the steps above. It checks AP2/ERF genes locus by locus with the rules of Choi (2026) and needs the pipeline of that study (ap2-annotation-check).
 
-The figure above describes 2.1. The nine-species plant study used 1.0.x, whose figure is in the 1.0.2 release.
+The figure above describes 2.2. The nine-species plant study used 1.0.x, whose figure is in the 1.0.2 release.
 
 ## Modes
 
@@ -77,17 +92,20 @@ The figure above describes 2.1. The nine-species plant study used 1.0.x, whose f
 | `mexverify discover` | Finds short coding exons conserved across species in a gene family (`--hmm`) or in all genes (`--all-genes`), lists members whose models lack them, and looks in the genome for the missing exon. |
 | `mexverify pairs` | Compares two annotations of the same genome assembly and lists the short coding exons of one that the other splices over (see [pairs](#pairs-mode)). |
 | `mexverify grade-alignments` | Reads miniprot or Spaln alignments that you made yourself and grades the missing short exons in them by the number of relatives that support them (see [grading alignments](#grading-your-own-protein-alignments-new-in-21)). |
+| `mexverify suggest-species` | Before `discover`: lists the nearest annotated species of your target from NCBI files that you downloaded (see [suggesting species](#suggesting-species-to-compare-with-new-in-22)). |
 | `mexverify rna` | Optional: splice-junction reads at the calls of discover (see [RNA-seq](#optional-rna-seq-junction-evidence)). |
 | `mexverify locus` | Per-locus check, independent of discover: calls each locus (annotation error / real degeneration / undetermined / consistent) with the AP2 ruleset (Choi 2026), written to `all_calls.tsv`. Needs the pipeline v2 engine (see [locus](#locus-mode)). |
 
 ## Installation
 
-With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately). **MEXverify 2.1.0 is live on PyPI**:
+With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately). Version 2.2.0 (PyPI carries 2.1.0 until the 2.2.0 upload; 2.2.0 is on GitHub at tag `v2.2.0`):
 
 ```bash
 pip install mexverify
-# or, to upgrade an older install to 2.1.0
+# or, to upgrade an older install to 2.2.0
 pip install --upgrade mexverify
+# or 2.2.0 straight from the v2.2.0 tag
+pip install "git+https://github.com/Bluewolf31666/MEXverify.git@v2.2.0"
 ```
 
 The conda/mamba package is not yet available: the Bioconda recipe is pending ([bioconda-recipes PR #74051](https://github.com/bioconda/bioconda-recipes/pull/74051)).
@@ -152,9 +170,16 @@ See [`example/README.md`](example/README.md) for the expected calls.
 
 ### Google Colab
 
-Open [`colab/mexverify_2.0_colab.ipynb`](colab/mexverify_2.0_colab.ipynb) in Colab. It installs HMMER and DIAMOND with
-micromamba (no conda installation needed) and runs `discover` (all genes or gene families) or `pairs`, with junction
-lists if you want them, on the bundled example or on inputs from Google Drive. Runs of all genes of many species are
+There is one notebook for each version. Each installs its tools with micromamba (no conda installation needed) and runs on
+the bundled example or on inputs from Google Drive.
+
+| Version | Notebook | Modes |
+|---|---|---|
+| 2.2.0 | [`mexverify_2.2_colab.ipynb`](https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.2_colab.ipynb) | `discover`, `pairs`, `grade` (miniprot, then `grade-alignments`), `suggest` (`suggest-species`; downloads the NCBI files for you) |
+| 2.1.0 | [`mexverify_2.1_colab.ipynb`](https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.1_colab.ipynb) | `discover`, `pairs`, `grade` |
+| 2.0.0 | [`mexverify_2.0_colab.ipynb`](https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.0_colab.ipynb) | `discover`, `pairs` |
+
+`discover` runs all genes or gene families, with junction lists if you want them. Runs of all genes of many species are
 better done on your own computer or a server: a free runtime has 2 cores and can disconnect.
 
 [`colab/mexverify_discover_colab.ipynb`](colab/mexverify_discover_colab.ipynb) stays on version 1.0.2, the version line
@@ -168,6 +193,7 @@ of the nine-species plant study.
 | `clusters.tsv` | Exons conserved in ≥ `--min-species` species (`MX001`, `MX002`, ...) with consensus peptide |
 | `missing.tsv` | Family members lacking a conserved exon, with partner, junction and genome-check verdict |
 | `cannot_judge.tsv` | Transcripts with orthologues in too few species and no row in `missing.tsv`. See [support grades](#support-grades-and-exons-that-cannot-be-judged-new-in-21) |
+| `below_identity_limit.tsv` | Gene models that `discover` left out because they are too different from the partner around the exon. See [the identity limit](#the-identity-limit-and-further-partners-new-in-22) |
 | `repaired.tsv` | One row per model with a `missing_exon_in_genome` call: repaired ID, inserted exon(s), old and new protein length, status (`ok`, `frame_shift`, `internal_stop`, `not_inserted`) |
 | `repaired.faa`, `repaired.cds.fa` | Repaired protein and CDS sequences (all confirmed exons of a model inserted together). Header: `>ID species=<sp> repaired_from=<transcript> status=<status>` |
 | `repaired.gff3` | Repaired models: gene (original gene ID), mRNA (`ID=<transcript>.mexv`, `Parent=<gene>`, `repaired_from=<transcript>`) and CDS lines with phase |
@@ -320,6 +346,8 @@ bash example/check.sh example_out
 | `--max-exon` | 51 | Maximum coding exon length (nt) |
 | `--min-species` | 3 | Minimum number of species carrying an exon for it to count as conserved |
 | `--relaxed` | off | Same as `--min-species 2 --max-len-diff 0.2`. More calls, fewer of them right. See [weak calls](#support-grades-and-exons-that-cannot-be-judged-new-in-21) |
+| `--next-partners` | off | Try further partners when the best-scoring one does not show the gap or is too different. See [the identity limit](#the-identity-limit-and-further-partners-new-in-22) |
+| `--min-local-identity` | 0.55 | Least identity with the partner around the expected exon. Lower values are not validated |
 | `--cpu` | 4 | CPU cores. Results do not depend on it |
 | `--jobs` | = `--cpu` | Species processed in parallel. Lower it if memory is short |
 | `--mode` | `ortholog` | `ortholog` (DIAMOND best partners + alignment) or `flank` (flank motifs) |
@@ -462,12 +490,85 @@ of the extra calls were right:
 
 Use it when you can check the calls with RNA.
 
+## The identity limit and further partners (new in 2.2)
+
+`discover` compares a gene model with its best-scoring partner, the model with the exon in another species. The two must
+agree in at least 55% of the aligned residues within 15 residues of the expected exon. Models below this limit were left
+out before 2.2 without a record. They are now listed; the calls are unchanged.
+
+**`below_identity_limit.tsv`**, always written (not with `--mode flank`), has one row per gene model and conserved exon:
+
+| Column | Meaning |
+|---|---|
+| `cluster`, `exon_nt`, `consensus` | The conserved exon, as in `clusters.tsv` |
+| `species`, `transcript`, `junction_aa`, `gap` | The model and the place where the exon would be |
+| `partner`, `local_identity`, `limit` | The partner, the identity around the exon and the limit of this run. With `--next-partners`, the partner with the highest identity |
+| `n_partners` | Partners with the exon that the model has. With more than 1, `--next-partners` may find another one |
+| `other_row_in_missing` | `yes` if the transcript has any row in `missing.tsv` |
+| `genome_check` | What the search in the genome gives for this model, with the verdicts of `missing.tsv`. For information only, not a call |
+| `score`, `found_aa`, `chrom`, `g_start`, `g_end`, `strand`, `confidence` | The best match in the intron, as in `missing.tsv`; empty when there is none |
+| `same_exon_in_missing` | For `missing_exon_in_genome` only: `yes` if `missing.tsv` already calls the exon at this place through another cluster |
+
+A row is neither a call nor a sign that the exon is absent: these models are not counted in `species_summary.tsv` and not repaired.
+Look first at the rows with `missing_exon_in_genome` in `genome_check` and `no` in `same_exon_in_missing`. In 19 species these were
+32 of 751 rows (4%). RNA confirmed 7 of the 15 such exons that could be judged, which is a small number.
+
+**`--next-partners`** (off by default) goes on to the partners in the other species, in the order of their scores, and uses the first
+one that shows the gap and reaches the limit. In 19 species it found 950 instead of 894 of 2,137 test exons. RNA confirmed
+30 of the 54 other calls that it added and that could be judged. Most of the confirmed ones come from two mammals, so do
+not expect the same rate everywhere. The mark set beforehand (40% confirmed in 6 runs) was missed, with 17 of 51; more runs were
+added for the vertebrates afterwards. The gain comes mostly from models whose best partner shows no gap (50 of the 54). For models in
+`below_identity_limit.tsv` the option is hardly tested: only 4 of the 54, of which RNA confirmed 1.
+
+**Gene copies.** After genome duplications the best partner is often another copy of the gene, with the default settings too. In
+*Brassica rapa*, from which we removed 2,500 exons, 40% of the partners were outside the gene's own reciprocal-best-hit group. The place
+found was still right for 785 of the 786 exons called with such a partner. `--next-partners` added 23 calls, all at the right
+place. This is one species with a good annotation, so check calls in large gene families with RNA.
+
+**`--min-local-identity`** changes the limit. The default stays 0.55. **No other value has been validated**: with 0.50 only 7 added
+calls could be judged by RNA (4 confirmed). Use it to look at a gene that you found in the table, not for a whole study.
+
+Figures and limits of the test: [release notes](docs/release-notes-2.2.0.md).
+
+## Suggesting species to compare with (new in 2.2)
+
+```bash
+# you download three files, once (here for a plant; other groups: vertebrate_mammalian, vertebrate_other, invertebrate)
+wget https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+wget -O refseq.plant.txt  https://ftp.ncbi.nlm.nih.gov/genomes/refseq/plant/assembly_summary.txt
+wget -O genbank.plant.txt https://ftp.ncbi.nlm.nih.gov/genomes/genbank/plant/assembly_summary.txt
+
+mexverify suggest-species --species "Daucus carota" --taxonomy taxdump.tar.gz \
+    --assemblies refseq.plant.txt genbank.plant.txt --out suggested.tsv
+```
+
+`suggest-species` lists the species to download for `--samples`. It works from these files alone: it fetches nothing and looks at no
+genome. It is not the option `--relatives`, which adds [evidence columns](#optional-evidence-columns-new-in-20) to calls.
+
+- **With a RefSeq annotation**: the 4 nearest species (`--number`), by the lowest taxon that they share with the target in the
+  NCBI taxonomy. This is the rule that we tested, except that the test drew equally near species at random.
+- **GenBank annotation only**: up to the same number of species that are at least as near as the last one above. Look at these too: a near one
+  can be the better choice. For carrot, caraway (GenBank only) gave 30 of 37 real missing exons and celery (RefSeq), equally
+  near, 25.
+- An assembly counts as annotated from 5,000 protein-coding genes. The target itself and its hybrids are left out.
+- Above 200,000 protein-coding genes a warning asks you to check the annotation. The species stays in the list, because polyploids can
+  have many genes.
+- **Species in the same taxon cannot be ordered.** Chromosome-level assemblies come first, then names. For a target without near
+  relatives dozens of species can be equally near; `--out` lists them all (`suggested`: `yes` or `tie`), and the choice is yours.
+- `--species` takes a scientific name or an NCBI taxid. `ftp_path` in the table is the folder with the genome
+  (`*_genomic.fna.gz`) and the annotation (`*_genomic.gff.gz`).
+
+With four species chosen by this rule, Spaln found 68% of the real missing exons, with four random relatives 57% (test species,
+124 exons). Whether the RefSeq condition adds to nearness in this rule is not clear. See the
+[release notes](docs/release-notes-2.2.0.md).
+
 ## Choosing species, and what a result does not say (new in 2.1)
 
 1. **Compare with close relatives, at least three, with good annotations.** This matters more than any option. In four
    vertebrates, `discover` found 44% of the real missing exons in structured regions with the distant species of the
    panel and 71% with closer ones; in disordered regions 13% and 51%. The closer species also had better annotations,
-   so distance alone does not explain all of this.
+   so distance alone does not explain all of this. In a second test both mattered, about equally.
+   [`suggest-species`](#suggesting-species-to-compare-with-new-in-22) lists candidates.
 2. **Find with a protein aligner, grade with MEXverify.** miniprot and Spaln recover more missing exons than
    `discover`, except exons <= 15 nt. See [grading](#grading-your-own-protein-alignments-new-in-21).
 3. **Do not read "not found" as "not there".** Every method we tested finds fewer exons in disordered regions
@@ -623,7 +724,7 @@ tables of all figures. MEXverify does not need this folder, and `pip install` le
 
 ## Status
 
-Version 2.1.0 (see [CHANGELOG](CHANGELOG.md)). Not yet included: conda recipe (Bioconda PR [#74051](https://github.com/bioconda/bioconda-recipes/pull/74051) pending).
+Version 2.2.0 (see [CHANGELOG](CHANGELOG.md)). Not yet included: conda recipe (Bioconda PR [#74051](https://github.com/bioconda/bioconda-recipes/pull/74051) pending).
 
 ## Citation
 
@@ -639,7 +740,7 @@ The 24-species study of short exons ([`paper3/`](paper3)) is described in:
 
 > Choi HH (2026). Short exons skipped by gene models in plants and animals: frequent annotation errors and wide variation among species. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12240112/v1.
 
-To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). Archived releases on Zenodo: v2.1.0 [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) ([record](https://zenodo.org/records/25791082)); v2.0.0 (Paper 2) [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144); all versions via the concept DOI [`10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111).
+To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). Archived releases on Zenodo: v2.1.0 [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) ([record](https://zenodo.org/records/25791082)); v2.0.0 (Paper 2) [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144); all versions via the concept DOI [`10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111). MEXverify 2.2.0 is available from the [v2.2.0 GitHub Release](https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.2.0); a Zenodo DOI for 2.2.0 will be added here once it is issued.
 
 ## Related work by the author
 

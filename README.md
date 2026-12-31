@@ -13,6 +13,7 @@
   <img alt="Python ≥3.9" src="https://img.shields.io/badge/python-%E2%89%A53.9-3776AB.svg?logo=python&amp;logoColor=white">
   <img alt="Python deps: none" src="https://img.shields.io/badge/python%20deps-none-success.svg">
   <img alt="Version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-blue.svg">
+  <a href="https://doi.org/10.5281/zenodo.25828060"><img alt="DOI: 10.5281/zenodo.25828060 (v2.2.0)" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25828060-1682D4.svg"></a>
   <a href="https://doi.org/10.5281/zenodo.25791082"><img alt="DOI: 10.5281/zenodo.25791082 (v2.1.0)" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25791082-1682D4.svg"></a>
   <a href="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.2_colab.ipynb"><img alt="Open MEXverify 2.2 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
@@ -25,7 +26,7 @@
 
 ---
 
-> **📄 Looking for Paper 2 (MEXverify v2.0.0)?** This branch shows **MEXverify 2.2.0** (v2.1.0 is archived on Zenodo: [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) · [record 25791082](https://zenodo.org/records/25791082); all versions: [concept DOI `10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111)).
+> **📄 Looking for Paper 2 (MEXverify v2.0.0)?** This branch shows **MEXverify 2.2.0** (archived on Zenodo: [`10.5281/zenodo.25828060`](https://doi.org/10.5281/zenodo.25828060) · [record 25828060](https://zenodo.org/records/25828060); v2.1.0: [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) · [record 25791082](https://zenodo.org/records/25791082); all versions: [concept DOI `10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111)).
 > The exact code, figures and workflow schematic of the MEXverify preprint (Paper 2) are preserved at tag [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0) — [v2.0.0 README](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/README.md) · [v2.0.0 workflow schematic](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png) — and archived on Zenodo: [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144).
 > With the default settings, 2.1.0 `discover` gives the same calls and repaired models as 2.0.0; new in 2.1.0 are `grade-alignments`, support grades, `cannot_judge.tsv` and `--relaxed`. 2.2.0 again gives the same calls and repaired models by default; new are `suggest-species`, `below_identity_limit.tsv`, `--next-partners` and `--min-local-identity`.
 
@@ -740,7 +741,7 @@ The 24-species study of short exons ([`paper3/`](paper3)) is described in:
 
 > Choi HH (2026). Short exons skipped by gene models in plants and animals: frequent annotation errors and wide variation among species. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12240112/v1.
 
-To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). Archived releases on Zenodo: v2.1.0 [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) ([record](https://zenodo.org/records/25791082)); v2.0.0 (Paper 2) [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144); all versions via the concept DOI [`10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111). MEXverify 2.2.0 is available from the [v2.2.0 GitHub Release](https://github.com/Bluewolf31666/MEXverify/releases/tag/v2.2.0); a Zenodo DOI for 2.2.0 will be added here once it is issued.
+To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). Archived releases on Zenodo: v2.2.0 [`10.5281/zenodo.25828060`](https://doi.org/10.5281/zenodo.25828060) ([record](https://zenodo.org/records/25828060)); v2.1.0 [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) ([record](https://zenodo.org/records/25791082)); v2.0.0 (Paper 2) [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144); all versions via the concept DOI [`10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111).
 
 ## Related work by the author
 

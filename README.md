@@ -16,7 +16,7 @@
   <a href="https://doi.org/10.5281/zenodo.25828060"><img alt="DOI: 10.5281/zenodo.25828060 (v2.2.0)" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25828060-1682D4.svg"></a>
   <a href="https://doi.org/10.5281/zenodo.25791082"><img alt="DOI: 10.5281/zenodo.25791082 (v2.1.0)" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25791082-1682D4.svg"></a>
   <a href="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/Bluewolf31666/MEXverify/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.2_colab.ipynb"><img alt="Open MEXverify 2.2 in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+  <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.2_colab.ipynb"><img alt="Open MEXverify 2.2 in Colab" src="https://img.shields.io/badge/Colab-2.2-F9AB00.svg?logo=googlecolab&amp;logoColor=white"></a>
   <a href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.1_colab.ipynb"><img alt="Open MEXverify 2.1 in Colab" src="https://img.shields.io/badge/Colab-2.1-F9AB00.svg?logo=googlecolab&amp;logoColor=white"></a>
 </p>
 

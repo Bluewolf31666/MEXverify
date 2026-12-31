@@ -228,6 +228,20 @@ h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; letter
 .btn-primary:hover { background: var(--navy-2); }
 .btn-secondary { background: #fff; color: var(--navy); border-color: #cbd5e1; }
 .btn-secondary:hover { border-color: var(--navy-2); background: var(--bg-soft); }
+.colab-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.colab-label { font-size: .85rem; font-weight: 700; color: var(--slate); }
+.colab-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 999px; font-size: .88rem; font-weight: 700; line-height: 1.2;
+  background: #fffaeb; color: #7c4a03; border: 1px solid #f5c451;
+  text-decoration: none; white-space: nowrap;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.colab-link:hover { text-decoration: none; transform: translateY(-1px); background: #fff3cc; border-color: #f9ab00; }
+.colab-link.colab-secondary { background: #fff; color: var(--navy); border-color: #cbd5e1; }
+.colab-link.colab-secondary:hover { border-color: var(--navy-2); background: var(--bg-soft); }
+.colab-ico { flex: none; }
+.colab-tag { font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--navy); color: #fff; padding: 2px 6px; border-radius: 999px; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .facts li { font-size: .84rem; color: var(--slate); background: #fff; border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px; }
 .hero-art { display: flex; justify-content: center; }
@@ -518,6 +532,11 @@ blockquote.cite p { margin: 0; }
           <a class="btn btn-secondary" href="https://github.com/Bluewolf31666/MEXverify" rel="noopener">GitHub repository ↗</a>
           <a class="btn btn-secondary" href="https://doi.org/10.21203/rs.3.rs-12212612/v1" rel="noopener">Preprint ↗</a>
           <a class="btn btn-secondary" href="#whats-new">What's new in 2.2.0 ↓</a>
+        </div>
+        <div class="colab-row" role="group" aria-label="Open MEXverify in Google Colab">
+          <span class="colab-label">Open in Google Colab:</span>
+          <a class="colab-link" href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.2_colab.ipynb" rel="noopener"><svg class="colab-ico" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F9AB00"/></svg>Colab 2.2 <span class="colab-tag">latest</span> ↗</a>
+          <a class="colab-link colab-secondary" href="https://colab.research.google.com/github/Bluewolf31666/MEXverify/blob/main/colab/mexverify_2.1_colab.ipynb" rel="noopener"><svg class="colab-ico" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#F9AB00"/></svg>Colab 2.1 ↗</a>
         </div>
         <ul class="facts">
           <li>Python ≥ 3.9</li>

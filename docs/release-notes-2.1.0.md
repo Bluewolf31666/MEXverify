@@ -12,7 +12,7 @@ This release adds a command that grades the output of protein-to-genome aligners
 | `mexverify grade-alignments` | Reads miniprot or Spaln alignments that you made, lists the short exons missing from your annotation and grades each by the number of relatives that support it: `strong` (3 or more), `weak` (2), `single` (1) or `cannot_judge` |
 | `n_support`, `support_grade` in `missing.tsv` | The same grade for `discover` calls |
 | `missing_exons_not_strong`, `cannot_judge` in `species_summary.tsv` | Per species: calls graded `weak` or `single`, and the number of transcripts in `cannot_judge.tsv` |
-| `cannot_judge.tsv` | Transcripts with orthologues in fewer than three other species and no row in `missing.tsv`. No call there does not mean that the model is complete |
+| `cannot_judge.tsv` | Transcripts with orthologues in fewer than `--min-species` other species (default 3; 2 with `--relaxed`) and no row in `missing.tsv`. No call there does not mean that the model is complete |
 | `discover --relaxed` | Short for `--min-species 2 --max-len-diff 0.2`. Off by default |
 
 ## Why: `discover` misses exons that are there

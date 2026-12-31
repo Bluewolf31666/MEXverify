@@ -99,7 +99,7 @@ The figure above describes 2.2. The nine-species plant study used 1.0.x, whose f
 
 ## Installation
 
-With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately). Version 2.2.0 (PyPI carries 2.1.0 until the 2.2.0 upload; 2.2.0 is on GitHub at tag `v2.2.0`):
+With pip from [PyPI](https://pypi.org/project/mexverify/), which installs MEXverify only (HMMER and DIAMOND must be installed separately). Version 2.2.0 (also on GitHub at tag `v2.2.0`):
 
 ```bash
 pip install mexverify

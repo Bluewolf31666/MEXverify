@@ -641,6 +641,10 @@ The 24-species study of short exons ([`paper3/`](paper3)) is described in:
 
 To cite the software itself, use [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). Archived releases on Zenodo: v2.1.0 [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) ([record](https://zenodo.org/records/25791082)); v2.0.0 (Paper 2) [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144); all versions via the concept DOI [`10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111).
 
+## Related work by the author
+
+> Choi HH (2026). Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12244768/v1. A separate study on evolutionary constraint in human mutually exclusive exons (MXE), not built with MEXverify. Data and code: [mutually-exclusive-exon-constraint](https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint) ([website](https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/)).
+
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).

@@ -26,14 +26,16 @@
 
 ---
 
-> **📄 Looking for Paper 2 (MEXverify v2.0.0)?** This branch shows **MEXverify 2.2.0** (archived on Zenodo: [`10.5281/zenodo.25828060`](https://doi.org/10.5281/zenodo.25828060) · [record 25828060](https://zenodo.org/records/25828060); v2.1.0: [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) · [record 25791082](https://zenodo.org/records/25791082); all versions: [concept DOI `10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111)).
-> The exact code, figures and workflow schematic of the MEXverify preprint (Paper 2) are preserved at tag [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0) — [v2.0.0 README](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/README.md) · [v2.0.0 workflow schematic](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png) — and archived on Zenodo: [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144).
-> With the default settings, 2.1.0 `discover` gives the same calls and repaired models as 2.0.0; new in 2.1.0 are `grade-alignments`, support grades, `cannot_judge.tsv` and `--relaxed`. 2.2.0 again gives the same calls and repaired models by default; new are `suggest-species`, `below_identity_limit.tsv`, `--next-partners` and `--min-local-identity`.
+> **This branch shows MEXverify 2.2.0** (plants and animals, all genes). Looking for an earlier version? All versions: [concept DOI `10.5281/zenodo.25525111`](https://doi.org/10.5281/zenodo.25525111).
 
-> **Looking for the 1.0.x version used in the nine-species plant TF study?**
-> This branch shows **MEXverify 2.2.0** (plants and animals, all genes).
-> The original 1.0.x code, README and workflow diagram remain permanently available at tag [`v1.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.0) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.0/README.md) · Zenodo [`10.5281/zenodo.25525112`](https://doi.org/10.5281/zenodo.25525112)) and the final 1.0.x patch [`v1.0.2`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.2) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.2/README.md) · Zenodo [`10.5281/zenodo.25550441`](https://doi.org/10.5281/zenodo.25550441)).
-> In 2.x, use `--splice off --search pooled` to reproduce 1.0.2 results.
+| Version | What it is | Code & docs | Zenodo DOI |
+|---|---|---|---|
+| **2.2.0** *(current)* | Default `discover` gives the same calls and repaired models as 2.0.0/2.1.0; adds `suggest-species`, `below_identity_limit.tsv`, `--next-partners`, `--min-local-identity` | This branch (`main`) | [`10.5281/zenodo.25828060`](https://doi.org/10.5281/zenodo.25828060) · [record 25828060](https://zenodo.org/records/25828060) |
+| **2.1.0** | Default `discover` gives the same calls and repaired models as 2.0.0; adds `grade-alignments`, support grades, `cannot_judge.tsv`, `--relaxed` | — | [`10.5281/zenodo.25791082`](https://doi.org/10.5281/zenodo.25791082) · [record 25791082](https://zenodo.org/records/25791082) |
+| **2.0.0** *(Paper 2)* | Exact code, figures and workflow schematic of the MEXverify preprint (Paper 2), preserved at tag `v2.0.0` | [`v2.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v2.0.0) · [v2.0.0 README](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/README.md) · [v2.0.0 workflow schematic](https://github.com/Bluewolf31666/MEXverify/blob/v2.0.0/docs/mexverify_workflow.png) | [`10.5281/zenodo.25619144`](https://doi.org/10.5281/zenodo.25619144) |
+| **1.0.x** *(9-species plant TF study)* | Original 1.0.x code, README and workflow diagram, permanently available at the tags; `v1.0.2` is the final 1.0.x patch | [`v1.0.0`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.0) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.0/README.md)) · [`v1.0.2`](https://github.com/Bluewolf31666/MEXverify/tree/v1.0.2) ([README](https://github.com/Bluewolf31666/MEXverify/blob/v1.0.2/README.md)) | [`10.5281/zenodo.25525112`](https://doi.org/10.5281/zenodo.25525112) (v1.0.0) · [`10.5281/zenodo.25550441`](https://doi.org/10.5281/zenodo.25550441) (v1.0.2) |
+
+To reproduce 1.0.2 results in 2.x, run with `--splice off --search pooled`.
 
 ## Overview
 
